@@ -154,12 +154,14 @@ describe('module directories (A12-AC01, A12-AC02)', () => {
         // Project tooling.
         'check-format.ts',
         'check-spec-altitude.ts',
+        'check-spec-coverage.ts',
         'check-spec-sync.ts',
         'format-changes.ts',
         'gate.sh',
         'git-dashboard.mjs',
         'setup-env.mjs',
         'spec-altitude.ts',
+        'spec-coverage.ts',
         'spec-sync.ts',
         'test-integration.sh',
         // The Sources connectors' Python helper tools, which the solution
