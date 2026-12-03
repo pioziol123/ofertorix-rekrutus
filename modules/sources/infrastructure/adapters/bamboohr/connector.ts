@@ -4,6 +4,7 @@ import {
 } from '../../../domain/company-sources.ts'
 import {
   createCompanyListRequest,
+  AdReadFailedError,
   createCompanyListTally,
   readListedAdsOneByOne,
   type CompanyListTransport,
@@ -44,8 +45,12 @@ export const bambooHrAdUrl = (company: string, id: string): URL =>
  * so every sync of the list is the same scope (CL-R04); the schedule
  * requests it and a complete sync marks absent ads unavailable (CL-R05,
  * CL-R06). It reads the list, then each valid ad of it one after another,
- * handing read ads over in batches (BH-R03); a failed read skips its ad
- * and makes the sync incomplete (CL-R08). Redirects are not followed: the
+ * handing read ads over in batches (BH-R03). A failed read of an ad (a
+ * non-200 answer after the helper's retries, or a body without
+ * `result.jobOpening`) skips that ad and makes the sync incomplete
+ * (CL-R08); any other failure of a read (repeated network errors or
+ * timeouts, a body over the limit, a `Retry-After` beyond the helper's
+ * limit) ends the fetch with a connector error. Redirects are not followed: the
  * list answered by a redirect off the company's own address is a missing
  * list (BH-R04, CL-R10). The request limits are those of every company
  * list (CL-R11).
@@ -92,9 +97,9 @@ export function createBambooHrConnector(
         async (ad: AdContent, signal) => {
           const read = await get(bambooHrAdUrl(company, ad.jobOfferKey), signal)
           if (read.status !== 200)
-            throw new ConnectorError(`BambooHR ad HTTP ${read.status}`)
+            throw new AdReadFailedError(`BambooHR ad HTTP ${read.status}`)
           const content = translateBambooHrAd(ad, parseJson(read.body))
-          if (!content) throw new ConnectorError(unexpectedAdShape)
+          if (!content) throw new AdReadFailedError(unexpectedAdShape)
           return content
         },
         tally,

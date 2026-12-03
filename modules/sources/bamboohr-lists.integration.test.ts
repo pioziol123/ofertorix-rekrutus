@@ -345,6 +345,8 @@ integration('company lists on BambooHR on a real database', () => {
         builtListing(b, { jobOpeningName: undefined }),
         a,
         c,
+        // A repeat of the ad whose read failed is a repeat too.
+        c,
       ],
       // The read of c answers "not found", as BambooHR answers an ad gone
       // by the time it is read.
@@ -355,7 +357,7 @@ integration('company lists on BambooHR on a real database', () => {
     expect(run.markedUnavailable).toBeNull()
     expect(run.diagnostics).toMatchObject({
       rejected: 1,
-      duplicated: 1,
+      duplicated: 2,
       failed: 1,
       stored: 1,
     })

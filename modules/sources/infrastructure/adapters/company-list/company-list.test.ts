@@ -6,6 +6,7 @@ import {
   type ConnectorAd,
 } from '../connector.ts'
 import {
+  AdReadFailedError,
   createCompanyListTally,
   emptyFilterReason,
   readAdsOneByOne,
@@ -95,7 +96,7 @@ describe('reading ads one at a time', () => {
     await readAdsOneByOne(
       ['a', 'b', 'c', 'd'],
       async (id) => {
-        if (id === 'b') throw new ConnectorError('read failed')
+        if (id === 'b') throw new AdReadFailedError('read failed')
         return ad(id)
       },
       tally,
@@ -185,7 +186,7 @@ describe('reading the listed ads one at a time', () => {
     await readListedAdsOneByOne(
       [ad('a'), ad('b')],
       async (listed) => {
-        if (listed.jobOfferKey === 'a') throw new ConnectorError('gone')
+        if (listed.jobOfferKey === 'a') throw new AdReadFailedError('gone')
         return listed
       },
       tally,
@@ -200,5 +201,57 @@ describe('reading the listed ads one at a time', () => {
       reason: expect.stringContaining('1 failed to read'),
       diagnostics: { failed: 1, stored: 1 },
     })
+  })
+
+  it('counts a repeat of an ad whose first read failed as a duplicate, and does not store it unread', async () => {
+    const tally = createCompanyListTally({ filtered: false })
+    const read = vi.fn(async (listed: AdContent) => {
+      if (listed.jobOfferKey === 'a') throw new AdReadFailedError('gone')
+      return { ...listed, description: 'read' }
+    })
+    const stored: ConnectorAd[] = []
+    await readListedAdsOneByOne(
+      [ad('a'), ad('b'), ad('a')],
+      read,
+      tally,
+      async (batch) => {
+        stored.push(...batch)
+      },
+      new AbortController().signal,
+    )
+    expect(read).toHaveBeenCalledTimes(2)
+    expect(stored.map((x) => [x.externalId, x.content.description])).toEqual([
+      ['b', 'read'],
+    ])
+    expect(tally.result()).toMatchObject({
+      complete: false,
+      diagnostics: {
+        received: 2,
+        stored: 1,
+        duplicated: 1,
+        failed: 1,
+      },
+    })
+  })
+
+  it('ends the reading on an error of a read other than a failed read', async () => {
+    const tally = createCompanyListTally({ filtered: false })
+    const read = vi.fn(async (listed: AdContent) => {
+      if (listed.jobOfferKey === 'a')
+        throw new ConnectorError('network error or timeout after retry')
+      return listed
+    })
+    const onBatch = vi.fn()
+    await expect(
+      readListedAdsOneByOne(
+        [ad('a'), ad('b')],
+        read,
+        tally,
+        onBatch,
+        new AbortController().signal,
+      ),
+    ).rejects.toThrow('network error or timeout after retry')
+    expect(read).toHaveBeenCalledTimes(1)
+    expect(onBatch).not.toHaveBeenCalled()
   })
 })

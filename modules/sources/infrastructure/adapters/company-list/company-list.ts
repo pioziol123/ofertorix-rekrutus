@@ -1,6 +1,5 @@
 import { isNotJobAdTitle } from '../../../domain/not-job-ad.ts'
 import {
-  ConnectorAbortedError,
   throwIfAborted,
   toConnectorAd,
   type AdContent,
@@ -60,6 +59,12 @@ export type CompanyListTally = {
   admits(ad: AdContent): boolean
   /** Counts one separate read of an ad that failed. */
   readFailed(): void
+  /**
+   * Counts one entry of a list whose identifier was listed before, when it
+   * is not handed to `take` (a repeat of an ad whose read is already done,
+   * whatever its outcome).
+   */
+  repeated(): void
   /** The outcome once the whole list was read. */
   result(): ConnectorResult
 }
@@ -128,6 +133,10 @@ export function createCompanyListTally(options: {
     readFailed() {
       counts.failed++
     },
+    repeated() {
+      counts.received++
+      counts.duplicated++
+    },
     result() {
       const diagnostics = { ...counts }
       const issues = [
@@ -152,14 +161,28 @@ export function createCompanyListTally(options: {
 }
 
 /**
+ * A failed separate read of one ad, as the connector defines it: the ad is
+ * skipped and counted as failed, and the reading goes on. Any other error of
+ * a read, e.g. the HTTP helper's repeated network errors or timeouts, a body
+ * over the limit or a `Retry-After` beyond its limit, ends the fetch.
+ */
+export class AdReadFailedError extends Error {
+  constructor(message: string) {
+    super(message)
+    this.name = 'AdReadFailedError'
+  }
+}
+
+/**
  * Reads ads one at a time, for services that give an ad's content only in
  * a separate read, and hands them over in batches as they are read. A read
- * that throws, other than an abort, skips that ad and counts as failed; the
- * others are stored.
+ * that throws `AdReadFailedError` skips that ad and counts as failed; the
+ * others are stored. Any other error ends the fetch. A read that returns
+ * null hands nothing over.
  */
 export async function readAdsOneByOne<T>(
   references: readonly T[],
-  read: (reference: T, signal: AbortSignal) => Promise<AdContent>,
+  read: (reference: T, signal: AbortSignal) => Promise<AdContent | null>,
   tally: CompanyListTally,
   onBatch: BatchReceiver,
   signal: AbortSignal,
@@ -174,9 +197,10 @@ export async function readAdsOneByOne<T>(
   for (const reference of references) {
     throwIfAborted(signal)
     try {
-      batch.push(await read(reference, signal))
+      const ad = await read(reference, signal)
+      if (ad) batch.push(ad)
     } catch (error) {
-      if (error instanceof ConnectorAbortedError) throw error
+      if (!(error instanceof AdReadFailedError)) throw error
       tally.readFailed()
     }
     if (batch.length >= batchSize) await handOver()
@@ -188,10 +212,12 @@ export async function readAdsOneByOne<T>(
  * Reads the content of each ad of a list one at a time, for services whose
  * list gives an ad's identifier and title but its content only in a separate
  * read (company list connectors, part 4). Only an ad the tally admits is
- * read, once per identifier; any other entry of the list (not a job ad,
- * without an identifier or a title, or repeating an identifier listed
- * before) is handed to the tally as listed, which skips or rejects it. A
- * read that fails skips its ad and counts as failed.
+ * read, once per identifier; any other entry of the list (not a job ad, or
+ * without an identifier or a title) is handed to the tally as listed, which
+ * skips or rejects it. An entry repeating an identifier listed before is
+ * counted as a duplicate and not handed over, also when the read of the
+ * first one failed. A read that fails as the connector defines it
+ * (`AdReadFailedError`) skips its ad and counts as failed.
  */
 export async function readListedAdsOneByOne(
   listed: readonly AdContent[],
@@ -205,8 +231,12 @@ export async function readListedAdsOneByOne(
   await readAdsOneByOne(
     listed,
     async (ad, signal) => {
+      if (!tally.admits(ad)) return ad
       const id = ad.jobOfferKey.trim()
-      if (!tally.admits(ad) || reading.has(id)) return ad
+      if (reading.has(id)) {
+        tally.repeated()
+        return null
+      }
       reading.add(id)
       return read(ad, signal)
     },

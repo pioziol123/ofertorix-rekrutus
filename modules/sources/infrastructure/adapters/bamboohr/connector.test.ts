@@ -19,7 +19,11 @@ import {
 import { projectSourceAd } from '../../../domain/ad-projection.ts'
 import { sourceName } from '../../../domain/source-names.ts'
 import { panelScopeRequest } from '../../../domain/panel-syncs.ts'
-import { ConnectorError, type ConnectorAd } from '../connector.ts'
+import {
+  ConnectorError,
+  RetryDeferredError,
+  type ConnectorAd,
+} from '../connector.ts'
 import { sourceConnectors } from '../source-connectors.ts'
 import { bambooHrListNotFound, createBambooHrConnector } from './connector.ts'
 
@@ -423,6 +427,24 @@ describe('BambooHR completeness', () => {
     })
   })
 
+  it('CL-AC08: counts a repeat of an ad whose read failed as repeated and does not store it', async () => {
+    const { ads, result, requests } = await sync(entry('prezi'), {
+      listings: [a, b, a],
+      // The read of a answers "not found", as BambooHR answers an ad gone.
+      reads: { [b.id]: prezi.reads[b.id]! },
+    })
+    expect(requests).toEqual([
+      listUrl('prezi'),
+      adUrl('prezi', a.id),
+      adUrl('prezi', b.id),
+    ])
+    expect(ads.map((ad) => ad.externalId)).toEqual([b.id])
+    expect(result).toMatchObject({
+      complete: false,
+      diagnostics: { received: 2, duplicated: 1, failed: 1, stored: 1 },
+    })
+  })
+
   it('CL-AC08: rejects an entry without an identifier without reading it', async () => {
     // ASSUMPTION(oferty-pracy-amk.4/ASM-1): an entry built from a recorded one.
     const { ads, result, requests } = await sync(entry('prezi'), {
@@ -667,32 +689,71 @@ describe('BambooHR failures (CL-AC11)', () => {
     expect(onBatch).not.toHaveBeenCalled()
   })
 
-  it('counts a read of an ad without an answer within 30 seconds as a failed read', async () => {
+  /** A sync of Prezi's a and b where the read of a is answered by `readA`. */
+  async function syncWithRead(readA: () => Promise<Response>) {
     const prezi = recordedList('prezi')
     const [a, b] = prezi.listings as [Listing, Listing]
     const service = bambooHrService({
       prezi: { listings: [a, b], reads: prezi.reads },
     })
-    // The read of the first ad times out on every attempt.
+    const requests: string[] = []
     const connector = createBambooHrConnector(entry('prezi'), {
-      fetch: (input, init) =>
-        String(input) === adUrl('prezi', a.id)
-          ? Promise.reject(new DOMException('aborted', 'AbortError'))
-          : service.fetch(input, init),
+      fetch: (input, init) => {
+        requests.push(String(input))
+        return String(input) === adUrl('prezi', a.id)
+          ? readA()
+          : service.fetch(input, init)
+      },
       sleep: async () => {},
     })
-    const ads: ConnectorAd[] = []
-    const result = await connector.fetch(
+    const onBatch = vi.fn()
+    const fetched = connector.fetch(
       connector.scopeParameters(),
-      async (batch) => {
-        ads.push(...batch)
-      },
+      onBatch,
       new AbortController().signal,
     )
-    expect(ads.map((ad) => ad.externalId)).toEqual([b.id])
-    expect(result).toMatchObject({
-      complete: false,
-      diagnostics: { failed: 1 },
+    return { fetched, onBatch, requests, a }
+  }
+
+  it('ends the fetch when a read of an ad gets no answer on any attempt', async () => {
+    const { fetched, onBatch, requests, a } = await syncWithRead(() =>
+      Promise.reject(new DOMException('aborted', 'AbortError')),
+    )
+    await expect(fetched).rejects.toThrow(
+      new ConnectorError('BambooHR network error or timeout after retry'),
+    )
+    // The list, then three attempts of the first read; no further ad is read.
+    expect(requests).toEqual([
+      listUrl('prezi'),
+      ...Array(3).fill(adUrl('prezi', a.id)),
+    ])
+    expect(onBatch).not.toHaveBeenCalled()
+  })
+
+  it('ends the fetch when a read of an ad is larger than 20 MB', async () => {
+    const { fetched, requests } = await syncWithRead(async () => {
+      const chunk = new Uint8Array(1024 * 1024).fill(32)
+      let sent = 0
+      return new Response(
+        new ReadableStream<Uint8Array>({
+          pull(controller) {
+            if (sent++ > 21) controller.close()
+            else controller.enqueue(chunk)
+          },
+        }),
+        { status: 200 },
+      )
     })
+    await expect(fetched).rejects.toThrow('BambooHR response too large')
+    expect(requests).toHaveLength(2)
+  })
+
+  it('ends the fetch when a read of an ad is deferred beyond the retry limit', async () => {
+    const { fetched, requests } = await syncWithRead(
+      async () =>
+        new Response('', { status: 429, headers: { 'retry-after': '3600' } }),
+    )
+    await expect(fetched).rejects.toThrow(RetryDeferredError)
+    expect(requests).toHaveLength(2)
   })
 })
