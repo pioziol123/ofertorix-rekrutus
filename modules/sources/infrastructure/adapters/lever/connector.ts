@@ -2,28 +2,21 @@ import {
   companySourceId,
   type LeverCompanySource,
 } from '../../../domain/company-sources.ts'
-import { createCompanyListTally } from '../company-list/company-list.ts'
+import {
+  createCompanyListRequest,
+  createCompanyListTally,
+  type CompanyListTransport,
+} from '../company-list/company-list.ts'
 import {
   ConnectorError,
   throwIfAborted,
   type ScopeParameters,
   type SourceConnector,
 } from '../connector.ts'
-import { createHttpRequest, type Clock } from '../http-request.ts'
 import { translateLeverPosting } from './translate.ts'
-
-/** The transport a Lever connector uses; tests inject recorded answers. */
-export type LeverTransport = {
-  fetch?: typeof fetch
-  clock?: Clock
-  sleep?: (ms: number) => Promise<unknown>
-}
 
 const adapterVersion = 1
 const hosts = { us: 'api.lever.co', eu: 'api.eu.lever.co' } as const
-
-export const leverTimeoutMs = 30_000
-export const leverMaxBytes = 20 * 1024 * 1024
 
 /** The message stored with a sync of a list Lever does not know (CL-R10). */
 export const leverListNotFound = 'Company list not found on Lever'
@@ -52,15 +45,9 @@ type LeverParameters = Pick<LeverCompanySource, 'company' | 'region'>
  */
 export function createLeverConnector(
   entry: LeverCompanySource,
-  transport: LeverTransport = {},
+  transport: CompanyListTransport = {},
 ): SourceConnector {
-  const request = createHttpRequest({
-    label: 'Lever',
-    timeoutMs: leverTimeoutMs,
-    retries: 2,
-    maxBytes: leverMaxBytes,
-    ...transport,
-  })
+  const request = createCompanyListRequest('Lever', transport)
   return {
     name: companySourceId(entry),
     infersUnavailabilityFromAbsence: true,

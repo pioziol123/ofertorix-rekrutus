@@ -2,11 +2,10 @@ import {
   companySources,
   type CompanySource,
 } from '../../../domain/company-sources.ts'
+import { createAshbyConnector } from '../ashby/connector.ts'
 import type { SourceConnector } from '../connector.ts'
-import {
-  createLeverConnector,
-  type LeverTransport,
-} from '../lever/connector.ts'
+import { createLeverConnector } from '../lever/connector.ts'
+import type { CompanyListTransport } from './company-list.ts'
 
 /**
  * One connector instance per entry of the list of company sources, enabled
@@ -14,12 +13,14 @@ import {
  */
 export function createCompanyListConnectors(
   entries: readonly CompanySource[] = companySources,
-  transport: LeverTransport = {},
+  transport: CompanyListTransport = {},
 ): SourceConnector[] {
   return entries.map((entry) => {
     switch (entry.service) {
       case 'lever':
         return createLeverConnector(entry, transport)
+      case 'ashby':
+        return createAshbyConnector(entry, transport)
     }
   })
 }

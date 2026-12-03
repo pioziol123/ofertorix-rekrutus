@@ -19,6 +19,7 @@ export { companySources }
 /** Every service with a company list connector, with its display name. */
 export const companyListServices = {
   lever: { name: 'Lever' },
+  ashby: { name: 'Ashby' },
 } as const
 
 export type CompanyListService = keyof typeof companyListServices
@@ -37,11 +38,27 @@ export type LeverCompanySource = Entry & {
   region: 'us' | 'eu'
 }
 
-export type CompanySource = LeverCompanySource
+/**
+ * A company list on Ashby (AS-R01). `company` is the board name as written,
+ * which may hold capitals and spaces, e.g. `Applied Compute`; the list is
+ * read with it as given.
+ */
+export type AshbyCompanySource = Entry & { service: 'ashby' }
 
-/** The source id `<service>-<company identifier>`, e.g. `lever-1inch`. */
+export type CompanySource = LeverCompanySource | AshbyCompanySource
+
+/**
+ * The source id `<service>-<company identifier>`, e.g. `lever-1inch`. Ashby
+ * ignores the case of a board name, so its identifier is the board name in
+ * lower case with each space replaced by a hyphen, e.g.
+ * `ashby-applied-compute` (AS-R03).
+ */
 export function companySourceId(entry: CompanySource): string {
-  return `${entry.service}-${entry.company}`
+  const company =
+    entry.service === 'ashby'
+      ? entry.company.toLowerCase().replaceAll(' ', '-')
+      : entry.company
+  return `${entry.service}-${company}`
 }
 
 /** The display name `<company name> · <service>`, e.g. "1inch · Lever". */

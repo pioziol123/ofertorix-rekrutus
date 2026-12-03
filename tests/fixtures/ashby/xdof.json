@@ -1,0 +1,30 @@
+{
+  "jobs": [
+    {
+      "id": "e6b72e0d-1256-4230-be81-34bcf67d8b0e",
+      "title": "Interior Designer",
+      "department": "Software Engineering",
+      "team": "Product",
+      "employmentType": "FullTime",
+      "location": "Jakarta Onsite",
+      "shouldDisplayCompensationOnJobPostings": false,
+      "secondaryLocations": [],
+      "publishedAt": "2026-11-19T07:55:52.086+00:00",
+      "isListed": true,
+      "isRemote": null,
+      "workplaceType": null,
+      "address": null,
+      "jobUrl": "https://jobs.ashbyhq.com/XDOF/e6b72e0d-1256-4230-be81-34bcf67d8b0e",
+      "applyUrl": "https://jobs.ashbyhq.com/XDOF/e6b72e0d-1256-4230-be81-34bcf67d8b0e/application",
+      "descriptionHtml": "<p style=\"min-height:1.5em\">We are looking for a detail-oriented Interior Designer to produce floor plans, 3D visualizations, and construction-ready drawing sets for our multi-story robotics facility in Bintaro. Working closely with your manager and project team, you will translate operational briefs into clear, accurate design packages for both permanent floor build-outs and recurring monthly space modifications.<br /><br /><strong>Key Responsibilities</strong></p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\"><strong>2D Space Planning: </strong>Draft and modify floor plans and spatial layouts for permanent build-outs and monthly training scenarios.</p></li><li><p style=\"min-height:1.5em\"><strong>3D Modeling &amp; Visualization: </strong>Build accurate SketchUp 3D models and visual renders to present spatial concepts and finishes for internal approval.</p>",
+      "descriptionPlain": "We are looking for a detail-oriented Interior Designer to produce floor plans, 3D visualizations, and construction-ready drawing sets for our multi-story robotics facility in Bintaro. Working closely with your manager and project team, you will translate operational briefs into clear, accurate desig",
+      "compensation": {
+        "compensationTierSummary": null,
+        "scrapeableCompensationSalarySummary": null,
+        "compensationTiers": [],
+        "summaryComponents": []
+      }
+    }
+  ],
+  "apiVersion": "1"
+}

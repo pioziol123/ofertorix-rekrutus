@@ -1,0 +1,62 @@
+{
+  "jobs": [
+    {
+      "id": "78b3572b-7e3a-4bce-b933-85da8458e916",
+      "title": "Deployment Specialist (Contract)",
+      "department": "Operations",
+      "team": "Operations",
+      "employmentType": "Contract",
+      "location": "San Francisco",
+      "shouldDisplayCompensationOnJobPostings": true,
+      "secondaryLocations": [],
+      "publishedAt": "2026-10-14T16:51:53.355+00:00",
+      "isListed": true,
+      "isRemote": false,
+      "workplaceType": "OnSite",
+      "address": {
+        "postalAddress": {
+          "addressRegion": "California",
+          "addressCountry": "United States",
+          "addressLocality": "San Francisco"
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/Lance/78b3572b-7e3a-4bce-b933-85da8458e916",
+      "applyUrl": "https://jobs.ashbyhq.com/Lance/78b3572b-7e3a-4bce-b933-85da8458e916/application",
+      "descriptionHtml": "<p style=\"min-height:1.5em\"><strong>Deployment Specialist (Contract)</strong><br />On-site at hotels across the US (NYC, Florida, DC, LA and beyond) · Contract · All travel included</p><h3>About Lance</h3><p style=\"min-height:1.5em\">Lance (YC W26) runs hotel operations with AI agents, from the front desk to back-of-house and sales. We operate for 50+ hotels across Marriott, Hilton and Hyatt brands, and we're growing fast.</p><h3>The role</h3><p style=\"min-height:1.5em\">Deployment Specialists are the face of Lance on property. This is customer success and business operations combined with hands-on deployment. You'll fly across the US with a partner, stay at Lance-contracted hotels, and own each hotel's setup and success on Lance.</p><h3>What you'll do</h3><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\">Build real relationships with each hotel's leadership and staff</p>",
+      "descriptionPlain": "Deployment Specialist (Contract)\nOn-site at hotels across the US (NYC, Florida, DC, LA and beyond) · Contract · All travel included\n\n\nABOUT LANCE\n\nLance (YC W26) runs hotel operations with AI agents, from the front desk to back-of-house and sales. We operate for 50+ hotels across Marriott, Hilton an",
+      "compensation": {
+        "compensationTierSummary": "$900 once • Paid per deployment (contract). Expect about 8 deployments per month (roughly $7,200/month).",
+        "scrapeableCompensationSalarySummary": null,
+        "compensationTiers": [
+          {
+            "id": "ab76078d-6ccb-45bf-a4cf-e50e8732ab41",
+            "tierSummary": "Per deployment $900 once • Paid per deployment (contract). Expect about 8 deployments per month (roughly $7,200/month).",
+            "title": "Contract",
+            "additionalInformation": "Paid per deployment (contract). Expect about 8 deployments per month (roughly $7,200/month).",
+            "components": [
+              {
+                "id": "ac138f0c-5661-4c73-8989-92db7904549c",
+                "summary": "Per deployment $900 once",
+                "compensationType": "Salary",
+                "interval": "1 TIME",
+                "currencyCode": "USD",
+                "minValue": 900,
+                "maxValue": 900
+              }
+            ]
+          }
+        ],
+        "summaryComponents": [
+          {
+            "compensationType": "Salary",
+            "interval": "1 TIME",
+            "currencyCode": "USD",
+            "minValue": 900,
+            "maxValue": 900
+          }
+        ]
+      }
+    }
+  ],
+  "apiVersion": "1"
+}

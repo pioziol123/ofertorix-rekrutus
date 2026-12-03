@@ -1,0 +1,72 @@
+{
+  "jobs": [
+    {
+      "id": "69448319-5261-4828-a5c2-af35dc8c42b0",
+      "title": "Technical Interns and New Grads",
+      "department": "Other",
+      "team": "Other",
+      "employmentType": "Intern",
+      "location": "New York City",
+      "shouldDisplayCompensationOnJobPostings": true,
+      "secondaryLocations": [
+        {
+          "location": "London",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "UK",
+              "addressLocality": "London"
+            }
+          }
+        }
+      ],
+      "publishedAt": "2026-09-29T12:03:02.966+00:00",
+      "isListed": true,
+      "isRemote": false,
+      "workplaceType": "OnSite",
+      "address": {
+        "postalAddress": {
+          "addressRegion": "NY",
+          "addressCountry": "United States",
+          "addressLocality": "New York City"
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/generalintuition-medal/69448319-5261-4828-a5c2-af35dc8c42b0",
+      "applyUrl": "https://jobs.ashbyhq.com/generalintuition-medal/69448319-5261-4828-a5c2-af35dc8c42b0/application",
+      "descriptionHtml": "<h2><strong>About The Company</strong></h2><p style=\"min-height:1.5em\">General Intuition is the frontier lab for acting in space and time. We build large action models and world models that can perceive, predict, and act across virtual and physical environments. General Intuition builds on the strength of Medal, the world's largest and fastest-growing platform for gaming clips, where millions of gamers capture, share, and discover new games every year. We've raised over $650M from Khosla, GC, Valor, and Point72 since October 2025, and recently closed our latest round at a $6.2B valuation.</p><h2><strong>The Role</strong></h2><p style=\"min-height:1.5em\">While we don't have a structured internship or new grad program, we're always looking for curious, resourceful builders at General Intuition. Internships are tailored to the candidate, so no formal job description exists today.</p>",
+      "descriptionPlain": "ABOUT THE COMPANY\n\nGeneral Intuition is the frontier lab for acting in space and time. We build large action models and world models that can perceive, predict, and act across virtual and physical environments. General Intuition builds on the strength of Medal, the world's largest and fastest-growin",
+      "compensation": {
+        "compensationTierSummary": "$4K – $15K per month",
+        "scrapeableCompensationSalarySummary": null,
+        "compensationTiers": [
+          {
+            "id": "fb6ff277-d606-484b-b1f2-e9fa7cf6b296",
+            "tierSummary": "$4K – $15K per month",
+            "title": null,
+            "additionalInformation": null,
+            "components": [
+              {
+                "id": "01212f57-f872-4ba6-a45f-ad902225e9e5",
+                "summary": "$4K – $15K per month",
+                "compensationType": "Salary",
+                "interval": "1 MONTH",
+                "currencyCode": "USD",
+                "minValue": 4000,
+                "maxValue": 15000
+              }
+            ]
+          }
+        ],
+        "summaryComponents": [
+          {
+            "compensationType": "Salary",
+            "interval": "1 MONTH",
+            "currencyCode": "USD",
+            "minValue": 4000,
+            "maxValue": 15000
+          }
+        ]
+      }
+    }
+  ],
+  "apiVersion": "1"
+}

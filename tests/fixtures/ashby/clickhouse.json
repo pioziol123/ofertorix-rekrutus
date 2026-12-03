@@ -1,0 +1,332 @@
+{
+  "jobs": [
+    {
+      "id": "2d3f9ad1-4471-4bf6-a13f-8a5636cacbc2",
+      "title": "Langfuse - Senior Product Designer",
+      "department": "Engineering",
+      "team": "Engineering",
+      "employmentType": "FullTime",
+      "location": "Germany",
+      "shouldDisplayCompensationOnJobPostings": true,
+      "secondaryLocations": [
+        {
+          "location": "Poland",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "Poland",
+              "addressCountry": "Poland",
+              "addressLocality": "Warsaw"
+            }
+          }
+        },
+        {
+          "location": "Portugal",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "Portugal",
+              "addressCountry": "Portugal",
+              "addressLocality": "Porto"
+            }
+          }
+        },
+        {
+          "location": "France",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "France",
+              "addressCountry": "France",
+              "addressLocality": "Paris"
+            }
+          }
+        },
+        {
+          "location": "United Kingdom",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "England",
+              "addressCountry": "United Kingdom",
+              "addressLocality": "London"
+            }
+          }
+        },
+        {
+          "location": "Spain",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "Spain",
+              "addressCountry": "Spain",
+              "addressLocality": "Madrid"
+            }
+          }
+        },
+        {
+          "location": "Italy",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "Italy",
+              "addressCountry": "Italy",
+              "addressLocality": "Rome"
+            }
+          }
+        },
+        {
+          "location": "Eastern US",
+          "address": {
+            "postalAddress": {}
+          }
+        },
+        {
+          "location": "The Netherlands",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "Netherlands",
+              "addressCountry": "Netherlands",
+              "addressLocality": "Amsterdam"
+            }
+          }
+        },
+        {
+          "location": "Switzerland",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "Switzerland",
+              "addressCountry": "Switzerland",
+              "addressLocality": "Zurich"
+            }
+          }
+        }
+      ],
+      "publishedAt": "2026-11-20T14:38:33.614+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "address": {
+        "postalAddress": {
+          "addressRegion": "Germany",
+          "addressCountry": "Germany",
+          "addressLocality": "Berlin"
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/clickhouse/2d3f9ad1-4471-4bf6-a13f-8a5636cacbc2",
+      "applyUrl": "https://jobs.ashbyhq.com/clickhouse/2d3f9ad1-4471-4bf6-a13f-8a5636cacbc2/application",
+      "descriptionHtml": "<h2>Why Design at Langfuse</h2><p style=\"min-height:1.5em\"><strong>Your work will shape how engineers build with AI.</strong></p><p style=\"min-height:1.5em\">Langfuse is the primary interface engineers use to debug, evaluate, and improve their LLM applications. The experience you ship will be used for hours each day by thousands of developers and non-developers. They'll tell you about it in GitHub issues, on X, and in our community Slack channels. Everything we build is open source (MIT-licensed) and immediately visible.</p>",
+      "descriptionPlain": "WHY DESIGN AT LANGFUSE\n\nYour work will shape how engineers build with AI.\n\nLangfuse is the primary interface engineers use to debug, evaluate, and improve their LLM applications. The experience you ship will be used for hours each day by thousands of developers and non-developers. They'll tell you a",
+      "compensation": {
+        "compensationTierSummary": "$142.2K – $216.5K • Offers Equity • Multiple Ranges",
+        "scrapeableCompensationSalarySummary": "$142,200 - $216,500",
+        "compensationTiers": [
+          {
+            "id": "5d44ce9f-3623-4b37-9ed2-2854a461a866",
+            "tierSummary": "$158,000 – $216,500 • Offers Equity",
+            "title": "US Premium (NYC, SF, LA, Seattle)",
+            "additionalInformation": null,
+            "components": [
+              {
+                "id": "a0fff1cb-4973-47b8-a766-3780e4e8edc8",
+                "summary": "Offers Equity",
+                "compensationType": "EquityPercentage",
+                "interval": "NONE",
+                "currencyCode": null,
+                "minValue": null,
+                "maxValue": null
+              },
+              {
+                "id": "2866299a-c1f6-4175-b91d-ac65c95a89ab",
+                "summary": "$158,000 – $216,500",
+                "compensationType": "Salary",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": 158000,
+                "maxValue": 216500
+              }
+            ]
+          },
+          {
+            "id": "7cb20ee5-8257-4c80-bf19-f6435f740e6a",
+            "tierSummary": "$142,200 – $194,850 • Offers Equity",
+            "title": "All Other US Locations",
+            "additionalInformation": null,
+            "components": [
+              {
+                "id": "2f891988-2026-4cad-abb3-8e4e5219a3e8",
+                "summary": "Offers Equity",
+                "compensationType": "EquityPercentage",
+                "interval": "NONE",
+                "currencyCode": null,
+                "minValue": null,
+                "maxValue": null
+              },
+              {
+                "id": "00f3df99-6b92-429e-8f9a-54976da74a76",
+                "summary": "$142,200 – $194,850",
+                "compensationType": "Salary",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": 142200,
+                "maxValue": 194850
+              }
+            ]
+          },
+          {
+            "id": "4cb14c8e-d306-4247-86f9-f2eaf5e26abb",
+            "tierSummary": "€90,000 – €160,000 • Offers Equity",
+            "title": "Europe",
+            "additionalInformation": null,
+            "components": [
+              {
+                "id": "5721497e-14ee-4f09-8ded-c3883d20b747",
+                "summary": "€90,000 – €160,000",
+                "compensationType": "Salary",
+                "interval": "1 YEAR",
+                "currencyCode": "EUR",
+                "minValue": 90000,
+                "maxValue": 160000
+              },
+              {
+                "id": "e39022d6-b9c0-4f5f-94f7-c5082e90167a",
+                "summary": "Offers Equity",
+                "compensationType": "EquityPercentage",
+                "interval": "NONE",
+                "currencyCode": null,
+                "minValue": null,
+                "maxValue": null
+              }
+            ]
+          }
+        ],
+        "summaryComponents": [
+          {
+            "compensationType": "EquityPercentage",
+            "minValue": null,
+            "maxValue": null,
+            "interval": "1 YEAR"
+          },
+          {
+            "minValue": 142200,
+            "maxValue": 216500,
+            "currencyCode": "USD",
+            "interval": "1 YEAR",
+            "compensationType": "Salary"
+          }
+        ]
+      }
+    },
+    {
+      "id": "086c4dd1-217d-48f8-9d62-e57542e16dbe",
+      "title": "Cloud Database Infrastructure Engineer (EMEA Remote)",
+      "department": "Engineering",
+      "team": "Engineering",
+      "employmentType": "FullTime",
+      "location": "EMEA",
+      "shouldDisplayCompensationOnJobPostings": false,
+      "secondaryLocations": [
+        {
+          "location": "Denmark",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "Denmark",
+              "addressCountry": "Denmark",
+              "addressLocality": "Copenhagen"
+            }
+          }
+        },
+        {
+          "location": "Portugal",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "Portugal",
+              "addressCountry": "Portugal",
+              "addressLocality": "Porto"
+            }
+          }
+        },
+        {
+          "location": "France",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "France",
+              "addressCountry": "France",
+              "addressLocality": "Paris"
+            }
+          }
+        },
+        {
+          "location": "United Kingdom",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "England",
+              "addressCountry": "United Kingdom",
+              "addressLocality": "London"
+            }
+          }
+        },
+        {
+          "location": "Spain",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "Spain",
+              "addressCountry": "Spain",
+              "addressLocality": "Madrid"
+            }
+          }
+        },
+        {
+          "location": "Germany",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "Germany",
+              "addressCountry": "Germany",
+              "addressLocality": "Berlin"
+            }
+          }
+        },
+        {
+          "location": "Italy",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "Italy",
+              "addressCountry": "Italy",
+              "addressLocality": "Rome"
+            }
+          }
+        },
+        {
+          "location": "Sweden",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "Sweden",
+              "addressCountry": "Sweden",
+              "addressLocality": "Stockholm"
+            }
+          }
+        },
+        {
+          "location": "The Netherlands",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "Netherlands",
+              "addressCountry": "Netherlands",
+              "addressLocality": "Amsterdam"
+            }
+          }
+        }
+      ],
+      "publishedAt": "2026-02-02T18:50:01.486+00:00",
+      "isListed": true,
+      "isRemote": null,
+      "workplaceType": "Remote",
+      "address": null,
+      "jobUrl": "https://jobs.ashbyhq.com/clickhouse/086c4dd1-217d-48f8-9d62-e57542e16dbe",
+      "applyUrl": "https://jobs.ashbyhq.com/clickhouse/086c4dd1-217d-48f8-9d62-e57542e16dbe/application",
+      "descriptionHtml": "<p style=\"min-height:1.5em\"><strong>About the team</strong></p><p style=\"min-height:1.5em\">The Cloud Scaling team is dedicated to implementing robust capabilities within the ClickHouse cloud environment. We seek exceptional software engineers to develop and maintain the infrastructure to transform ClickHouse into a fully functional serverless database solution. Collaborating closely with the core database team, we are actively working on evolving ClickHouse into a cloud-native database system. Additionally, we engage with other cloud teams to drive continuous improvements in cloud infrastructure for enhanced performance and scalability.</p><p style=\"min-height:1.5em\"><strong>What will you do?</strong></p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\">Build a cutting-edge cloud-native database platform on top of the public cloud.</p>",
+      "descriptionPlain": "About the team\n\nThe Cloud Scaling team is dedicated to implementing robust capabilities within the ClickHouse cloud environment. We seek exceptional software engineers to develop and maintain the infrastructure to transform ClickHouse into a fully functional serverless database solution. Collaborati",
+      "compensation": {
+        "compensationTierSummary": null,
+        "scrapeableCompensationSalarySummary": null,
+        "compensationTiers": [],
+        "summaryComponents": []
+      }
+    }
+  ],
+  "apiVersion": "1"
+}

@@ -1,0 +1,62 @@
+{
+  "jobs": [
+    {
+      "id": "89bc861e-3730-4d0e-8314-beff86ae4014",
+      "title": "Assembly Associate",
+      "department": "Manufacturing",
+      "team": "Manufacturing",
+      "employmentType": "FullTime",
+      "location": "Redwood City, CA",
+      "shouldDisplayCompensationOnJobPostings": true,
+      "secondaryLocations": [],
+      "publishedAt": "2025-12-30T19:24:28.048+00:00",
+      "isListed": true,
+      "isRemote": false,
+      "workplaceType": "OnSite",
+      "address": {
+        "postalAddress": {
+          "addressRegion": "California",
+          "addressCountry": "United States",
+          "addressLocality": "Redwood City"
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/sunday/89bc861e-3730-4d0e-8314-beff86ae4014",
+      "applyUrl": "https://jobs.ashbyhq.com/sunday/89bc861e-3730-4d0e-8314-beff86ae4014/application",
+      "descriptionHtml": "<p style=\"min-height:1.5em\"><strong>Join Us in Building the Future of Home Robotics</strong></p><p style=\"min-height:1.5em\">At Sunday, we're developing personal robots to reclaim the hours lost to repetitive tasks. We're focused on an ambitious goal to make generalized robots broadly accessible, enabling households to take back quality time.</p><p style=\"min-height:1.5em\">We have spent the last 2 years  building a talented team, securing capital, and validating our technology. We are now seeking passionate individuals to join us in the next phase of our growth. If you are ready to apply your skills to the forefront of robotics innovation, we’d love to hear from you.</p><p style=\"min-height:1.5em\"></p><p style=\"min-height:1.5em\"><strong>What to Expect</strong></p>",
+      "descriptionPlain": "Join Us in Building the Future of Home Robotics\n\nAt Sunday, we're developing personal robots to reclaim the hours lost to repetitive tasks. We're focused on an ambitious goal to make generalized robots broadly accessible, enabling households to take back quality time.\n\nWe have spent the last 2 years",
+      "compensation": {
+        "compensationTierSummary": "$32 per hour",
+        "scrapeableCompensationSalarySummary": null,
+        "compensationTiers": [
+          {
+            "id": "e0a55a8d-d669-4fbf-814f-a213dfb04765",
+            "tierSummary": "$32 per hour",
+            "title": null,
+            "additionalInformation": null,
+            "components": [
+              {
+                "id": "f1bc44dd-c241-4764-b215-0d99e0be5509",
+                "summary": "$32 per hour",
+                "compensationType": "Salary",
+                "interval": "1 HOUR",
+                "currencyCode": "USD",
+                "minValue": 32,
+                "maxValue": 32
+              }
+            ]
+          }
+        ],
+        "summaryComponents": [
+          {
+            "compensationType": "Salary",
+            "interval": "1 HOUR",
+            "currencyCode": "USD",
+            "minValue": 32,
+            "maxValue": 32
+          }
+        ]
+      }
+    }
+  ],
+  "apiVersion": "1"
+}

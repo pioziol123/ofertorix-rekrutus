@@ -8,6 +8,35 @@ import {
   type ConnectorAd,
   type ConnectorResult,
 } from '../connector.ts'
+import { createHttpRequest, type Clock } from '../http-request.ts'
+
+/** The transport of a company list connector; tests inject recorded answers. */
+export type CompanyListTransport = {
+  fetch?: typeof fetch
+  clock?: Clock
+  sleep?: (ms: number) => Promise<unknown>
+}
+
+export const companyListTimeoutMs = 30_000
+export const companyListMaxBytes = 20 * 1024 * 1024
+
+/**
+ * The HTTP request of a company list connector (CL-R11): a temporary
+ * failure is retried twice, each request waits at most 30 s and a body
+ * over 20 MB fails the sync.
+ */
+export function createCompanyListRequest(
+  label: string,
+  transport: CompanyListTransport = {},
+) {
+  return createHttpRequest({
+    label,
+    timeoutMs: companyListTimeoutMs,
+    retries: 2,
+    maxBytes: companyListMaxBytes,
+    ...transport,
+  })
+}
 
 /**
  * Shared decisions of every company list connector (company list

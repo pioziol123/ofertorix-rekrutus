@@ -1,0 +1,1040 @@
+{
+  "jobs": [
+    {
+      "id": "b255763c-e998-4937-a40d-15d310a0c39a",
+      "title": "Remote Sr. Product Manager (m/f/d)",
+      "department": "Product & Engineering",
+      "team": "Product & Engineering",
+      "employmentType": "FullTime",
+      "location": "Remote Germany",
+      "shouldDisplayCompensationOnJobPostings": true,
+      "secondaryLocations": [
+        {
+          "location": "Remote Portugal",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Portugal",
+              "addressLocality": ""
+            }
+          }
+        },
+        {
+          "location": "Remote Belgium",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Belgium",
+              "addressLocality": ""
+            }
+          }
+        },
+        {
+          "location": "Remote Ireland",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Ireland"
+            }
+          }
+        },
+        {
+          "location": "Remote Austria",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Austria",
+              "addressLocality": ""
+            }
+          }
+        },
+        {
+          "location": "Remote Spain",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Spain"
+            }
+          }
+        },
+        {
+          "location": "Remote United Kingdom",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "United Kingdom",
+              "addressLocality": ""
+            }
+          }
+        }
+      ],
+      "publishedAt": "2026-11-27T10:35:54.650+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "address": {
+        "postalAddress": {
+          "addressCountry": "Germany",
+          "addressLocality": ""
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/roompricegenie/b255763c-e998-4937-a40d-15d310a0c39a",
+      "applyUrl": "https://jobs.ashbyhq.com/roompricegenie/b255763c-e998-4937-a40d-15d310a0c39a/application",
+      "descriptionHtml": "<p style=\"min-height:1.5em\"><strong>About RoomPriceGenie</strong> ✨🧞‍♂️</p><p style=\"min-height:1.5em\">Founded in 2017, RoomPriceGenie is dedicated to helping hoteliers around the globe achieve optimal pricing. 🌍 We understand that many small hotels face challenges with digitalization, making their operations increasingly complex and often resulting in lost revenue. This is where we come in!</p><p style=\"min-height:1.5em\">We have developed a powerful solution that enables hotels to set the right prices in just seconds. ⏱️ Our state-of-the-art algorithm analyzes both internal hotel data and market trends to recommend pricing strategies that enhance revenue and improve booking rates. </p>",
+      "descriptionPlain": "About RoomPriceGenie ✨🧞‍♂️\n\nFounded in 2017, RoomPriceGenie is dedicated to helping hoteliers around the globe achieve optimal pricing. 🌍 We understand that many small hotels face challenges with digitalization, making their operations increasingly complex and often resulting in lost revenue. This",
+      "compensation": {
+        "compensationTierSummary": "€100K – €120K",
+        "scrapeableCompensationSalarySummary": "€100K - €120K",
+        "compensationTiers": [
+          {
+            "id": "b292ace8-b4e3-4127-9608-29586287c675",
+            "tierSummary": "€100K – €120K",
+            "title": null,
+            "additionalInformation": null,
+            "components": [
+              {
+                "id": "c289127a-4953-4692-a5e9-7583e6e3320f",
+                "summary": "€100K – €120K",
+                "compensationType": "Salary",
+                "interval": "1 YEAR",
+                "currencyCode": "EUR",
+                "minValue": 100000,
+                "maxValue": 120000
+              }
+            ]
+          }
+        ],
+        "summaryComponents": [
+          {
+            "compensationType": "Salary",
+            "interval": "1 YEAR",
+            "currencyCode": "EUR",
+            "minValue": 100000,
+            "maxValue": 120000
+          }
+        ]
+      }
+    },
+    {
+      "id": "db4ce52e-8d79-4d71-ab98-75d0d0e9cec4",
+      "title": "Remote Sales Development Representative North America (m/f/d)",
+      "department": "Sales Development",
+      "team": "Sales Development",
+      "employmentType": "FullTime",
+      "location": "Remote United States",
+      "shouldDisplayCompensationOnJobPostings": false,
+      "secondaryLocations": [
+        {
+          "location": "Remote Canada",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Canada"
+            }
+          }
+        }
+      ],
+      "publishedAt": "2026-10-27T15:47:43.726+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "address": {
+        "postalAddress": {
+          "addressCountry": "United States"
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/roompricegenie/db4ce52e-8d79-4d71-ab98-75d0d0e9cec4",
+      "applyUrl": "https://jobs.ashbyhq.com/roompricegenie/db4ce52e-8d79-4d71-ab98-75d0d0e9cec4/application",
+      "descriptionHtml": "<p style=\"min-height:1.5em\"><strong>About RoomPriceGenie</strong> ✨🧞‍♂️</p><p style=\"min-height:1.5em\">Founded in 2017, RoomPriceGenie is dedicated to helping hoteliers around the globe achieve optimal pricing. 🌍 We understand that many small hotels face challenges with digitalization, making their operations increasingly complex and often resulting in lost revenue. This is where we come in!</p><p style=\"min-height:1.5em\">We have developed a powerful solution that enables hotels to set the right prices in just seconds. ⏱️ Our state-of-the-art algorithm analyzes both internal hotel data and market trends to recommend pricing strategies that enhance revenue and improve booking rates. </p>",
+      "descriptionPlain": "About RoomPriceGenie ✨🧞‍♂️\n\nFounded in 2017, RoomPriceGenie is dedicated to helping hoteliers around the globe achieve optimal pricing. 🌍 We understand that many small hotels face challenges with digitalization, making their operations increasingly complex and often resulting in lost revenue. This",
+      "compensation": {
+        "compensationTierSummary": null,
+        "scrapeableCompensationSalarySummary": null,
+        "compensationTiers": [],
+        "summaryComponents": []
+      }
+    },
+    {
+      "id": "77377bb8-8477-40f2-835f-0573241e20c3",
+      "title": "Remote (Sr.) Sales Manager Germany (m/f/d)",
+      "department": "Sales & Revenue",
+      "team": "Sales & Revenue",
+      "employmentType": "FullTime",
+      "location": "Remote Germany",
+      "shouldDisplayCompensationOnJobPostings": true,
+      "secondaryLocations": [
+        {
+          "location": "Remote Portugal",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Portugal",
+              "addressLocality": ""
+            }
+          }
+        },
+        {
+          "location": "Remote Ireland",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Ireland"
+            }
+          }
+        },
+        {
+          "location": "Remote Austria",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Austria",
+              "addressLocality": ""
+            }
+          }
+        },
+        {
+          "location": "Remote Spain",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Spain"
+            }
+          }
+        },
+        {
+          "location": "Remote United Kingdom",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "United Kingdom",
+              "addressLocality": ""
+            }
+          }
+        }
+      ],
+      "publishedAt": "2026-12-03T09:57:07.440+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "address": {
+        "postalAddress": {
+          "addressCountry": "Germany",
+          "addressLocality": ""
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/roompricegenie/77377bb8-8477-40f2-835f-0573241e20c3",
+      "applyUrl": "https://jobs.ashbyhq.com/roompricegenie/77377bb8-8477-40f2-835f-0573241e20c3/application",
+      "descriptionHtml": "<p style=\"min-height:1.5em\"><strong>About RoomPriceGenie</strong> ✨🧞‍♂️</p><p style=\"min-height:1.5em\">Founded in 2017, RoomPriceGenie is dedicated to helping hoteliers around the globe achieve optimal pricing. 🌍 We understand that many small hotels face challenges with digitalization, making their operations increasingly complex and often resulting in lost revenue. This is where we come in!</p><p style=\"min-height:1.5em\">We have developed a powerful solution that enables hotels to set the right prices in just seconds. ⏱️ Our state-of-the-art algorithm analyzes both internal hotel data and market trends to recommend pricing strategies that enhance revenue and improve booking rates. </p>",
+      "descriptionPlain": "About RoomPriceGenie ✨🧞‍♂️\n\nFounded in 2017, RoomPriceGenie is dedicated to helping hoteliers around the globe achieve optimal pricing. 🌍 We understand that many small hotels face challenges with digitalization, making their operations increasingly complex and often resulting in lost revenue. This",
+      "compensation": {
+        "compensationTierSummary": "€45K – €59K • Offers Commission",
+        "scrapeableCompensationSalarySummary": "€45K - €59K",
+        "compensationTiers": [
+          {
+            "id": "49684560-65bb-4196-9815-a0463d67f7c5",
+            "tierSummary": "Estimated Base Salary (depending on seniority level) €45K – €59K • Offers Commission",
+            "title": null,
+            "additionalInformation": null,
+            "components": [
+              {
+                "id": "dadd9268-2ca0-44b3-ab03-1c174c3c480c",
+                "summary": "Estimated Base Salary (depending on seniority level) €45K – €59K",
+                "compensationType": "Salary",
+                "interval": "1 YEAR",
+                "currencyCode": "EUR",
+                "minValue": 45000,
+                "maxValue": 59000
+              },
+              {
+                "id": "d9d4d25b-c497-4cdf-be4e-1a8eaee897ba",
+                "summary": "Offers Commission",
+                "compensationType": "Commission",
+                "interval": "1 YEAR",
+                "currencyCode": "EUR",
+                "minValue": null,
+                "maxValue": null
+              }
+            ]
+          }
+        ],
+        "summaryComponents": [
+          {
+            "compensationType": "Salary",
+            "interval": "1 YEAR",
+            "currencyCode": "EUR",
+            "minValue": 45000,
+            "maxValue": 59000
+          },
+          {
+            "compensationType": "Commission",
+            "interval": "1 YEAR",
+            "currencyCode": "EUR",
+            "minValue": null,
+            "maxValue": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "1a8e6c59-9eb5-4d62-94f9-871fc9a7c0d4",
+      "title": "Remote Head of UX (m/f/d)",
+      "department": "Product & Engineering",
+      "team": "Product & Engineering",
+      "employmentType": "FullTime",
+      "location": "Remote Germany",
+      "shouldDisplayCompensationOnJobPostings": true,
+      "secondaryLocations": [
+        {
+          "location": "Remote Portugal",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Portugal",
+              "addressLocality": ""
+            }
+          }
+        },
+        {
+          "location": "Remote Belgium",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Belgium",
+              "addressLocality": ""
+            }
+          }
+        },
+        {
+          "location": "Remote Ireland",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Ireland"
+            }
+          }
+        },
+        {
+          "location": "Remote Austria",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Austria",
+              "addressLocality": ""
+            }
+          }
+        },
+        {
+          "location": "Remote Spain",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Spain"
+            }
+          }
+        },
+        {
+          "location": "Remote UK",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Ireland",
+              "addressLocality": ""
+            }
+          }
+        }
+      ],
+      "publishedAt": "2026-10-16T08:23:47.703+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "address": {
+        "postalAddress": {
+          "addressCountry": "Germany",
+          "addressLocality": ""
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/roompricegenie/1a8e6c59-9eb5-4d62-94f9-871fc9a7c0d4",
+      "applyUrl": "https://jobs.ashbyhq.com/roompricegenie/1a8e6c59-9eb5-4d62-94f9-871fc9a7c0d4/application",
+      "descriptionHtml": "<p style=\"min-height:1.5em\"><strong>About RoomPriceGenie</strong> ✨🧞‍♂️</p><p style=\"min-height:1.5em\">Founded in 2017, RoomPriceGenie is dedicated to helping hoteliers around the globe achieve optimal pricing. 🌍 We understand that many small hotels face challenges with digitalization, making their operations increasingly complex and often resulting in lost revenue. This is where we come in!</p><p style=\"min-height:1.5em\">We have developed a powerful solution that enables hotels to set the right prices in just seconds. ⏱️ Our state-of-the-art algorithm analyzes both internal hotel data and market trends to recommend pricing strategies that enhance revenue and improve booking rates. </p>",
+      "descriptionPlain": "About RoomPriceGenie ✨🧞‍♂️\n\nFounded in 2017, RoomPriceGenie is dedicated to helping hoteliers around the globe achieve optimal pricing. 🌍 We understand that many small hotels face challenges with digitalization, making their operations increasingly complex and often resulting in lost revenue. This",
+      "compensation": {
+        "compensationTierSummary": "€95K – €125K",
+        "scrapeableCompensationSalarySummary": "€95K - €125K",
+        "compensationTiers": [
+          {
+            "id": "524ea522-c229-4cb7-88fa-0cd48434db50",
+            "tierSummary": "€95K – €125K",
+            "title": null,
+            "additionalInformation": null,
+            "components": [
+              {
+                "id": "fe8f9fb1-acd4-4742-9b7c-ac0a4da3fe6b",
+                "summary": "€95K – €125K",
+                "compensationType": "Salary",
+                "interval": "1 YEAR",
+                "currencyCode": "EUR",
+                "minValue": 95000,
+                "maxValue": 125000
+              }
+            ]
+          }
+        ],
+        "summaryComponents": [
+          {
+            "compensationType": "Salary",
+            "interval": "1 YEAR",
+            "currencyCode": "EUR",
+            "minValue": 95000,
+            "maxValue": 125000
+          }
+        ]
+      }
+    },
+    {
+      "id": "232d7d08-0d70-4e59-b611-21537ac9fa30",
+      "title": "Remote Cloud Security Engineer (m/f/d)",
+      "department": "Product & Engineering",
+      "team": "Product & Engineering",
+      "employmentType": "FullTime",
+      "location": "Remote Portugal",
+      "shouldDisplayCompensationOnJobPostings": true,
+      "secondaryLocations": [
+        {
+          "location": "Remote Czech Republic",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Czech Republic"
+            }
+          }
+        },
+        {
+          "location": "Remote Germany",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Germany",
+              "addressLocality": ""
+            }
+          }
+        },
+        {
+          "location": "Remote Ireland",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Ireland"
+            }
+          }
+        },
+        {
+          "location": "Remote Austria",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Austria",
+              "addressLocality": ""
+            }
+          }
+        },
+        {
+          "location": "Remote Spain",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Spain"
+            }
+          }
+        },
+        {
+          "location": "Remote United Kingdom",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "United Kingdom",
+              "addressLocality": ""
+            }
+          }
+        }
+      ],
+      "publishedAt": "2026-11-20T13:24:36.903+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "address": {
+        "postalAddress": {
+          "addressCountry": "Portugal",
+          "addressLocality": ""
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/roompricegenie/232d7d08-0d70-4e59-b611-21537ac9fa30",
+      "applyUrl": "https://jobs.ashbyhq.com/roompricegenie/232d7d08-0d70-4e59-b611-21537ac9fa30/application",
+      "descriptionHtml": "<p style=\"min-height:1.5em\"><strong>About RoomPriceGenie</strong> ✨🧞‍♂️</p><p style=\"min-height:1.5em\">Founded in 2017, RoomPriceGenie is dedicated to helping hoteliers around the globe achieve optimal pricing. 🌍 We understand that many small hotels face challenges with digitalization, making their operations increasingly complex and often resulting in lost revenue. This is where we come in!</p><p style=\"min-height:1.5em\">We have developed a powerful solution that enables hotels to set the right prices in just seconds. ⏱️ Our state-of-the-art algorithm analyzes both internal hotel data and market trends to recommend pricing strategies that enhance revenue and improve booking rates. </p>",
+      "descriptionPlain": "About RoomPriceGenie ✨🧞‍♂️\n\nFounded in 2017, RoomPriceGenie is dedicated to helping hoteliers around the globe achieve optimal pricing. 🌍 We understand that many small hotels face challenges with digitalization, making their operations increasingly complex and often resulting in lost revenue. This",
+      "compensation": {
+        "compensationTierSummary": "€70K – €90K",
+        "scrapeableCompensationSalarySummary": "€70K - €90K",
+        "compensationTiers": [
+          {
+            "id": "bfaa21b6-2c40-43cb-97fc-a55186fb6f4e",
+            "tierSummary": "€70K – €90K",
+            "title": null,
+            "additionalInformation": null,
+            "components": [
+              {
+                "id": "02823d0f-8bbc-481c-bd39-4f43b5131d3a",
+                "summary": "€70K – €90K",
+                "compensationType": "Salary",
+                "interval": "1 YEAR",
+                "currencyCode": "EUR",
+                "minValue": 70000,
+                "maxValue": 90000
+              }
+            ]
+          }
+        ],
+        "summaryComponents": [
+          {
+            "compensationType": "Salary",
+            "interval": "1 YEAR",
+            "currencyCode": "EUR",
+            "minValue": 70000,
+            "maxValue": 90000
+          }
+        ]
+      }
+    },
+    {
+      "id": "81d53f8e-b65b-4491-ba3f-c0378d8cdf84",
+      "title": "Talent Pool: Sales Development Representative (m/f/d)",
+      "department": "Talent Pool",
+      "team": "Talent Pool",
+      "employmentType": "FullTime",
+      "location": "Remote Australia",
+      "shouldDisplayCompensationOnJobPostings": false,
+      "secondaryLocations": [
+        {
+          "location": "Remote United States",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "United States"
+            }
+          }
+        },
+        {
+          "location": "Remote Germany",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Germany",
+              "addressLocality": ""
+            }
+          }
+        },
+        {
+          "location": "Remote New Zealand",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "New Zealand"
+            }
+          }
+        },
+        {
+          "location": "Remote Ireland",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Ireland"
+            }
+          }
+        },
+        {
+          "location": "Remote Austria",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Austria",
+              "addressLocality": ""
+            }
+          }
+        },
+        {
+          "location": "Remote Spain",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Spain"
+            }
+          }
+        },
+        {
+          "location": "Remote UK",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Ireland",
+              "addressLocality": ""
+            }
+          }
+        }
+      ],
+      "publishedAt": "2026-11-16T13:19:49.007+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "address": {
+        "postalAddress": {
+          "addressCountry": "Australia",
+          "addressLocality": ""
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/roompricegenie/81d53f8e-b65b-4491-ba3f-c0378d8cdf84",
+      "applyUrl": "https://jobs.ashbyhq.com/roompricegenie/81d53f8e-b65b-4491-ba3f-c0378d8cdf84/application",
+      "descriptionHtml": "<p style=\"min-height:1.5em\"><strong>About RoomPriceGenie</strong> ✨🧞‍♂️</p><p style=\"min-height:1.5em\">Founded in 2017, RoomPriceGenie is dedicated to helping hoteliers around the globe achieve optimal pricing. 🌍 We understand that many small hotels face challenges with digitalization, making their operations increasingly complex and often resulting in lost revenue. This is where we come in!</p><p style=\"min-height:1.5em\">We have developed a powerful solution that enables hotels to set the right prices in just seconds. ⏱️ Our state-of-the-art algorithm analyzes both internal hotel data and market trends to recommend pricing strategies that enhance revenue and improve booking rates. </p>",
+      "descriptionPlain": "About RoomPriceGenie ✨🧞‍♂️\n\nFounded in 2017, RoomPriceGenie is dedicated to helping hoteliers around the globe achieve optimal pricing. 🌍 We understand that many small hotels face challenges with digitalization, making their operations increasingly complex and often resulting in lost revenue. This",
+      "compensation": {
+        "compensationTierSummary": null,
+        "scrapeableCompensationSalarySummary": null,
+        "compensationTiers": [],
+        "summaryComponents": []
+      }
+    },
+    {
+      "id": "1d495a95-0d9a-4cdd-b98b-730643dfeee0",
+      "title": "Talent Pool: Fullstack Engineer (m/f/d)",
+      "department": "Talent Pool",
+      "team": "Talent Pool",
+      "employmentType": "FullTime",
+      "location": "Remote Germany",
+      "shouldDisplayCompensationOnJobPostings": true,
+      "secondaryLocations": [
+        {
+          "location": "Remote Portugal",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Portugal",
+              "addressLocality": ""
+            }
+          }
+        },
+        {
+          "location": "Remote Romania",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Romania",
+              "addressLocality": "Bucharest"
+            }
+          }
+        },
+        {
+          "location": "Remote Austria",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Austria",
+              "addressLocality": ""
+            }
+          }
+        },
+        {
+          "location": "Remote Spain",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Spain"
+            }
+          }
+        },
+        {
+          "location": "Remote United Kingdom",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "United Kingdom",
+              "addressLocality": ""
+            }
+          }
+        }
+      ],
+      "publishedAt": "2026-11-16T13:48:49.984+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "address": {
+        "postalAddress": {
+          "addressCountry": "Germany",
+          "addressLocality": ""
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/roompricegenie/1d495a95-0d9a-4cdd-b98b-730643dfeee0",
+      "applyUrl": "https://jobs.ashbyhq.com/roompricegenie/1d495a95-0d9a-4cdd-b98b-730643dfeee0/application",
+      "descriptionHtml": "<p style=\"min-height:1.5em\"><strong>About RoomPriceGenie</strong> ✨🧞‍♂️</p><p style=\"min-height:1.5em\">Founded in 2017, RoomPriceGenie is dedicated to helping hoteliers around the globe achieve optimal pricing. 🌍 We understand that many small hotels face challenges with digitalization, making their operations increasingly complex and often resulting in lost revenue. This is where we come in!</p><p style=\"min-height:1.5em\">We have developed a powerful solution that enables hotels to set the right prices in just seconds. ⏱️ Our state-of-the-art algorithm analyzes both internal hotel data and market trends to recommend pricing strategies that enhance revenue and improve booking rates. </p>",
+      "descriptionPlain": "About RoomPriceGenie ✨🧞‍♂️\n\nFounded in 2017, RoomPriceGenie is dedicated to helping hoteliers around the globe achieve optimal pricing. 🌍 We understand that many small hotels face challenges with digitalization, making their operations increasingly complex and often resulting in lost revenue. This",
+      "compensation": {
+        "compensationTierSummary": "€70K – €90K",
+        "scrapeableCompensationSalarySummary": "€70K - €90K",
+        "compensationTiers": [
+          {
+            "id": "41773d21-887e-44f5-a597-5eeca5c29b8a",
+            "tierSummary": "€70K – €90K",
+            "title": null,
+            "additionalInformation": null,
+            "components": [
+              {
+                "id": "622ddf2a-9c92-474a-aa42-ec7105c1d2c6",
+                "summary": "€70K – €90K",
+                "compensationType": "Salary",
+                "interval": "1 YEAR",
+                "currencyCode": "EUR",
+                "minValue": 70000,
+                "maxValue": 90000
+              }
+            ]
+          }
+        ],
+        "summaryComponents": [
+          {
+            "compensationType": "Salary",
+            "interval": "1 YEAR",
+            "currencyCode": "EUR",
+            "minValue": 70000,
+            "maxValue": 90000
+          }
+        ]
+      }
+    },
+    {
+      "id": "8a2597fd-df51-497e-a530-be49539554dd",
+      "title": "Talent Pool: Sales Manager (m/f/d)",
+      "department": "Talent Pool",
+      "team": "Talent Pool",
+      "employmentType": "FullTime",
+      "location": "Remote Germany",
+      "shouldDisplayCompensationOnJobPostings": false,
+      "secondaryLocations": [
+        {
+          "location": "Remote Portugal",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Portugal",
+              "addressLocality": ""
+            }
+          }
+        },
+        {
+          "location": "Remote Australia",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Australia",
+              "addressLocality": ""
+            }
+          }
+        },
+        {
+          "location": "Remote United States",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "United States"
+            }
+          }
+        },
+        {
+          "location": "Remote New Zealand",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "New Zealand"
+            }
+          }
+        },
+        {
+          "location": "Remote Ireland",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Ireland"
+            }
+          }
+        },
+        {
+          "location": "Remote Austria",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Austria",
+              "addressLocality": ""
+            }
+          }
+        },
+        {
+          "location": "Remote Spain",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Spain"
+            }
+          }
+        },
+        {
+          "location": "Remote United Kingdom",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "United Kingdom",
+              "addressLocality": ""
+            }
+          }
+        }
+      ],
+      "publishedAt": "2026-11-16T13:21:58.226+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "address": {
+        "postalAddress": {
+          "addressCountry": "Germany",
+          "addressLocality": ""
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/roompricegenie/8a2597fd-df51-497e-a530-be49539554dd",
+      "applyUrl": "https://jobs.ashbyhq.com/roompricegenie/8a2597fd-df51-497e-a530-be49539554dd/application",
+      "descriptionHtml": "<p style=\"min-height:1.5em\"><strong>About RoomPriceGenie</strong> ✨🧞‍♂️</p><p style=\"min-height:1.5em\">Founded in 2017, RoomPriceGenie is dedicated to helping hoteliers around the globe achieve optimal pricing. 🌍 We understand that many small hotels face challenges with digitalization, making their operations increasingly complex and often resulting in lost revenue. This is where we come in!</p><p style=\"min-height:1.5em\">We have developed a powerful solution that enables hotels to set the right prices in just seconds. ⏱️ Our state-of-the-art algorithm analyzes both internal hotel data and market trends to recommend pricing strategies that enhance revenue and improve booking rates. </p>",
+      "descriptionPlain": "About RoomPriceGenie ✨🧞‍♂️\n\nFounded in 2017, RoomPriceGenie is dedicated to helping hoteliers around the globe achieve optimal pricing. 🌍 We understand that many small hotels face challenges with digitalization, making their operations increasingly complex and often resulting in lost revenue. This",
+      "compensation": {
+        "compensationTierSummary": null,
+        "scrapeableCompensationSalarySummary": null,
+        "compensationTiers": [],
+        "summaryComponents": []
+      }
+    },
+    {
+      "id": "55a08707-ff81-47bd-97ac-cf933023f4c2",
+      "title": "Talent Pool: Revenue Manager (m/f/d)",
+      "department": "Talent Pool",
+      "team": "Talent Pool",
+      "employmentType": "FullTime",
+      "location": "Remote United Kingdom",
+      "shouldDisplayCompensationOnJobPostings": false,
+      "secondaryLocations": [
+        {
+          "location": "Remote Portugal",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Portugal",
+              "addressLocality": ""
+            }
+          }
+        },
+        {
+          "location": "Remote Australia",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Australia",
+              "addressLocality": ""
+            }
+          }
+        },
+        {
+          "location": "Remote Canada",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Canada"
+            }
+          }
+        },
+        {
+          "location": "Remote United States",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "United States"
+            }
+          }
+        },
+        {
+          "location": "Remote Germany",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Germany",
+              "addressLocality": ""
+            }
+          }
+        },
+        {
+          "location": "Remote New Zealand",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "New Zealand"
+            }
+          }
+        },
+        {
+          "location": "Remote Ireland",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Ireland"
+            }
+          }
+        },
+        {
+          "location": "Remote Austria",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Austria",
+              "addressLocality": ""
+            }
+          }
+        },
+        {
+          "location": "Remote Spain",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Spain"
+            }
+          }
+        }
+      ],
+      "publishedAt": "2026-11-16T13:44:50.199+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "address": {
+        "postalAddress": {
+          "addressCountry": "United Kingdom",
+          "addressLocality": ""
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/roompricegenie/55a08707-ff81-47bd-97ac-cf933023f4c2",
+      "applyUrl": "https://jobs.ashbyhq.com/roompricegenie/55a08707-ff81-47bd-97ac-cf933023f4c2/application",
+      "descriptionHtml": "<p style=\"min-height:1.5em\"><strong>About RoomPriceGenie</strong> ✨🧞‍♂️</p><p style=\"min-height:1.5em\">Founded in 2017, RoomPriceGenie is dedicated to helping hoteliers around the globe achieve optimal pricing. 🌍 We understand that many small hotels face challenges with digitalization, making their operations increasingly complex and often resulting in lost revenue. This is where we come in!</p><p style=\"min-height:1.5em\">We have developed a powerful solution that enables hotels to set the right prices in just seconds. ⏱️ Our state-of-the-art algorithm analyzes both internal hotel data and market trends to recommend pricing strategies that enhance revenue and improve booking rates. </p>",
+      "descriptionPlain": "About RoomPriceGenie ✨🧞‍♂️\n\nFounded in 2017, RoomPriceGenie is dedicated to helping hoteliers around the globe achieve optimal pricing. 🌍 We understand that many small hotels face challenges with digitalization, making their operations increasingly complex and often resulting in lost revenue. This",
+      "compensation": {
+        "compensationTierSummary": null,
+        "scrapeableCompensationSalarySummary": null,
+        "compensationTiers": [],
+        "summaryComponents": []
+      }
+    },
+    {
+      "id": "3fad77c8-7e09-44be-8025-de27770334a4",
+      "title": "Talent Pool: Customer Care Specialist (m/f/d)",
+      "department": "Talent Pool",
+      "team": "Talent Pool",
+      "employmentType": "FullTime",
+      "location": "Remote Germany",
+      "shouldDisplayCompensationOnJobPostings": false,
+      "secondaryLocations": [
+        {
+          "location": "Remote Portugal",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Portugal",
+              "addressLocality": ""
+            }
+          }
+        },
+        {
+          "location": "Remote Belgium",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Belgium",
+              "addressLocality": ""
+            }
+          }
+        },
+        {
+          "location": "Remote Austria",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Austria",
+              "addressLocality": ""
+            }
+          }
+        },
+        {
+          "location": "Remote Spain",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Spain"
+            }
+          }
+        },
+        {
+          "location": "Remote United Kingdom",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "United Kingdom",
+              "addressLocality": ""
+            }
+          }
+        },
+        {
+          "location": "Remote UK",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Ireland",
+              "addressLocality": ""
+            }
+          }
+        }
+      ],
+      "publishedAt": "2026-11-16T13:15:25.723+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "address": {
+        "postalAddress": {
+          "addressCountry": "Germany",
+          "addressLocality": ""
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/roompricegenie/3fad77c8-7e09-44be-8025-de27770334a4",
+      "applyUrl": "https://jobs.ashbyhq.com/roompricegenie/3fad77c8-7e09-44be-8025-de27770334a4/application",
+      "descriptionHtml": "<p style=\"min-height:1.5em\"><strong>About RoomPriceGenie</strong> ✨🧞‍♂️</p><p style=\"min-height:1.5em\">Founded in 2017, RoomPriceGenie is dedicated to helping hoteliers around the globe achieve optimal pricing. 🌍 We understand that many small hotels face challenges with digitalization, making their operations increasingly complex and often resulting in lost revenue. This is where we come in!</p><p style=\"min-height:1.5em\">We have developed a powerful solution that enables hotels to set the right prices in just seconds. ⏱️ Our state-of-the-art algorithm analyzes both internal hotel data and market trends to recommend pricing strategies that enhance revenue and improve booking rates. </p>",
+      "descriptionPlain": "About RoomPriceGenie ✨🧞‍♂️\n\nFounded in 2017, RoomPriceGenie is dedicated to helping hoteliers around the globe achieve optimal pricing. 🌍 We understand that many small hotels face challenges with digitalization, making their operations increasingly complex and often resulting in lost revenue. This",
+      "compensation": {
+        "compensationTierSummary": null,
+        "scrapeableCompensationSalarySummary": null,
+        "compensationTiers": [],
+        "summaryComponents": []
+      }
+    },
+    {
+      "id": "90d5225d-821f-4005-839b-e68063cee3d0",
+      "title": "Talent Pool: Data Engineer (m/f/d)",
+      "department": "Talent Pool",
+      "team": "Talent Pool",
+      "employmentType": "FullTime",
+      "location": "Remote Germany",
+      "shouldDisplayCompensationOnJobPostings": false,
+      "secondaryLocations": [
+        {
+          "location": "Remote Portugal",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Portugal",
+              "addressLocality": ""
+            }
+          }
+        },
+        {
+          "location": "Remote Ireland",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Ireland"
+            }
+          }
+        },
+        {
+          "location": "Remote Austria",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Austria",
+              "addressLocality": ""
+            }
+          }
+        },
+        {
+          "location": "Remote Spain",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Spain"
+            }
+          }
+        },
+        {
+          "location": "Remote UK",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Ireland",
+              "addressLocality": ""
+            }
+          }
+        }
+      ],
+      "publishedAt": "2026-11-16T12:03:07.754+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "address": {
+        "postalAddress": {
+          "addressCountry": "Germany",
+          "addressLocality": ""
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/roompricegenie/90d5225d-821f-4005-839b-e68063cee3d0",
+      "applyUrl": "https://jobs.ashbyhq.com/roompricegenie/90d5225d-821f-4005-839b-e68063cee3d0/application",
+      "descriptionHtml": "<p style=\"min-height:1.5em\"><strong>About RoomPriceGenie</strong> ✨🧞‍♂️</p><p style=\"min-height:1.5em\">Founded in 2017, RoomPriceGenie is dedicated to helping hoteliers around the globe achieve optimal pricing. 🌍 We understand that many small hotels face challenges with digitalization, making their operations increasingly complex and often resulting in lost revenue. This is where we come in!</p><p style=\"min-height:1.5em\">We have developed a powerful solution that enables hotels to set the right prices in just seconds. ⏱️ Our state-of-the-art algorithm analyzes both internal hotel data and market trends to recommend pricing strategies that enhance revenue and improve booking rates. </p>",
+      "descriptionPlain": "About RoomPriceGenie ✨🧞‍♂️\n\nFounded in 2017, RoomPriceGenie is dedicated to helping hoteliers around the globe achieve optimal pricing. 🌍 We understand that many small hotels face challenges with digitalization, making their operations increasingly complex and often resulting in lost revenue. This",
+      "compensation": {
+        "compensationTierSummary": null,
+        "scrapeableCompensationSalarySummary": null,
+        "compensationTiers": [],
+        "summaryComponents": []
+      }
+    }
+  ],
+  "apiVersion": "1"
+}

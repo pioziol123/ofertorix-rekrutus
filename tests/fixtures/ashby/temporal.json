@@ -1,0 +1,161 @@
+{
+  "jobs": [
+    {
+      "id": "ef2b1521-ebbd-45bc-98c8-2cc740c7207b",
+      "title": "Senior Director, Global Field Operations ",
+      "department": "GTM Operations",
+      "team": "GTM Operations",
+      "employmentType": "FullTime",
+      "location": "United States (Remote)",
+      "shouldDisplayCompensationOnJobPostings": true,
+      "secondaryLocations": [],
+      "publishedAt": "2026-10-13T21:34:57.349+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "address": {
+        "postalAddress": {
+          "addressCountry": "United States"
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/temporal/ef2b1521-ebbd-45bc-98c8-2cc740c7207b",
+      "applyUrl": "https://jobs.ashbyhq.com/temporal/ef2b1521-ebbd-45bc-98c8-2cc740c7207b/application",
+      "descriptionHtml": "<p style=\"min-height:1.5em\"><strong>About the Role</strong><br /><br />We’re looking for a Senior Director of Global Field Operations to own field operations across Temporal’s entire field organization. This leader has formal accountability for operations supporting Sales, Technical Services (Solutions Architects, Developer Success, Services, and Platform Architects), and Partners, across every region and every motion: New Logo, Growth, and Commercial/hybrid.</p><p style=\"min-height:1.5em\">Regional and functional Field Operations leaders report into this role. You’ll set the global operating model they run on, decide where regional flex makes sense, and give the field one consistent set of standards, metrics, and cadences across the business.</p>",
+      "descriptionPlain": "About the Role\n\nWe’re looking for a Senior Director of Global Field Operations to own field operations across Temporal’s entire field organization. This leader has formal accountability for operations supporting Sales, Technical Services (Solutions Architects, Developer Success, Services, and Platfo",
+      "compensation": {
+        "compensationTierSummary": "$240K – $350K • Offers Equity • $42.6K – $70K Bonus • Multiple Ranges",
+        "scrapeableCompensationSalarySummary": "$240,000 - $350,000",
+        "compensationTiers": [
+          {
+            "id": "bc972b00-43f5-4949-83e5-55737694b7ed",
+            "tierSummary": "Salary $266,700 – $350,000 • Offers Equity • $53,300 – $70,000 Bonus",
+            "title": "US Tier - 1",
+            "additionalInformation": null,
+            "components": [
+              {
+                "id": "46cee5b8-2a82-4ae9-9818-9160a10bb2db",
+                "summary": "Offers Equity",
+                "compensationType": "EquityCashValue",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": null,
+                "maxValue": null
+              },
+              {
+                "id": "38c1d6ad-fcd6-424c-92da-a8f16384916a",
+                "summary": "Salary $266,700 – $350,000",
+                "compensationType": "Salary",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": 266700,
+                "maxValue": 350000
+              },
+              {
+                "id": "ff6b1292-f88b-4686-ab46-cb5ef3951bae",
+                "summary": "$53,300 – $70,000 Bonus",
+                "compensationType": "Bonus",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": 53300,
+                "maxValue": 70000
+              }
+            ]
+          },
+          {
+            "id": "71ba650b-8e95-4f94-8ebd-a047291320db",
+            "tierSummary": "Salary $240,000 – $315,000 • Offers Equity • $48,000 – $63,000 Bonus",
+            "title": "US - Tier 2",
+            "additionalInformation": null,
+            "components": [
+              {
+                "id": "d810bffd-ad02-4857-a408-53dfb8f9d775",
+                "summary": "Offers Equity",
+                "compensationType": "EquityCashValue",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": null,
+                "maxValue": null
+              },
+              {
+                "id": "f14557bb-02ef-4ad2-9d59-9ad353ec6a2e",
+                "summary": "Salary $240,000 – $315,000",
+                "compensationType": "Salary",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": 240000,
+                "maxValue": 315000
+              },
+              {
+                "id": "4967565a-7a35-4e14-af7e-a069cb59b3df",
+                "summary": "$48,000 – $63,000 Bonus",
+                "compensationType": "Bonus",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": 48000,
+                "maxValue": 63000
+              }
+            ]
+          },
+          {
+            "id": "9a01d480-b5fd-41ae-b86e-977595d5283e",
+            "tierSummary": "Salary $240,000 – $315,000 • Offers Equity • $42,600 – $55,965 Bonus",
+            "title": "US - Tier 3",
+            "additionalInformation": null,
+            "components": [
+              {
+                "id": "1609044d-9ab8-47ab-8dba-e7557496ee39",
+                "summary": "Offers Equity",
+                "compensationType": "EquityCashValue",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": null,
+                "maxValue": null
+              },
+              {
+                "id": "1facdd02-6092-4911-85aa-2364b4518dd3",
+                "summary": "Salary $240,000 – $315,000",
+                "compensationType": "Salary",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": 240000,
+                "maxValue": 315000
+              },
+              {
+                "id": "b780fe99-32da-4d75-b95d-3aefe1156b56",
+                "summary": "$42,600 – $55,965 Bonus",
+                "compensationType": "Bonus",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": 42600,
+                "maxValue": 55965
+              }
+            ]
+          }
+        ],
+        "summaryComponents": [
+          {
+            "compensationType": "EquityCashValue",
+            "minValue": null,
+            "maxValue": null,
+            "interval": "1 YEAR"
+          },
+          {
+            "minValue": 240000,
+            "maxValue": 350000,
+            "currencyCode": "USD",
+            "interval": "1 YEAR",
+            "compensationType": "Salary"
+          },
+          {
+            "minValue": 42600,
+            "maxValue": 70000,
+            "currencyCode": "USD",
+            "interval": "1 YEAR",
+            "compensationType": "Bonus"
+          }
+        ]
+      }
+    }
+  ],
+  "apiVersion": "1"
+}

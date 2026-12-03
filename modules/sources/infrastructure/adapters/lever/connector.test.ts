@@ -97,7 +97,9 @@ describe('the source catalogue of Lever company lists', () => {
   it('CL-AC01: knows every company list by its id and display name, and no two sources share an id', () => {
     for (const list of companySources) {
       const id = companySourceId(list)
-      expect(id).toBe(`${list.service}-${list.company}`)
+      // Ashby's identifier is lower-cased (AS-R03); its tests cover it.
+      if (list.service === 'lever')
+        expect(id).toBe(`${list.service}-${list.company}`)
       expect(id).not.toContain(',')
       expect(sourceConnectors.get(id).name).toBe(id)
       expect(sourceName(id)).toBe(companySourceName(list))
