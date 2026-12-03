@@ -401,12 +401,11 @@ integration('source ingestion in isolated PostgreSQL schemas', () => {
 
   it('makes one catchup slot after downtime and does not enqueue every missed day', async () => {
     const now = new Date('2026-10-31T12:00:00Z')
-    const [queued] = await requestScheduledSyncs({ now })
-    await executeSync(
-      queued!.id,
-      solidJobsWith(async () => page([])),
-    )
-    expect(await requestScheduledSyncs({ now })).toEqual([])
+    // The company lists are scheduled too; their tests cover them.
+    const connectors = solidJobsWith(async () => page([]))
+    const [queued] = await requestScheduledSyncs({ now, connectors })
+    await executeSync(queued!.id, connectors)
+    expect(await requestScheduledSyncs({ now, connectors })).toEqual([])
     expect(
       (
         await pool.query(

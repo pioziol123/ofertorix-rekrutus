@@ -120,11 +120,16 @@ describe('Lever read', () => {
   it('CL-AC04: reads the whole list in its region whatever scope the request carries', async () => {
     const us = createLeverConnector(entry('truv'))
     const panel = us.scopeParameters(panelScopeRequest('lever-truv'))
-    const scoped = us.scopeParameters({ technology: 'PHP', seniority: 'senior' })
+    const scoped = us.scopeParameters({
+      technology: 'PHP',
+      seniority: 'senior',
+    })
     expect(hash(panel)).toBe(hash(us.scopeParameters()))
     expect(hash(scoped)).toBe(hash(us.scopeParameters()))
     const { requests } = await sync(entry('truv'), recordedList('truv'))
-    expect(requests).toEqual(['https://api.lever.co/v0/postings/truv?mode=json'])
+    expect(requests).toEqual([
+      'https://api.lever.co/v0/postings/truv?mode=json',
+    ])
     const eu = await sync(
       entry('coinspaid', { region: 'eu' }),
       recordedList('coinspaid'),
@@ -244,17 +249,21 @@ describe('Lever ad content', () => {
         .mode,
     ).toBeNull()
     expect(
-      (await readAd(builtPosting(onsite, { workplaceType: 'unspecified' }), list))
-        .mode,
+      (
+        await readAd(
+          builtPosting(onsite, { workplaceType: 'unspecified' }),
+          list,
+        )
+      ).mode,
     ).toBeNull()
   })
 
   it('L1-AC02: gives every location, or the single location without the list', async () => {
     const [many] = recordedList('contentsquare') as [Posting]
     const categories = many.categories as Record<string, unknown>
-    expect(
-      (await readAd(many, entry('contentsquare'))).locations,
-    ).toEqual(categories.allLocations)
+    expect((await readAd(many, entry('contentsquare'))).locations).toEqual(
+      categories.allLocations,
+    )
     expect(
       (
         await readAd(
@@ -320,13 +329,16 @@ describe('Lever completeness', () => {
     expect(
       (await sync(entry('1inch', { filter: { team: 'Engineering' } }), empty))
         .result,
-    ).toMatchObject({ complete: false, reason: expect.stringMatching(/filter/) })
+    ).toMatchObject({
+      complete: false,
+      reason: expect.stringMatching(/filter/),
+    })
   })
 
   it('CL-AC10: a missing list fails with a message that the list was not found', async () => {
-    await expect(sync(entry('no-such-board'), recordedNotFound)).rejects.toThrow(
-      new ConnectorError(leverListNotFound),
-    )
+    await expect(
+      sync(entry('no-such-board'), recordedNotFound),
+    ).rejects.toThrow(new ConnectorError(leverListNotFound))
     expect(leverListNotFound).toMatch(/not found/)
   })
 

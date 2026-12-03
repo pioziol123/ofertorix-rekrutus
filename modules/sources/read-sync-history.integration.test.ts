@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { companySources } from './domain/company-sources.ts'
 import { createRequire } from 'node:module'
 import { Pool } from 'pg'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
@@ -380,7 +381,13 @@ integration('sync history reads in an isolated PostgreSQL schema', () => {
       })
       expect(byId.indeed?.name).toBe('Indeed')
       expect(byId.nofluffjobs?.name).toBe('No Fluff Jobs')
-      expect(history.sources.map((source) => source.id)).toHaveLength(15)
+      expect(byId['lever-fly']).toMatchObject({
+        name: 'Fly.io · Lever',
+        marksUnavailable: true,
+      })
+      expect(history.sources.map((source) => source.id)).toHaveLength(
+        15 + companySources.length,
+      )
     })
 
     it('orders syncs requested at the same moment by id', async () => {

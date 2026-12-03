@@ -175,6 +175,9 @@ integration('requesting syncs from the panel (T3)', () => {
         })
       else if (run.source === 'himalayas')
         expect(parameters).toMatchObject({ q: 'PHP', seniority: 'Senior' })
+      else if (run.source.startsWith('lever-'))
+        // A company list reads its whole list whatever the scope (CL-R04).
+        expect(parameters, run.source).toMatchObject({ service: 'lever' })
       else if ((polishSources as readonly string[]).includes(run.source))
         expect(query, run.source).toMatchObject({
           source: run.source,

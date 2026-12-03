@@ -42,10 +42,7 @@ export function leverListUrl(parameters: LeverParameters): URL {
   return url
 }
 
-type LeverParameters = Pick<
-  LeverCompanySource,
-  'company' | 'region' | 'filter'
->
+type LeverParameters = Pick<LeverCompanySource, 'company' | 'region' | 'filter'>
 
 /**
  * One company list on Lever (L1). Ignores the scope a request carries, so

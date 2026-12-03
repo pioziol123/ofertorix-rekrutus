@@ -1,10 +1,15 @@
+import { companySources } from './company-source-list.ts'
+
+export { companySources }
+
 /**
  * The list of company sources (CL-R01): every company list the application
  * knows, each one company's list of ads in an external recruitment service.
  * The one owner of a company list's source id, company name, service,
  * company identifier, region and enabled flag; the display name is derived
- * from it (CL-R02). Adding a company on a service with a connector is a new
- * entry here and needs no other change. A withdrawn company is disabled, not
+ * from it (CL-R02). The entries live in `company-source-list.ts`; adding a
+ * company on a service with a connector is a new entry there and needs no
+ * other change. A withdrawn company is disabled, not
  * removed, so its history and ads keep its display name (CL-R12).
  *
  * Pure data and rules, so the page "Synchronizacje" reads display names
@@ -40,30 +45,6 @@ export type LeverCompanySource = Entry & {
 }
 
 export type CompanySource = LeverCompanySource
-
-const lever = (
-  company: string,
-  companyName: string,
-  region: 'us' | 'eu',
-): LeverCompanySource => ({
-  service: 'lever',
-  company,
-  companyName,
-  region,
-  enabled: true,
-})
-
-export const companySources: readonly CompanySource[] = [
-  lever('1inch', '1inch', 'us'),
-  lever('contentsquare', 'Contentsquare', 'us'),
-  lever('truv', 'Truv', 'us'),
-  lever('metabase', 'Metabase', 'us'),
-  lever('superside', 'Superside', 'us'),
-  lever('toptal', 'Toptal', 'us'),
-  lever('fly', 'Fly.io', 'us'),
-  lever('coinspaid', 'Coinspaid', 'eu'),
-  lever('pnlfin', 'Finom', 'eu'),
-]
 
 /** The source id `<service>-<company identifier>`, e.g. `lever-1inch`. */
 export function companySourceId(entry: CompanySource): string {

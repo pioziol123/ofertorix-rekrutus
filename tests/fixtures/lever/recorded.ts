@@ -30,10 +30,10 @@ export function builtPosting(
   base: Posting,
   changes: Record<string, unknown>,
 ): Posting {
-  const posting = { ...structuredClone(base), ...changes }
-  for (const [key, value] of Object.entries(changes))
-    if (value === undefined) delete posting[key]
-  return posting as Posting
+  const posting = Object.entries({ ...structuredClone(base), ...changes })
+  return Object.fromEntries(
+    posting.filter(([, value]) => value !== undefined),
+  ) as Posting
 }
 
 /**

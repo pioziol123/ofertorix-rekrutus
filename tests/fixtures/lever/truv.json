@@ -9,9 +9,7 @@
       "commitment": "Remote",
       "location": "Remote",
       "team": "Marketing",
-      "allLocations": [
-        "Remote"
-      ]
+      "allLocations": ["Remote"]
     },
     "workplaceType": "remote",
     "country": "US",
@@ -44,9 +42,7 @@
     "categories": {
       "location": "Remote",
       "team": "Product",
-      "allLocations": [
-        "Remote"
-      ]
+      "allLocations": ["Remote"]
     },
     "workplaceType": "remote",
     "country": "US",

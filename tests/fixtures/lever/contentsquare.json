@@ -52,9 +52,7 @@
       "department": "Engineering, Product, and Design",
       "location": "Raleigh, North Carolina",
       "team": "All Engineering, Product, and Design Roles",
-      "allLocations": [
-        "Raleigh, North Carolina"
-      ]
+      "allLocations": ["Raleigh, North Carolina"]
     },
     "workplaceType": "remote",
     "country": "US",
@@ -82,9 +80,7 @@
       "department": "Finance",
       "location": "Paris Area, France",
       "team": "Corporate Procurement",
-      "allLocations": [
-        "Paris Area, France"
-      ]
+      "allLocations": ["Paris Area, France"]
     },
     "workplaceType": "hybrid",
     "country": "FR",

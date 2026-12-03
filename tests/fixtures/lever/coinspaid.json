@@ -10,9 +10,7 @@
       "department": "Operational Division",
       "location": "Remote - Worldwide",
       "team": "Operational Excellence",
-      "allLocations": [
-        "Remote - Worldwide"
-      ]
+      "allLocations": ["Remote - Worldwide"]
     },
     "workplaceType": "onsite",
     "country": null,
@@ -40,9 +38,7 @@
       "department": "Revenue Division",
       "location": "Remote - European Region",
       "team": "Account Management",
-      "allLocations": [
-        "Remote - European Region"
-      ]
+      "allLocations": ["Remote - European Region"]
     },
     "workplaceType": "hybrid",
     "country": null,
