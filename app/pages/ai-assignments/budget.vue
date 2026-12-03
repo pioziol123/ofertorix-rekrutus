@@ -3,14 +3,6 @@ import { aboveZero, amountText, type AiBudget } from '../../../modules/ai/view'
 useHead({ title: 'Budżet AI — Zlecenia AI' })
 const { data, error, refresh } = await useFetch<AiBudget>('/api/ai-budget')
 
-/** A month in the form year-month, as the owner reads it. */
-const monthText = (month: string) =>
-  new Date(`${month}-15T12:00:00Z`).toLocaleDateString('pl-PL', {
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'Europe/Warsaw',
-  })
-
 type Limit = 'current' | 'default'
 const typed = reactive<Record<Limit, string>>({ current: '', default: '' })
 const messages = reactive<Record<Limit, string | null>>({
@@ -70,7 +62,9 @@ async function save(limit: Limit) {
         Nie udało się wczytać budżetu AI. Spróbuj odświeżyć stronę.
       </p>
       <template v-else-if="data">
-        <h2>{{ monthText(data.current.month) }}</h2>
+        <!-- A budget month is already a Polish year-month (YYYY-MM), shown
+        as the profile page's budget card shows it. -->
+        <h2>{{ data.current.month }}</h2>
         <dl class="ai-facts" data-testid="ai-budget-current">
           <dt>Limit</dt>
           <dd data-testid="ai-budget-limit">
@@ -173,7 +167,7 @@ async function save(limit: Limit) {
           </thead>
           <tbody>
             <tr v-for="month in data.earlier" :key="month.month">
-              <td>{{ monthText(month.month) }}</td>
+              <td>{{ month.month }}</td>
               <td>{{ amountText(month.limit) }}</td>
               <td>{{ amountText(month.charge) }}</td>
             </tr>

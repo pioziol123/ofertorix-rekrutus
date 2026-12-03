@@ -8,6 +8,7 @@ import { createServer } from 'node:net'
 import { setTimeout as delay } from 'node:timers/promises'
 import { Pool } from 'pg'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
+import { polishMonth } from '../lib/time/index.ts'
 
 /**
  * T11-AC03 of epic sq2 (task oferty-pracy-sq2.12): the AI assignments
@@ -280,11 +281,7 @@ integration('AI assignments panel over HTTP (T11-AC03)', () => {
 
   it('shows the budget view and both forms; a limit set there changes the month, a refused amount shows its message, and the profile page’s card shows the same limit and amounts that add up to the charge (T13-AC05, sq2.14 ASM-1, sq2.14 ASM-2)', async () => {
     await pool.query('TRUNCATE ai_budget_months CASCADE')
-    const month = (
-      await pool.query(
-        `SELECT to_char(now() AT TIME ZONE 'Europe/Warsaw','YYYY-MM') AS m`,
-      )
-    ).rows[0].m as string
+    const month = polishMonth(new Date())
     await pool.query(
       `INSERT INTO ai_budget_months(month,limit_pln,carried_settled,carried_held)
        VALUES($1,10,1.5,0.25),('2020-01',30,0,0)`,
@@ -323,6 +320,8 @@ integration('AI assignments panel over HTTP (T11-AC03)', () => {
       '2,15 zł',
       '7,85 zł',
       'Wcześniejsze miesiące',
+      month,
+      '2020-01',
       'Koszt obciążający budżet',
       'Limit domyślny',
       '30,00 zł',

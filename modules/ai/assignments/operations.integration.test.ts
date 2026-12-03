@@ -1210,6 +1210,8 @@ integration('starting and ending operations on a real database', () => {
       const current = {
         month: '2026-11',
         limit: '100.000000',
+        // ASSUMPTION(oferty-pracy-sq2.14/ASM-1): the carried settled 0.5 is
+        // within the amount spent; the carried held 0.25 is its own part.
         spent: '0.500080',
         running: '0.008000',
         unknownCost: '0.008000',
@@ -1232,12 +1234,16 @@ integration('starting and ending operations on a real database', () => {
       expect(card).toEqual({
         month: '2026-11',
         limit: '100.000000',
+        // ASSUMPTION(oferty-pracy-sq2.14/ASM-1): spent is the card's settled
+        // amount.
         settled: current.spent,
         held: '0.266000',
         charge: current.charge,
       })
       // ASSUMPTION(oferty-pracy-sq2.14/ASM-2): a decimal comma.
       await setCurrentMonthLimit('0,70', november)
+      // ASSUMPTION(oferty-pracy-sq2.14/ASM-1): the expected figures of
+      // `current` above.
       expect((await readBudget(november)).current).toEqual({
         ...current,
         limit: '0.700000',
