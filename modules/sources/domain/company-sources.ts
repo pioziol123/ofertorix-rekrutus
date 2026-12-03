@@ -23,21 +23,12 @@ export const companyListServices = {
 
 export type CompanyListService = keyof typeof companyListServices
 
-/**
- * A filter the service applies itself, as the parameters of its read
- * (CL-R04). A list has one only where its service section names one.
- * ASSUMPTION(oferty-pracy-amk.1/ASM-2): a filter is a set of parameters
- * added to the service's read of the list, e.g. Lever's `team`.
- */
-export type CompanyListFilter = Readonly<Record<string, string>>
-
 type Entry = {
   /** The company's identifier on the service; never changes once used. */
   company: string
   /** The company name every ad of the list carries (CL-R07). */
   companyName: string
   enabled: boolean
-  filter?: CompanyListFilter
 }
 
 /** A company list on Lever, read in its US or EU region (L1-R01). */

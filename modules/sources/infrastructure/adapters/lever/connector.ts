@@ -30,21 +30,17 @@ export const leverListNotFound = 'Company list not found on Lever'
 
 /**
  * The read of one company list: the whole list in one request, without
- * paging, in the list's region, with its filter as parameters of the read.
- * ASSUMPTION(oferty-pracy-amk.1/ASM-2): the filter's parameters are added
- * to the query of the read.
+ * paging, in the list's region. No Lever list has a filter (CL-R04).
  */
 export function leverListUrl(parameters: LeverParameters): URL {
   const url = new URL(
     `https://${hosts[parameters.region]}/v0/postings/${encodeURIComponent(parameters.company)}`,
   )
   url.searchParams.set('mode', 'json')
-  for (const [key, value] of Object.entries(parameters.filter ?? {}))
-    url.searchParams.append(key, value)
   return url
 }
 
-type LeverParameters = Pick<LeverCompanySource, 'company' | 'region' | 'filter'>
+type LeverParameters = Pick<LeverCompanySource, 'company' | 'region'>
 
 /**
  * One company list on Lever (L1). Ignores the scope a request carries, so
@@ -74,7 +70,6 @@ export function createLeverConnector(
       service: entry.service,
       company: entry.company,
       region: entry.region,
-      ...(entry.filter ? { filter: { ...entry.filter } } : {}),
       adapterVersion,
     }),
     async fetch(parameters, onBatch, signal) {
@@ -89,7 +84,7 @@ export function createLeverConnector(
       if (!response.ok)
         throw new ConnectorError(`Lever HTTP ${response.status}`)
       const postings = parseBody(response.body)
-      const tally = createCompanyListTally({ filtered: !!read.filter })
+      const tally = createCompanyListTally({ filtered: false })
       const ads = tally.take(
         postings.map((posting) =>
           translateLeverPosting(posting, entry.companyName),
@@ -119,23 +114,13 @@ function readParameters(
   parameters: ScopeParameters,
   entry: LeverCompanySource,
 ): LeverParameters {
-  const { service, company, region, filter } = parameters
-  const filterValid =
-    filter === undefined ||
-    (!!filter &&
-      typeof filter === 'object' &&
-      Object.values(filter).every((value) => typeof value === 'string'))
+  const { service, company, region } = parameters
   if (
     service !== 'lever' ||
     company !== entry.company ||
     (region !== 'us' && region !== 'eu') ||
-    !filterValid ||
     parameters.adapterVersion !== adapterVersion
   )
     throw new ConnectorError('Invalid Lever scope')
-  return {
-    company,
-    region,
-    ...(filter ? { filter: filter as Record<string, string> } : {}),
-  }
+  return { company, region }
 }

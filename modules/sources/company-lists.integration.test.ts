@@ -39,11 +39,14 @@ import {
 } from './index.ts'
 import { sourceConnectors } from './infrastructure/adapters/source-connectors.ts'
 import { admitRun } from './sync-run-state.ts'
+import { createCompanyListTally } from './infrastructure/adapters/company-list/company-list.ts'
+import type { SourceConnector } from './infrastructure/adapters/connector.ts'
+import { createConnectorRegistry } from './infrastructure/adapters/connector-registry.ts'
+import { translateLeverPosting } from './infrastructure/adapters/lever/translate.ts'
 
 /**
  * The list of company sources with three entries added by the test, and
- * nothing else changed (CL-AC02): an enabled company, a disabled one and a
- * company whose list has a filter.
+ * nothing else changed (CL-AC02): an enabled company and a disabled one.
  */
 const added = vi.hoisted((): LeverCompanySource[] => [
   {
@@ -59,14 +62,6 @@ const added = vi.hoisted((): LeverCompanySource[] => [
     companyName: 'Retired Co',
     region: 'eu',
     enabled: false,
-  },
-  {
-    service: 'lever',
-    company: 'filtered',
-    companyName: 'Filtered Co',
-    region: 'us',
-    enabled: true,
-    filter: { team: 'Engineering' },
   },
 ])
 vi.mock('./domain/company-source-list.ts', async (importOriginal) => {
@@ -244,15 +239,6 @@ integration('company lists on Lever on a real database', () => {
         .map((p) => p.id)
         .sort(),
     )
-    // The filter of a list that has one is part of the same request.
-    lever.lists['api.lever.co/filtered'] = [a]
-    requests.length = 0
-    await syncList('lever-filtered', { technology: 'PHP', seniority: 'senior' })
-    await syncList('lever-filtered')
-    expect(requests).toEqual([
-      'https://api.lever.co/v0/postings/filtered?mode=json&team=Engineering',
-      'https://api.lever.co/v0/postings/filtered?mode=json&team=Engineering',
-    ])
   })
 
   it('CL-AC05: on a schedule day the schedule requests every enabled Lever list once and no disabled one', async () => {
@@ -320,19 +306,83 @@ integration('company lists on Lever on a real database', () => {
   })
 
   it('CL-AC09: an empty list with a filter is an incomplete fetch after which every ad stays available (ASSUMPTION(oferty-pracy-amk.1/ASM-3))', async () => {
-    lever.lists['api.lever.co/filtered'] = [a, b]
-    await syncList('lever-filtered')
-    lever.lists['api.lever.co/filtered'] = []
-    const run = await syncList('lever-filtered')
+    // No Lever list has a filter: a test company list with one, built on
+    // the shared completeness decision as every company list connector is.
+    let answer: Posting[] = [a, b]
+    const filtered: SourceConnector = {
+      name: 'test-filtered',
+      infersUnavailabilityFromAbsence: true,
+      scheduled: true,
+      enabled: () => true,
+      scopeParameters: () => ({ service: 'test', filter: 'engineering' }),
+      async fetch(_parameters, onBatch) {
+        const tally = createCompanyListTally({ filtered: true })
+        const ads = tally.take(
+          answer.map((posting) => translateLeverPosting(posting, 'Test')),
+        )
+        if (ads.length) await onBatch(ads)
+        return tally.result()
+      },
+    }
+    const connectors = createConnectorRegistry([filtered])
+    const syncFiltered = async () => {
+      const run = await admitRun({
+        source: filtered.name,
+        parameters: filtered.scopeParameters(),
+        trigger: 'manual',
+        scheduleDay: '2026-12-03',
+        sendJob: async () => {},
+      })
+      await deliver(run.id, connectors)
+      return (await readSyncDetails(run.id))!
+    }
+    expect((await syncFiltered()).status).toBe('complete')
+    answer = []
+    const run = await syncFiltered()
     // Nothing was stored, so the module's status rule records the
     // incomplete fetch as failed, with the fetch's reason.
     expect(run.status).toBe('failed')
     expect(run.error).toMatch(/filter matched no ads/)
     expect(run.markedUnavailable).toBeNull()
-    expect(await availability('lever-filtered')).toEqual({
+    expect(await availability('test-filtered')).toEqual({
       [a.id]: 'available',
       [b.id]: 'available',
     })
+  })
+
+  it('CL-AC13: a list holding entries that are not job ads stores exactly the real titles and the sync is complete', async () => {
+    const titles = {
+      skipped: [
+        'General Application',
+        'Talent Pool: Fullstack Engineer (m/f/d)',
+        'Join our Talent Community to learn about future job opportunities!',
+        'Account Executive - EMEA - Future opportunities',
+        'Please send us your CV - Spontaneous Application',
+      ],
+      kept: [
+        'General Counsel',
+        'Application Security Engineer',
+        'Talent Acquisition Partner',
+        'Experienced Software Engineer',
+        'Top talent wanted',
+      ],
+    }
+    // ASSUMPTION(oferty-pracy-amk.1/ASM-1): built from a recorded posting.
+    lever.lists['api.lever.co/acme'] = [...titles.skipped, ...titles.kept].map(
+      (text, i) => builtPosting(a, { id: `posting-${i}`, text }),
+    )
+    const run = await syncList('lever-acme')
+    expect(run.status).toBe('complete')
+    expect(run.diagnostics).toMatchObject({ skipped: 5, stored: 5 })
+    const stored = await pool.query<{ title: string }>(
+      `SELECT r.payload->>'title' AS title FROM source_ads s
+       JOIN source_ad_revisions r ON r.id = s.current_revision_id
+       WHERE s.source = 'lever-acme' ORDER BY title`,
+    )
+    expect(stored.rows.map((row) => row.title)).toEqual([...titles.kept].sort())
+    expect((await adsOf('Acme · Lever')).map((ad) => ad.title).sort()).toEqual(
+      [...titles.kept].sort(),
+    )
   })
 
   it('CL-AC10: a missing list fails with a message that the list was not found and keeps the ads available', async () => {

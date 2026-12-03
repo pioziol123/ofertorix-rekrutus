@@ -139,16 +139,6 @@ describe('Lever read', () => {
     ])
   })
 
-  it('sends the filter of a list that has one as parameters of the read (ASSUMPTION(oferty-pracy-amk.1/ASM-2))', async () => {
-    const { requests } = await sync(
-      entry('truv', { filter: { team: 'Engineering' } }),
-      recordedList('truv'),
-    )
-    expect(requests).toEqual([
-      'https://api.lever.co/v0/postings/truv?mode=json&team=Engineering',
-    ])
-  })
-
   it('stores every ad of a recorded list and reports it complete', async () => {
     const postings = recordedList('contentsquare')
     const { ads, result } = await sync(entry('contentsquare'), postings)
@@ -322,17 +312,10 @@ describe('Lever completeness', () => {
     })
   })
 
-  it('CL-AC09: an empty answer is complete without a filter and incomplete with one', async () => {
+  it('CL-AC09: an empty answer of a list without a filter is complete', async () => {
     const empty = recordedList('1inch')
     expect(empty).toEqual([])
     expect((await sync(entry('1inch'), empty)).result.complete).toBe(true)
-    expect(
-      (await sync(entry('1inch', { filter: { team: 'Engineering' } }), empty))
-        .result,
-    ).toMatchObject({
-      complete: false,
-      reason: expect.stringMatching(/filter/),
-    })
   })
 
   it('CL-AC10: a missing list fails with a message that the list was not found', async () => {

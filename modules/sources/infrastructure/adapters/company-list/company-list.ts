@@ -18,9 +18,10 @@ import {
  */
 export type CompanyListTally = {
   /**
-   * Takes translated ads and returns those to store: an ad without an
-   * identifier or a title is rejected, an entry that is not a job ad is
-   * skipped, and an identifier seen before is a duplicate.
+   * Takes translated ads and returns those to store: an entry whose title
+   * says it is not a job ad is skipped first, then an ad without an
+   * identifier or a title is rejected, and an identifier seen before is a
+   * duplicate.
    */
   take(ads: readonly AdContent[]): ConnectorAd[]
   /** Counts one separate read of an ad that failed. */
@@ -64,9 +65,11 @@ export function createCompanyListTally(options: {
         counts.received++
         const id = ad.jobOfferKey.trim()
         const title = typeof ad.title === 'string' ? ad.title.trim() : ''
-        if (!id || !title) counts.rejected++
-        else if (isNotJobAdTitle(title) || options.isNotJobAd?.(ad))
+        // An entry that is not a job ad is skipped before the completeness
+        // check, whatever else it lacks.
+        if (title && (isNotJobAdTitle(title) || options.isNotJobAd?.(ad)))
           counts.skipped++
+        else if (!id || !title) counts.rejected++
         else if (ids.has(id)) counts.duplicated++
         else {
           ids.add(id)

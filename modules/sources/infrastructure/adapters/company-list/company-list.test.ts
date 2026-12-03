@@ -67,6 +67,15 @@ describe('the completeness of a company list (CL-R08, CL-R09, CL-R13)', () => {
     })
   })
 
+  it('skips an entry that is not a job ad before the identifier check, so one without an identifier keeps the list complete', () => {
+    const tally = createCompanyListTally({ filtered: false })
+    expect(tally.take([ad('', 'General Application'), ad('c')])).toHaveLength(1)
+    expect(tally.result()).toMatchObject({
+      complete: true,
+      diagnostics: { skipped: 1, rejected: 0, stored: 1 },
+    })
+  })
+
   it('reports an empty list complete without a filter and incomplete with one', () => {
     expect(createCompanyListTally({ filtered: false }).result().complete).toBe(
       true,
