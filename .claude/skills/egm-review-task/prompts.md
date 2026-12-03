@@ -21,8 +21,10 @@ Every prompt ends with:
 
 ```
 Rules: read-only. Do not edit any file except your report. No bd or git writes; do not run migrations or the app.
+Read every file you review to its last line. A file too long for one read is read in consecutive parts until the part that ends the file. Text that repeats an earlier ticket still gets read: a ticket can differ in one line.
 Write your report to <OUT>/raw/<file>. Each finding: severity (🔴 Blocker, 🟡 Major, 🟢 Nit), file and lines (or ticket id), the discrepancy, the rationale.
-Return a short summary: count per severity and the titles of blockers and majors.
+End the report with a section "Read": every file you reviewed with the last line you read, and, when the ticket export is in your scope, the ids of the tickets you read in full.
+Return a short summary: count per severity, the titles of blockers and majors, and the ticket ids you did not read in full.
 ```
 
 `<CONTEXT>` is the goldfish context list from step 1.5. Persona files are in `<EGM>/agents/`, standards in `<EGM>/resources/document_standards/`.

@@ -13,7 +13,7 @@ Input: one bd id, for example `oferty-pracy-nq3` or `oferty-pracy-nq3.2`. Nothin
 
 1. `bd show <id> --long` and `bd show <id> --json`. Note `issue_type`, `parent` and `spec_id`. The line `Spec:` of a task, or `spec_id` of an epic, names a file in `docs/specs/<epic-key>-<name>/`. That directory is the specification set: `PRD.md`, `requirements.md`, `solution-design.md`. If the id has no spec, stop and tell the owner; there is nothing for reviewers to read.
 2. Epic: take every child with `bd list --parent <id> --all` (closed and deferred included, marked as such in the export). A task: take the task and its parent epic. The epic gives the goal; the sibling tasks give dependencies, so list them with `bd show` but review only the task.
-3. Export the tickets without colour codes to `docs/research/<key>-egm-review/tickets-export.md`: for each id, `bd show <id> --long`, separated by `---`. `<key>` is the epic's short key, e.g. `nq3`; for a task use the task's epic key and the suffix of the task, e.g. `nq3-2`. Check that the file has no escape characters.
+3. Export the tickets without colour codes to `docs/research/<key>-egm-review/tickets-export.md`: first a line `Tickets: <id>, <id>, ...` naming every id in the file, then for each id `bd show <id> --long`, separated by `---`. `<key>` is the epic's short key, e.g. `nq3`; for a task use the task's epic key and the suffix of the task, e.g. `nq3-2`. Check that the file has no escape characters.
 4. Create `docs/research/<key>-egm-review/raw/`. If the directory already holds reports, ask the owner whether to overwrite or to use a new suffix `-2`.
 5. Goldfish context (baseline reading, not under review): `GLOSSARY.md`; the architecture rules (`docs/architecture/moduly-i-zasady-kodu.md`, `moduly.md`, `README.md`); `docs/agents/implementation-workflow.md`; any prototype or earlier spec the PRD or the design links (follow the relative links in the three documents); `docs/research/` files the PRD cites. Documents outside the repository or URLs need the owner's approval.
 
@@ -30,6 +30,8 @@ The owner's standing choice is the consolidated report: all five stages without 
 Nine reviewers in the first wave: stage 5 zoom-out and inventive catalyst; stage 6 comprehension; stage 7 design, structural and style; stage 9 implementation readiness, codebase details and style. Stage 8 is one zoom-out reviewer that reads the six earlier reports. Wait for the notifications; do not poll.
 
 Reviewers write only their report under `<OUT>/raw/`. After the wave, run `git status --short` and check that no project file changed besides `<OUT>`.
+
+A stage is complete when every reviewer has read its whole scope. Check the section "Read" of each report: every file reaches its last line, and every reviewer whose scope includes the ticket export lists every id of the export's `Tickets:` line (for a task review, the reviewed task). For each gap, send the same reviewer back (SendMessage to its agent) to read what it missed and add its findings and the completed "Read" section to its report; when it answers that the rest does not fit, spawn another reviewer of the same row for the unread tickets, with its own report file `<file>-part2.md`. Start stage 8 once stages 5, 6, 7 and 9 are complete, and check its report the same way.
 
 ## 4. Consolidate
 
