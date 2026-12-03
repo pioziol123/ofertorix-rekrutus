@@ -18,7 +18,7 @@ The `spec-docs` skill owns how the documents are written. This file owns how doc
 Each document stays at its own level:
 
 - **PRD**: business and functional intent at a very high level, quick to read. No technical solutions and no detailed requirements.
-- **Requirements**: business and functional decisions and requirements, more detailed than the PRD. No technical details: no library protocols, function names, file names or directories. Each criterion says how it is checked in the same terms (an automated test, a check of the running application, a review).
+- **Requirements**: the observable behaviour of the epic, more detailed than the PRD, in the layout and under the rules of the requirements guide of the `spec-docs` skill. That guide decides what a requirement and an acceptance criterion are, the sections, the IDs and the coverage every document meets. Each task's section carries the anchor its `metadata.requirements` points at.
 - **Solution design**: every technical decision, the requirements restated in precise technical language. It names libraries, mechanisms and data semantics, but not concrete paths, file names or function names; the implementer chooses those. Each decision lists the options the owner discarded, each with the owner's reason, the verified fact that ruled it out, or none.
 
 Specifications are written in English and call the unit of work a *task*.
@@ -37,7 +37,7 @@ One bd task (type `task`, `bug` or `feature`) per increment, a child of its epic
 
 - `metadata.prd`, `metadata.requirements`, `metadata.sd`: repository-relative paths, optionally with a `#section` anchor.
 - `spec_id`: the requirements path.
-- `acceptance_criteria`: one line per criterion, `AC-ID: observable result`, using the IDs from the requirements.
+- `acceptance_criteria`: exactly the criteria of the task's section in the requirements that are not superseded, one per line as `<Criterion ID>: <Condition>`, the condition copied word for word.
 - Blocking dependencies as native bd edges.
 
 **Small lane.** A change with no behaviour decision and no contract change sets `metadata.lane=small`. It needs `metadata.prd` and its own acceptance criteria; `metadata.requirements` and `metadata.sd` become optional.
@@ -58,7 +58,7 @@ A task leaves preparation with `ready-for-agent` only. Mark a task `ready-for-hu
 | Where | Key | Set by | Meaning |
 | --- | --- | --- | --- |
 | Epic | `load_bearing` | Preparation | Comma-separated requirement and criterion IDs the epic rests on, for example `R-03,T2-AC04`. A deviation may not touch one of them; an assumption that settles one is checked strictly by the reviewer and confirmed by the owner first. Missing means none is marked. |
-| Epic | `shared` | Preparation | Comma-separated IDs of the criteria every task of the epic repeats, for example `W-AC01,W-AC03`. The runner leaves them out when it counts the tasks that wait for a deviation. Missing means none. |
+| Epic | `shared` | Preparation, before the requirements guide | Comma-separated IDs of the criteria every task of the epic repeats, for example `W-AC01,W-AC03`, on epics prepared before criteria moved into task sections. The runner leaves them out when it counts the tasks that wait for a deviation. Preparation no longer records it. Missing means none. |
 | Epic | `follow_ups` | Runner | `true` while every other child is closed and open follow-ups remain. See [Epic with open follow-ups](#epic-with-open-follow-ups). |
 | Task | `type` | Runner | `follow-up` on a task created from a deviation. |
 | Task | `marker`, `origin` | Runner | On a follow-up: the code marker it owns and the task that created it. |
@@ -71,7 +71,7 @@ An epic is handed off as a whole. Apply `ready-for-agent` to the epic only when 
 
 The runner checks this before each task: the nearest epic above the task carries `ready-for-agent`, and none of the epic's open children is unlabelled or `needs-info`. Follow-ups are left out of this check: an open follow-up keeps the epic open but does not pause its other tasks. A task the runner returns as `needs-info` pauses the rest of its epic until preparation resolves it. A `ready-for-human` task does not hold the epic back; its dependants wait in bd until the owner closes it. Tasks outside any epic are handed off one by one.
 
-Preparation also records the epic's `load_bearing` requirements: the decisions most of the epic builds on, such as a shared status model, contracts between modules or limits. Ask the owner which ones they are when the epic is handed off. It records the epic's `shared` criteria too: the ones every task repeats.
+Preparation also records the epic's `load_bearing` requirements: the decisions most of the epic builds on, such as a shared status model, contracts between modules or limits. Ask the owner which ones they are when the epic is handed off.
 
 ### Epic with open follow-ups
 
@@ -89,7 +89,7 @@ An epic with open follow-ups is not finished, and its follow-ups list the known 
 Before applying `ready-for-agent`:
 
 - Every linked document is in `main` on `origin` with content identical to the owner's copy, uncommitted changes included, and the anchors resolve. Push `main` first, then run `node scripts/check-spec-sync.ts <id>` for the task, and for the epic before handing it off; it fetches `origin` and exits 0 only when every document matches, otherwise it lists each one as missing at the exchange point, different in content, or missing on disk.
-- Each acceptance criterion is observable and names how it is checked (test, command or inspection).
+- The requirements meet every line of the coverage list in the requirements guide, and each task section holds no `Proposed` and no `Open, blocks` item.
 - No requirement or criterion refers to behaviour it does not name ("as before", "unchanged", "correctly"). A task that moves or rebuilds existing code lists the behaviours it keeps as criteria. A criterion that nothing else changes is not allowed: it names no behaviour.
 - Every operation the task adds or changes has an outcome, or an open question, for each situation in the architecture rules' section on situations every operation answers.
 - The solution design states the contracts the task touches exactly enough to implement without guessing, and each of its decisions lists the options the owner discarded with the reason or "none recorded".
