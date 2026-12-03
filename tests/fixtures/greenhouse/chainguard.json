@@ -1,0 +1,70 @@
+{
+  "jobs": [
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/chainguard/jobs/4706351006",
+      "data_compliance": [
+        {
+          "type": "gdpr",
+          "requires_consent": false,
+          "requires_processing_consent": false,
+          "requires_retention_consent": false,
+          "retention_period": null,
+          "demographic_data_consent_applies": false
+        }
+      ],
+      "internal_job_id": 4560168006,
+      "location": {
+        "name": "United States - Remote"
+      },
+      "metadata": [
+        {
+          "id": 14936031006,
+          "name": "Careers Page Department",
+          "value": "Security",
+          "value_type": "single_select"
+        }
+      ],
+      "id": 4706351006,
+      "updated_at": "2026-12-03T11:38:58-05:00",
+      "requisition_id": "POS-272069",
+      "title": "Senior Security Analyst, Governance and Trust",
+      "pay_input_ranges": [
+        {
+          "min_cents": 11900000,
+          "max_cents": 14000000,
+          "currency_type": "USD",
+          "title": "Base Salary Range",
+          "blurb": ""
+        }
+      ],
+      "company_name": "Chainguard",
+      "first_published": "2026-08-25T14:27:24-04:00",
+      "language": "en",
+      "application_deadline": null,
+      "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Chainguard is the trusted source for open source. By delivering hardened, secure, and production-ready builds of all the open source software engineers and AI agents rely on, Chainguard helps organizations build faster, stay compliant, and eliminate risk.&amp;nbsp;&lt;br&gt;&lt;br&gt;Our customers include Fortune 500 enterprises and global industry leaders, including Anduril, Canva, Fortinet, Hewlett Packard Enterprise, OpenAI, Snap Inc., and Snowflake. &lt;br&gt;&lt;br&gt;Chainguard is venture-backed by leading investors, including Amplify, IVP, Kleiner Perkins, Lightspeed Venture Partners, Mantis VC, Redpoint Ventures, Sequoia Capital, and Spark Capital.&lt;/p&gt;&lt;/div&gt;&lt;h1&gt;&lt;strong&gt;Senior Security Analyst, Governance &amp;amp; Trust&lt;/strong&gt;&lt;/h1&gt;\n&lt;p&gt;&lt;strong&gt;Location: US Only&lt;/strong&gt;&lt;/p&gt;\n&lt;h3&gt;&lt;strong&gt;The role in a nutshell&lt;/strong&gt;&lt;/h3&gt;\n&lt;p&gt;Chainguard is building the secure foundation for software development and deployment. Our Governance &amp;amp; Trust team helps ensure that the security practices underpinning that mission are effective, measurable, and worthy of our customers&#39; trust.&lt;/p&gt;",
+      "departments": [
+        {
+          "id": 4020756006,
+          "name": "Information Security",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "offices": [
+        {
+          "id": 4012011006,
+          "name": "Remote - US",
+          "location": null,
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "ai_disclaimer": null,
+      "include_ai_disclaimer": false,
+      "ai_opt_out_request_url": "http://app6.greenhouse.io/ai_opt_out_request/job_post/4706351006/ai_opt_out"
+    }
+  ],
+  "meta": {
+    "total": 1
+  }
+}

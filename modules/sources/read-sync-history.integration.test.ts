@@ -389,6 +389,10 @@ integration('sync history reads in an isolated PostgreSQL schema', () => {
         name: 'Applied Compute · Ashby',
         marksUnavailable: true,
       })
+      expect(byId['greenhouse-fivetran']).toMatchObject({
+        name: 'Fivetran · Greenhouse',
+        marksUnavailable: true,
+      })
       expect(history.sources.map((source) => source.id)).toHaveLength(
         15 + companySources.length,
       )

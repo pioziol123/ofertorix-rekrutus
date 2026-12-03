@@ -1,12 +1,13 @@
 import type {
   AshbyCompanySource,
   CompanySource,
+  GreenhouseCompanySource,
   LeverCompanySource,
 } from './company-sources.ts'
 
 /**
- * The entries of the list of company sources (CL-R01, L1-R01, AS-R01). Adding a
- * company on a service with a connector is a new entry here and needs no
+ * The entries of the list of company sources (CL-R01, L1-R01, AS-R01,
+ * GH-R01). Adding a company on a service with a connector is a new entry here and needs no
  * other change; a withdrawn company is disabled, not removed (CL-R12).
  */
 const lever = (
@@ -23,6 +24,16 @@ const lever = (
 
 const ashby = (board: string, companyName: string): AshbyCompanySource => ({
   service: 'ashby',
+  company: board,
+  companyName,
+  enabled: true,
+})
+
+const greenhouse = (
+  board: string,
+  companyName: string,
+): GreenhouseCompanySource => ({
+  service: 'greenhouse',
   company: board,
   companyName,
   enabled: true,
@@ -125,4 +136,46 @@ export const companySources: readonly CompanySource[] = [
   ashby('tachyon', 'Tachyon'),
   ashby('guild', 'Guild'),
   ashby('synctera', 'Synctera'),
+  greenhouse('goodnotes', 'Goodnotes'),
+  greenhouse('starburst', 'Starburst'),
+  greenhouse('nebius', 'Nebius'),
+  greenhouse('smartcatplatforminc', 'Smartcat'),
+  greenhouse('fundraiseup-usa', 'Fundraise Up'),
+  greenhouse('binance', 'Binance'),
+  greenhouse('toloka', 'Toloka'),
+  greenhouse('remotecom', 'Remote.com'),
+  greenhouse('canonical', 'Canonical'),
+  greenhouse('grafanalabs', 'Grafana Labs'),
+  greenhouse('sourcegraph91', 'Sourcegraph'),
+  greenhouse('assemblyai', 'AssemblyAI'),
+  greenhouse('ledgy', 'Ledgy'),
+  greenhouse('lokalise', 'Lokalise'),
+  greenhouse('airbnb', 'Airbnb'),
+  greenhouse('chainguard', 'Chainguard'),
+  greenhouse('cloudflare', 'Cloudflare'),
+  greenhouse('coinbase', 'Coinbase'),
+  greenhouse('customerio', 'Customer.io'),
+  greenhouse('datadog', 'Datadog'),
+  greenhouse('elastic', 'Elastic'),
+  greenhouse('gitlab', 'GitLab'),
+  greenhouse('mozilla', 'Mozilla'),
+  greenhouse('stripe', 'Stripe'),
+  greenhouse('tailscale', 'Tailscale'),
+  greenhouse('wikimedia', 'Wikimedia Foundation'),
+  greenhouse('ghost', 'Ghost'),
+  greenhouse('pulumicorporation', 'Pulumi'),
+  greenhouse('pandadoc', 'PandaDoc'),
+  greenhouse('fivetran', 'Fivetran'),
+  greenhouse('vardaspace', 'Varda Space Industries'),
+  greenhouse('stokespacetechnologies', 'Stoke Space'),
+  greenhouse('panthalassa', 'Panthalassa'),
+  greenhouse('peregrinetechnologies', 'Peregrine Technologies'),
+  greenhouse('bvnk', 'BVNK'),
+  greenhouse('withorb', 'Orb'),
+  greenhouse('karat', 'Karat'),
+  greenhouse('generallegalllp', 'General Legal'),
+  greenhouse('aptoslabs', 'Aptos Labs'),
+  greenhouse('sesolabor', 'Seso'),
+  greenhouse('omenai', 'Omen AI'),
+  greenhouse('vivodyne', 'Vivodyne'),
 ]

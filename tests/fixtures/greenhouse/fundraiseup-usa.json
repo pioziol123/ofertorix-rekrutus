@@ -1,0 +1,74 @@
+{
+  "jobs": [
+    {
+      "absolute_url": "https://fundraiseup.com/careers/4741315005/?gh_jid=4741315005",
+      "data_compliance": [
+        {
+          "type": "gdpr",
+          "requires_consent": false,
+          "requires_processing_consent": false,
+          "requires_retention_consent": false,
+          "retention_period": null,
+          "demographic_data_consent_applies": false
+        }
+      ],
+      "internal_job_id": 4451943005,
+      "location": {
+        "name": "USA (EST and CST) - Remote"
+      },
+      "metadata": [
+        {
+          "id": 12766868005,
+          "name": "Compensation Range for Job Post",
+          "value": {
+            "unit": "USD",
+            "max_value": "116250.0",
+            "min_value": "106800.0"
+          },
+          "value_type": "currency_range"
+        }
+      ],
+      "id": 4741315005,
+      "updated_at": "2026-10-23T14:37:52-04:00",
+      "requisition_id": "448",
+      "title": "Account-Based Marketing Manager",
+      "pay_input_ranges": [
+        {
+          "min_cents": 10680000,
+          "max_cents": 11625000,
+          "currency_type": "USD",
+          "title": "Total Compensation Range",
+          "blurb": "<p><span style=\"font-size: 14px;\">Please note that final compensation will be determined based on relevant experience, skills, qualifications, alignment with the role’s requirements and location.</span></p>"
+        }
+      ],
+      "company_name": "Fundraise Up - USA",
+      "first_published": "2026-10-07T10:13:19-04:00",
+      "language": "en",
+      "application_deadline": null,
+      "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;h3&gt;About Fundraise Up&lt;/h3&gt;\n&lt;p&gt;We’re Fundraise Up - a global fundraising platform built to make donating to nonprofits fast, seamless, and accessible to all. Every month, our technology powers tens of millions of dollars in donations across the globe. We focus on innovation that directly impacts results: faster load times, higher conversion rates, global payment support, and accessibility-first design.&lt;/p&gt;\n&lt;p&gt;Our platform is trusted by many of the world’s leading nonprofits, including UNICEF, the Alzheimer’s Association, and a wide range of global NGOs. With a 4.9/5 rating across top software review platforms, we’re recognized not just for our impact - but for the quality of the product we deliver.&lt;/p&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;About the Role&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Enterprise deals aren&#39;t won by a single email or a single seller. They&#39;re won by a coordinated push that reaches every stakeholder in the room, at the right moment, with the right message.&lt;/p&gt;",
+      "departments": [
+        {
+          "id": 4006187005,
+          "name": "Marketing",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "offices": [
+        {
+          "id": 4029405005,
+          "name": "USA (EST and CST) - Remote",
+          "location": null,
+          "child_ids": [],
+          "parent_id": 4065809005
+        }
+      ],
+      "ai_disclaimer": null,
+      "include_ai_disclaimer": null,
+      "ai_opt_out_request_url": null
+    }
+  ],
+  "meta": {
+    "total": 1
+  }
+}

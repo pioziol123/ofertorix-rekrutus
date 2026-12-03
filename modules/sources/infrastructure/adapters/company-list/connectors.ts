@@ -4,6 +4,7 @@ import {
 } from '../../../domain/company-sources.ts'
 import { createAshbyConnector } from '../ashby/connector.ts'
 import type { SourceConnector } from '../connector.ts'
+import { createGreenhouseConnector } from '../greenhouse/connector.ts'
 import { createLeverConnector } from '../lever/connector.ts'
 import type { CompanyListTransport } from './company-list.ts'
 
@@ -21,6 +22,8 @@ export function createCompanyListConnectors(
         return createLeverConnector(entry, transport)
       case 'ashby':
         return createAshbyConnector(entry, transport)
+      case 'greenhouse':
+        return createGreenhouseConnector(entry, transport)
     }
   })
 }

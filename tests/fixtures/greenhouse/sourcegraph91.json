@@ -1,0 +1,40 @@
+{
+  "jobs": [
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/sourcegraph91/jobs/4621149004",
+      "data_compliance": [
+        {
+          "type": "gdpr",
+          "requires_consent": false,
+          "requires_processing_consent": false,
+          "requires_retention_consent": false,
+          "retention_period": null,
+          "demographic_data_consent_applies": false
+        }
+      ],
+      "internal_job_id": null,
+      "location": {
+        "name": "Remote"
+      },
+      "metadata": null,
+      "id": 4621149004,
+      "updated_at": "2026-04-20T20:27:16-04:00",
+      "requisition_id": null,
+      "title": "Join our Talent Community to learn about future job opportunities!",
+      "pay_input_ranges": [],
+      "company_name": "Sourcegraph",
+      "first_published": "2022-08-09T13:10:02-04:00",
+      "language": "en",
+      "application_deadline": null,
+      "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;h2&gt;&lt;span style=&quot;color: rgb(243, 78, 63);&quot;&gt;Who we are&lt;/span&gt;&lt;/h2&gt;\n&lt;p&gt;Our mission is to bring clarity and control to the world&#39;s most complex codebases. AI is accelerating code creation, but the infrastructure to understand, oversee, and evolve that code hasn&#39;t kept pace. Sourcegraph gives engineering organizations full visibility across their systems, precise context for their agents, and the ability to execute coordinated code changes at scale. As agentic development becomes the dominant engineering paradigm, we provide the context layer teams need to take control of their codebase.&lt;br&gt;&lt;br&gt;With Code Search, Deep Search, MCP, and Agentic Batch Changes, we deliver on that mission today - giving engineering teams and their AI tools the cross-repo context to navigate massive codebases with confidence, and the ability to make changes across hundreds of repositories at once.&lt;br&gt;&lt;br&gt;Companies like Stripe, Reddit, and Leidos rely on Sourcegraph to ship faster and with higher quality. We&#39;re backed by a16z, Sequoia, and Redpoint, and proud to operate as a globally distributed team that values high agency, direct communication, and customer love.&lt;br&gt;&lt;br&gt;If you want to build the infrastructure that lets every engineering team - and every agent they deploy - operate on their codebase with confidence, join us.&lt;/p&gt;",
+      "departments": [],
+      "offices": [],
+      "ai_disclaimer": "<p>We use Greenhouse’s AI-powered Talent Matching tool to compare your application against our job requirements.</p>",
+      "include_ai_disclaimer": null,
+      "ai_opt_out_request_url": null
+    }
+  ],
+  "meta": {
+    "total": 1
+  }
+}

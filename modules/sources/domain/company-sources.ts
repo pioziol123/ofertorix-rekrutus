@@ -20,6 +20,7 @@ export { companySources }
 export const companyListServices = {
   lever: { name: 'Lever' },
   ashby: { name: 'Ashby' },
+  greenhouse: { name: 'Greenhouse' },
 } as const
 
 export type CompanyListService = keyof typeof companyListServices
@@ -45,7 +46,14 @@ export type LeverCompanySource = Entry & {
  */
 export type AshbyCompanySource = Entry & { service: 'ashby' }
 
-export type CompanySource = LeverCompanySource | AshbyCompanySource
+/**
+ * A company list on Greenhouse (GH-R01). `company` is the board identifier;
+ * every board is read on Greenhouse's one address, so no region is needed.
+ */
+export type GreenhouseCompanySource = Entry & { service: 'greenhouse' }
+
+export type CompanySource =
+  LeverCompanySource | AshbyCompanySource | GreenhouseCompanySource
 
 /**
  * The source id `<service>-<company identifier>`, e.g. `lever-1inch`. Ashby
