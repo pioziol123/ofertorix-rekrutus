@@ -1,7 +1,5 @@
 import { assessRemoteEligibility } from './remote-eligibility.ts'
-import { sourceName } from './source-names.ts'
-import { polishCatalog } from './polish-catalog.ts'
-import { jobspyCatalog } from './jobspy-catalog.ts'
+import { describeSource } from './source-names.ts'
 import {
   missingAdCompany,
   missingAdTitle,
@@ -134,23 +132,35 @@ export function projectSourceAd(
     availability:
       row.availability === 'unavailable' ? 'unavailable' : 'available',
     expired: validTo !== null && new Date(validTo) < now,
-    ...(typeof row.source === 'string' &&
-    (Object.hasOwn(jobspyCatalog, row.source) ||
-      Object.hasOwn(polishCatalog, row.source) ||
-      row.source === 'himalayas')
-      ? {
-          source: sourceName(row.source),
-          qualificationUnknown: strings(p.qualificationUnknown),
-          remoteEligibility: assessRemoteEligibility(
-            p.sourceRecord && typeof p.sourceRecord === 'object'
-              ? (p.sourceRecord as Record<string, unknown>)
-              : {
-                  title: p.title,
-                  description: p.description,
-                  is_remote: p.isRemote,
-                },
-          ),
-        }
-      : {}),
+    ...sourceFacts(row.source, p),
+  }
+}
+
+/**
+ * The source name and remote-work assessment of an ad whose catalogue
+ * source carries them, as the description of catalogue sources says. A
+ * company list's assessment reads the stored title, description and work
+ * mode, never the service's original record.
+ */
+function sourceFacts(
+  source: unknown,
+  p: Record<string, unknown>,
+): Pick<
+  SourceAdContent,
+  'source' | 'qualificationUnknown' | 'remoteEligibility'
+> {
+  if (typeof source !== 'string') return {}
+  const description = describeSource(source)
+  if (!description.assessment) return {}
+  const record =
+    description.assessment === 'source-record' &&
+    p.sourceRecord &&
+    typeof p.sourceRecord === 'object'
+      ? (p.sourceRecord as Record<string, unknown>)
+      : { title: p.title, description: p.description, is_remote: p.isRemote }
+  return {
+    source: description.name,
+    qualificationUnknown: strings(p.qualificationUnknown),
+    remoteEligibility: assessRemoteEligibility(record),
   }
 }

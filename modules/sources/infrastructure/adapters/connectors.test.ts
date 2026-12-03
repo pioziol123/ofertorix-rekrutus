@@ -6,14 +6,20 @@ import {
 import { createPageFetcher } from './solid-jobs/api.ts'
 import { polishSources } from '../../domain/polish-catalog.ts'
 import { hash } from '../../domain/canonical-hash.ts'
+import {
+  companySourceId,
+  companySources,
+} from '../../domain/company-sources.ts'
 import type { ConnectorAd, SourceConnector } from './connector.ts'
 import { createHimalayasConnector } from './himalayas/connector.ts'
 import { createPolishConnector } from './polish/connector.ts'
 import { createSolidJobsConnector } from './solid-jobs/connector.ts'
 import { sourceConnectors } from './source-connectors.ts'
 
+/** The sources before the company lists; their tests cover the lists. */
 const connectors: SourceConnector[] = sourceConnectors
   .names()
+  .filter((name) => !companySources.some((e) => companySourceId(e) === name))
   .map((name) => sourceConnectors.get(name))
 
 afterEach(() => vi.unstubAllEnvs())

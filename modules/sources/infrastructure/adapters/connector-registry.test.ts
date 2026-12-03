@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { jobspySources } from '../../domain/jobspy-catalog.ts'
 import { polishSources } from '../../domain/polish-catalog.ts'
+import {
+  companySourceId,
+  companySources,
+} from '../../domain/company-sources.ts'
 import type { SourceConnector } from './connector.ts'
 import {
   createConnectorRegistry,
@@ -61,12 +65,13 @@ describe('connector registry', () => {
 })
 
 describe('application connector registry', () => {
-  it('holds exactly SOLID.Jobs, Himalayas, the JobSpy and Polish portals', () => {
+  it('holds exactly SOLID.Jobs, Himalayas, the JobSpy and Polish portals and the company lists', () => {
     expect(sourceConnectors.names()).toEqual([
       'solid-jobs',
       'himalayas',
       ...jobspySources,
       ...polishSources,
+      ...companySources.map(companySourceId),
     ])
   })
 

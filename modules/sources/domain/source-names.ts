@@ -1,21 +1,52 @@
+import { companySourceName, findCompanySource } from './company-sources.ts'
 import { jobspyCatalog } from './jobspy-catalog.ts'
 import { polishCatalog } from './polish-catalog.ts'
 
 /**
- * The display name of every catalogue source (T1 approach, item 1). The
- * JobSpy and Polish portals keep theirs in their own catalogues; SOLID.Jobs
- * and Himalayas have theirs here. A source without a name shows its id.
+ * What the application says about a catalogue source, from the one place
+ * that describes every one of them (company list connectors, part 2): its
+ * display name and how its ads are read.
  */
-const ownNames: Record<string, string> = {
-  'solid-jobs': 'SOLID.Jobs',
-  himalayas: 'Himalayas',
+export type SourceDescription = {
+  /** The display name; a source without one shows its id. */
+  name: string
+  /**
+   * Whether a read ad carries its source name and remote-work assessment,
+   * and what the assessment reads: the service's original record (the
+   * portals and Himalayas) or the stored title, description and work mode
+   * (company lists, whose services name their fields differently).
+   */
+  assessment: 'source-record' | 'stored-content' | null
 }
 
-export function sourceName(source: string): string {
-  if (Object.hasOwn(ownNames, source)) return ownNames[source]!
+/**
+ * SOLID.Jobs and Himalayas, which have no catalogue of their own. SOLID.Jobs
+ * ads carry no source name or assessment.
+ */
+const ownSources: Record<string, SourceDescription> = {
+  'solid-jobs': { name: 'SOLID.Jobs', assessment: null },
+  himalayas: { name: 'Himalayas', assessment: 'source-record' },
+}
+
+export function describeSource(source: string): SourceDescription {
+  if (Object.hasOwn(ownSources, source)) return ownSources[source]!
   if (Object.hasOwn(jobspyCatalog, source))
-    return jobspyCatalog[source as keyof typeof jobspyCatalog].name
+    return {
+      name: jobspyCatalog[source as keyof typeof jobspyCatalog].name,
+      assessment: 'source-record',
+    }
   if (Object.hasOwn(polishCatalog, source))
-    return polishCatalog[source as keyof typeof polishCatalog].name
-  return source
+    return {
+      name: polishCatalog[source as keyof typeof polishCatalog].name,
+      assessment: 'source-record',
+    }
+  const company = findCompanySource(source)
+  if (company)
+    return { name: companySourceName(company), assessment: 'stored-content' }
+  return { name: source, assessment: null }
+}
+
+/** The display name of a source (T1 approach, item 1). */
+export function sourceName(source: string): string {
+  return describeSource(source).name
 }
