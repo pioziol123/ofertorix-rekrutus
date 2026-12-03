@@ -1,0 +1,73 @@
+[
+  {
+    "id": "27f965a7-5808-4243-a0dd-43f7d9f73bb3",
+    "text": "Community & Content Lead",
+    "hostedUrl": "https://jobs.lever.co/truv/27f965a7-5808-4243-a0dd-43f7d9f73bb3",
+    "applyUrl": "https://jobs.lever.co/truv/27f965a7-5808-4243-a0dd-43f7d9f73bb3/apply",
+    "createdAt": 1783311306243,
+    "categories": {
+      "commitment": "Remote",
+      "location": "Remote",
+      "team": "Marketing",
+      "allLocations": [
+        "Remote"
+      ]
+    },
+    "workplaceType": "remote",
+    "country": "US",
+    "descriptionPlain": "About Truv\nTruv is transforming the financial data industry with a secure and real-time API platform for payroll account access. Our technology streamlines income and employment verification, direct deposit switching, and more, eliminating outdated processes and unlocking greater financial opportunities. Backed by $30M from top investors like Kleiner Perkins and NYCA, we're disrupting a $2B legacy",
+    "lists": [
+      {
+        "text": "What You'll Do",
+        "content": "<p><strong>Be the voice of </strong><strong>MyTru</strong><strong>v</strong></p>\n\n<li>Own how we sound everywhere: social, community, in-app copy, notifications. One voice, and it is a real person with taste and a sense of humor.</li>\n<li>Make money content people actually send to their friends. Sha"
+      },
+      {
+        "text": "Who You Are",
+        "content": "\n<li>A natural, fluent English voice with a strong feel for American tone and idiom, plus real writing,<br>humor, and taste. This is the whole thing. Skills we can teach, taste we cannot.</li>\n<li>You make your own short-form video and it does not feel like an ad. Show us the work.</li>\n<li>A hustle"
+      }
+    ],
+    "additionalPlain": "We are an equal-opportunity employer committed to diversity. We do not discriminate based on race, color, religion, sex, sexual orientation, gender identity, national origin, age, disability, veteran ",
+    "salaryRange": {
+      "min": 25,
+      "max": 45,
+      "currency": "USD",
+      "interval": "per-hour-wage"
+    },
+    "salaryDescriptionPlain": "Salary is dependent on experience and portfolio. Remote, United States. Full-time preferred, but we are open to a strong part-time or contract start.\n"
+  },
+  {
+    "id": "8e04c5ba-c4be-406d-b8eb-dad5bcd62112",
+    "text": "Lead Product Manager, Data Sources",
+    "hostedUrl": "https://jobs.lever.co/truv/8e04c5ba-c4be-406d-b8eb-dad5bcd62112",
+    "applyUrl": "https://jobs.lever.co/truv/8e04c5ba-c4be-406d-b8eb-dad5bcd62112/apply",
+    "createdAt": 1781100658789,
+    "categories": {
+      "location": "Remote",
+      "team": "Product",
+      "allLocations": [
+        "Remote"
+      ]
+    },
+    "workplaceType": "remote",
+    "country": "US",
+    "descriptionPlain": "About Truv:\nTruv is building the infrastructure layer that powers consumer-permissioned income, employment, identity, and asset verification. We help lenders, fintechs, and financial institutions make faster, more accurate decisions while delivering a seamless consumer experience.\nAs we continue to expand our data network and verification capabilities, we're looking for a Lead Product Manager to o",
+    "lists": [
+      {
+        "text": "What You'll Own:",
+        "content": "<div>\n<p><span data-token-index=\"0\"><strong>Document parsing </strong>- Drive the roadmap for parsing income and document types. Improve accuracy, reduce manual review, and shorten time-to-report. Partner with Data Science on extraction models and with Ops on the human-in-the-loop pipeline.</span>"
+      },
+      {
+        "text": "What You'll Do",
+        "content": "<div>\n\n<li><span data-token-index=\"0\">Set the multi-quarter roadmap for Data Sources across docs, fraud, and aggregation; align it with revenue, client commitments, and platform-level constraints.</span></li>\n<li><span data-token-index=\"0\">Write tight specs and 1-pagers; partner with Eng and Data Sc"
+      }
+    ],
+    "additionalPlain": "We are an equal-opportunity employer committed to diversity. We do not discriminate based on race, color, religion, sex, sexual orientation, gender identity, national origin, age, disability, veteran ",
+    "salaryRange": {
+      "min": 180000,
+      "max": 270000,
+      "currency": "USD",
+      "interval": "per-year-salary"
+    },
+    "salaryDescriptionPlain": "Base salary; bonus and equity package are additional.\n"
+  }
+]

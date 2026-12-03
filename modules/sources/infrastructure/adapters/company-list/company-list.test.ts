@@ -1,0 +1,125 @@
+import { describe, expect, it, vi } from 'vitest'
+import {
+  ConnectorAbortedError,
+  ConnectorError,
+  type AdContent,
+  type ConnectorAd,
+} from '../connector.ts'
+import {
+  createCompanyListTally,
+  emptyFilterReason,
+  readAdsOneByOne,
+} from './company-list.ts'
+
+const ad = (id: string, title: unknown = `Engineer ${id}`): AdContent => ({
+  jobOfferKey: id,
+  title,
+})
+
+describe('the completeness of a company list (CL-R08, CL-R09, CL-R13)', () => {
+  it('stores valid ads and reports a list without issues complete', () => {
+    const tally = createCompanyListTally({ filtered: false })
+    expect(tally.take([ad('a'), ad('b')]).map((x) => x.externalId)).toEqual([
+      'a',
+      'b',
+    ])
+    expect(tally.result()).toEqual({
+      complete: true,
+      diagnostics: {
+        received: 2,
+        stored: 2,
+        rejected: 0,
+        duplicated: 0,
+        skipped: 0,
+        failed: 0,
+      },
+    })
+  })
+
+  it('rejects ads without an identifier or title and repeated ads, making the list incomplete', () => {
+    const tally = createCompanyListTally({ filtered: false })
+    const kept = [
+      ...tally.take([ad('a'), ad(' '), ad('b', null)]),
+      ...tally.take([ad('a', 'Other title'), ad('c')]),
+    ]
+    expect(kept.map((x) => x.externalId)).toEqual(['a', 'c'])
+    expect(tally.result()).toMatchObject({
+      complete: false,
+      reason: expect.stringContaining('2 without an identifier or title'),
+      diagnostics: { rejected: 2, duplicated: 1, stored: 2 },
+    })
+  })
+
+  it('skips entries that are not job ads, by title or by the service signal, without making the list incomplete', () => {
+    const tally = createCompanyListTally({
+      filtered: false,
+      isNotJobAd: (content) => content.tag === 'talentpool',
+    })
+    const kept = tally.take([
+      ad('a', 'General Application'),
+      { ...ad('b'), tag: 'talentpool' },
+      ad('c'),
+    ])
+    expect(kept.map((x) => x.externalId)).toEqual(['c'])
+    expect(tally.result()).toMatchObject({
+      complete: true,
+      diagnostics: { skipped: 2 },
+    })
+  })
+
+  it('reports an empty list complete without a filter and incomplete with one', () => {
+    expect(createCompanyListTally({ filtered: false }).result().complete).toBe(
+      true,
+    )
+    expect(createCompanyListTally({ filtered: true }).result()).toMatchObject({
+      complete: false,
+      reason: emptyFilterReason,
+    })
+  })
+})
+
+describe('reading ads one at a time', () => {
+  it('skips a failed read, hands the others over in batches and reports the list incomplete', async () => {
+    const tally = createCompanyListTally({ filtered: false })
+    const batches: ConnectorAd[][] = []
+    await readAdsOneByOne(
+      ['a', 'b', 'c', 'd'],
+      async (id) => {
+        if (id === 'b') throw new ConnectorError('read failed')
+        return ad(id)
+      },
+      tally,
+      async (batch) => {
+        batches.push(batch)
+      },
+      new AbortController().signal,
+      2,
+    )
+    expect(batches.map((b) => b.map((x) => x.externalId))).toEqual([
+      ['a', 'c'],
+      ['d'],
+    ])
+    expect(tally.result()).toMatchObject({
+      complete: false,
+      reason: expect.stringContaining('1 failed to read'),
+      diagnostics: { failed: 1, stored: 3 },
+    })
+  })
+
+  it('stops on an abort', async () => {
+    const tally = createCompanyListTally({ filtered: false })
+    const onBatch = vi.fn()
+    await expect(
+      readAdsOneByOne(
+        ['a'],
+        async () => {
+          throw new ConnectorAbortedError()
+        },
+        tally,
+        onBatch,
+        new AbortController().signal,
+      ),
+    ).rejects.toThrow(ConnectorAbortedError)
+    expect(onBatch).not.toHaveBeenCalled()
+  })
+})
