@@ -154,6 +154,22 @@ integration('company lists on Lever on a real database', () => {
     return details!
   }
 
+  /**
+   * Every sync of the history read, page by page: the catalogue holds more
+   * sources than one page of the history shows.
+   */
+  async function allSyncs(now?: Date) {
+    const items = []
+    for (let page = 1; ; page++) {
+      const read = await readSyncHistory(
+        { period: 'all', size: '100', page: String(page) },
+        now,
+      )
+      items.push(...read.items)
+      if (page >= read.pages) return items
+    }
+  }
+
   /** The ads of a source, by its display name, through the read of ads. */
   const adsOf = async (name: string) =>
     (await readCurrentAds()).filter((ad) => ad.source === name)
@@ -208,8 +224,7 @@ integration('company lists on Lever on a real database', () => {
     const ids = nine.map(([id]) => id)
     const result = await requestPanelSyncs(ids)
     expect(result.counts).toMatchObject({ requested: 9, skipped: 0 })
-    const after = await readSyncHistory({ period: 'all' })
-    expect(after.items.map((item) => item.source).sort()).toEqual(
+    expect((await allSyncs()).map((item) => item.source).sort()).toEqual(
       [...ids].sort(),
     )
   })
@@ -244,11 +259,9 @@ integration('company lists on Lever on a real database', () => {
   it('CL-AC05: on a schedule day the schedule requests every enabled Lever list once and no disabled one', async () => {
     const now = new Date('2026-12-03T12:00:00Z')
     await requestScheduledSyncs({ now })
-    const history = await readSyncHistory({ period: 'all' }, now)
-    expect(history.items.every((item) => item.trigger === 'scheduled')).toBe(
-      true,
-    )
-    const sources = history.items.map((item) => item.source)
+    const syncs = await allSyncs(now)
+    expect(syncs.every((item) => item.trigger === 'scheduled')).toBe(true)
+    const sources = syncs.map((item) => item.source)
     for (const [id] of nine)
       expect(sources.filter((s) => s === id)).toEqual([id])
     expect(sources).toContain('lever-acme')
