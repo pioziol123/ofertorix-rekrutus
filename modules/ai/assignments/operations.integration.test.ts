@@ -1331,7 +1331,9 @@ integration('starting and ending operations on a real database', () => {
 
     it('T13-AC04: a text, a negative amount and an amount with three decimal places are each refused with a message and change nothing', async () => {
       await started(november)
-      for (const typed of ['sto', '-5', '12,345']) {
+      // ASSUMPTION(oferty-pracy-sq2.14/ASM-2): '12,345' has a decimal comma;
+      // '12.345' checks three decimal places without it.
+      for (const typed of ['sto', '-5', '-0.50', '12.345', '12,345']) {
         const current = setCurrentMonthLimit(typed, november)
         await expect(current).rejects.toBeInstanceOf(BudgetLimitError)
         await expect(current).rejects.toThrow(/\S/)

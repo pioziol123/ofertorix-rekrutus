@@ -39,9 +39,9 @@ export type CurrentMonthBudget = {
   /** The month's charge. */
   charge: string
   /**
-   * The room an operation's start checks (solution design T3, "Contract:
-   * room in the budget"): the limit less the charge, zero when the charge
-   * is higher.
+   * The room an operation's start checks (solution design T3, "Room of a
+   * month"), read in the same statement as the limit and the charge: the
+   * limit less the charge, zero when the charge is higher.
    */
   remaining: string
 }

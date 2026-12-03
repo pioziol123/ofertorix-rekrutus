@@ -340,9 +340,15 @@ integration('AI assignments panel over HTTP (T11-AC03)', () => {
         headers: { origin: base, 'content-type': 'application/json' },
         body: JSON.stringify({ amount }),
       })
-    const refused = await put('current', '12,345')
+    const refused = await put('current', '12.345')
     expect(refused.status).toBe(422)
     expect((await refused.json()).data).toEqual({
+      message: 'Kwota może mieć najwyżej dwa miejsca po przecinku.',
+    })
+    // ASSUMPTION(oferty-pracy-sq2.14/ASM-2): a decimal comma.
+    const refusedComma = await put('current', '12,345')
+    expect(refusedComma.status).toBe(422)
+    expect((await refusedComma.json()).data).toEqual({
       message: 'Kwota może mieć najwyżej dwa miejsca po przecinku.',
     })
     expect((await put('current', 12)).status).toBe(422)

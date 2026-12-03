@@ -36,19 +36,33 @@ export async function lockMonth(month: string): Promise<void> {
 }
 
 /**
+ * The room of a month (solution design T3, "Room of a month"): its limit
+ * less its carried amounts and the charges of its operations. The one
+ * definition of the room, used by the start's check (`monthRoom`) and by
+ * the panel's figures (`readMonthBudgetRows`) alike.
+ */
+const roomOf = (
+  limit: string,
+  carriedSettled: string,
+  carriedHeld: string,
+  charges: string,
+) => `(${limit}-${carriedSettled}-${carriedHeld}-${charges})`
+
+/**
  * The room of a month in millionths of a złoty: its limit, or the default
  * limit when the month has no budget yet, less its carried amounts and the
  * charges of the operations of that month.
  */
 export async function monthRoom(month: string): Promise<bigint> {
+  const charges = `coalesce((SELECT sum(${charge}) FROM ai_operations o
+           WHERE o.budget_month=$1),0)`
   const row = (
     await db().query<{ room: string }>(
-      `SELECT ((coalesce(
-          (SELECT limit_pln-carried_settled-carried_held
+      `SELECT (coalesce(
+          (SELECT ${roomOf('limit_pln', 'carried_settled', 'carried_held', charges)}
            FROM ai_budget_months WHERE month=$1),
-          (SELECT limit_pln FROM ai_budget_default_limit))
-        - coalesce((SELECT sum(${charge}) FROM ai_operations o
-           WHERE o.budget_month=$1),0)) * 1000000)::bigint::text AS room`,
+          (SELECT ${roomOf('limit_pln', '0', '0', charges)}
+           FROM ai_budget_default_limit)) * 1000000)::bigint::text AS room`,
       [month],
     )
   ).rows[0]!
@@ -82,6 +96,12 @@ export type MonthBudgetRow = {
   held: string
   /** The month's charge: settled and held together. */
   charge: string
+  /**
+   * What remains: the month's room, never below zero, computed in the same
+   * statement as the limit and the charge, so it is always the limit less
+   * the charge, or zero when the charge is higher (T13-AC01).
+   */
+  remaining: string
 }
 
 const unknownCost = "o.actual_cost IS NULL AND o.state<>'running'"
@@ -92,7 +112,8 @@ const amountOf = (sum: string) => `coalesce(${sum},0)`
  * limit, its carried amounts and, over its operations, the known actual
  * costs and the potential costs of those whose actual cost is not known,
  * split into running ones and those that ended with an unknown cost, with
- * the number of the latter; and the month's charge, all of these together.
+ * the number of the latter; the month's charge, all of these together; and
+ * what remains of the month's room, never below zero.
  */
 export async function readMonthBudgetRows(): Promise<MonthBudgetRow[]> {
   return (
@@ -107,7 +128,9 @@ export async function readMonthBudgetRows(): Promise<MonthBudgetRow[]> {
         (carried_settled+actual)::numeric(16,6)::text AS settled,
         (carried_held+running+unknown_cost)::numeric(16,6)::text AS held,
         (carried_settled+carried_held+actual+running+unknown_cost)
-          ::numeric(16,6)::text AS charge
+          ::numeric(16,6)::text AS charge,
+        greatest(${roomOf('"limit"', 'carried_settled', 'carried_held', '(actual+running+unknown_cost)')},0)
+          ::numeric(16,6)::text AS remaining
        FROM (
         SELECT b.month,b.limit_pln AS "limit",b.carried_settled,b.carried_held,
          ${amountOf('sum(o.actual_cost)')} AS actual,

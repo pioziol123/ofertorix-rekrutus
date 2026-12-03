@@ -8,12 +8,17 @@ describe('an amount the owner sets as a limit (T13-R04)', () => {
     })
     expect(limitAmount('')).toEqual({ refused: limitAmountMessages.notNumber })
     expect(limitAmount('-5')).toEqual({ refused: limitAmountMessages.negative })
+    expect(limitAmount('-0.50')).toEqual({
+      refused: limitAmountMessages.negative,
+    })
+    // ASSUMPTION(oferty-pracy-sq2.14/ASM-2): a decimal comma.
     expect(limitAmount('-0,50')).toEqual({
       refused: limitAmountMessages.negative,
     })
     expect(limitAmount('12.345')).toEqual({
       refused: limitAmountMessages.decimals,
     })
+    // ASSUMPTION(oferty-pracy-sq2.14/ASM-2): a decimal comma.
     expect(limitAmount('12,345')).toEqual({
       refused: limitAmountMessages.decimals,
     })
