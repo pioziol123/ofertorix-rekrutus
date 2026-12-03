@@ -197,6 +197,7 @@ describe('Lever ad content', () => {
   })
 
   it('L1-AC02: puts the main text, each list under its heading and the additional information in order', async () => {
+    // ASSUMPTION(oferty-pracy-amk.1/ASM-1): a posting built from a recorded one.
     const posting = builtPosting(yearly, {
       descriptionPlain: 'Main text.',
       lists: [
@@ -224,6 +225,7 @@ describe('Lever ad content', () => {
     ])
     expect((await readAd(onsite, entry('coinspaid'))).salaries).toEqual([])
     expect(
+      // ASSUMPTION(oferty-pracy-amk.1/ASM-1): a posting built from a recorded one.
       (await readAd(builtPosting(yearly, { salaryRange: { min: 9, max: 1 } })))
         .salaries,
     ).toEqual([])
@@ -235,12 +237,14 @@ describe('Lever ad content', () => {
     expect((await readAd(hybrid, list)).mode).toBe('hybrid')
     expect((await readAd(onsite, list)).mode).toBe('office')
     expect(
+      // ASSUMPTION(oferty-pracy-amk.1/ASM-1): a posting built from a recorded one.
       (await readAd(builtPosting(onsite, { workplaceType: undefined }), list))
         .mode,
     ).toBeNull()
     expect(
       (
         await readAd(
+          // ASSUMPTION(oferty-pracy-amk.1/ASM-1): a posting built from a recorded one.
           builtPosting(onsite, { workplaceType: 'unspecified' }),
           list,
         )
@@ -257,6 +261,7 @@ describe('Lever ad content', () => {
     expect(
       (
         await readAd(
+          // ASSUMPTION(oferty-pracy-amk.1/ASM-1): a posting built from a recorded one.
           builtPosting(many, {
             categories: { ...categories, allLocations: undefined },
           }),
@@ -269,6 +274,7 @@ describe('Lever ad content', () => {
   it('CL-AC07: carries the company name of its entry, the display name of its source and a remote-work assessment', async () => {
     const list = entry('truv', { companyName: 'Truv Inc.' })
     const ad = await readAd(
+      // ASSUMPTION(oferty-pracy-amk.1/ASM-1): a posting built from a recorded one.
       builtPosting(yearly, { categories: { commitment: 'Full-time' } }),
       list,
     )
@@ -280,6 +286,7 @@ describe('Lever ad content', () => {
 
   it('CL-AC07: assesses an ad whose text limits remote work to the United States as excluded', async () => {
     const ad = await readAd(
+      // ASSUMPTION(oferty-pracy-amk.1/ASM-1): a posting built from a recorded one.
       builtPosting(yearly, {
         descriptionPlain:
           'This is a remote role. Candidates must be located in the United States.',
@@ -298,6 +305,7 @@ describe('Lever completeness', () => {
   it('CL-AC08: skips an ad without a title and a repeated ad, stores the others once and reports incomplete', async () => {
     const { ads, result } = await sync(entry('contentsquare'), [
       postings[0],
+      // ASSUMPTION(oferty-pracy-amk.1/ASM-1): a posting built from a recorded one.
       builtPosting(postings[1], { text: '  ' }),
       postings[2],
       postings[0],
@@ -343,6 +351,7 @@ describe('Lever completeness', () => {
       ],
     }
     const response = [...titles.skipped, ...titles.kept].map((text, i) =>
+      // ASSUMPTION(oferty-pracy-amk.1/ASM-1): a posting built from a recorded one.
       builtPosting(postings[0], { id: `posting-${i}`, text }),
     )
     const { ads, result } = await sync(entry('contentsquare'), response)

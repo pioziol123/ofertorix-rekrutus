@@ -274,6 +274,7 @@ integration('company lists on Lever on a real database', () => {
     await syncList('lever-acme')
     lever.lists['api.lever.co/acme'] = [
       a,
+      // ASSUMPTION(oferty-pracy-amk.1/ASM-1): a posting built from a recorded one.
       builtPosting(c, { text: undefined }),
       a,
     ]
@@ -367,8 +368,8 @@ integration('company lists on Lever on a real database', () => {
         'Top talent wanted',
       ],
     }
-    // ASSUMPTION(oferty-pracy-amk.1/ASM-1): built from a recorded posting.
     lever.lists['api.lever.co/acme'] = [...titles.skipped, ...titles.kept].map(
+      // ASSUMPTION(oferty-pracy-amk.1/ASM-1): a posting built from a recorded one.
       (text, i) => builtPosting(a, { id: `posting-${i}`, text }),
     )
     const run = await syncList('lever-acme')
