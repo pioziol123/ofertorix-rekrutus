@@ -155,6 +155,147 @@
           }
         ]
       }
+    },
+    {
+      "id": "2a2a29fa-3701-4f0d-a262-aeb8bc68e0c3",
+      "title": "Senior Software Engineer, Cloud Data Storage",
+      "department": "Engineering",
+      "team": "Cloud Data Storage",
+      "employmentType": "FullTime",
+      "location": "United States (Remote)",
+      "shouldDisplayCompensationOnJobPostings": true,
+      "secondaryLocations": [
+        {
+          "location": "Seattle, Washington",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "Washington",
+              "addressCountry": "United States",
+              "addressLocality": "Seattle"
+            }
+          }
+        },
+        {
+          "location": "United States (Remote)",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "United States"
+            }
+          }
+        }
+      ],
+      "publishedAt": "2025-12-15T20:04:09.171+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "address": {
+        "postalAddress": {
+          "addressCountry": "United States"
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/temporal/2a2a29fa-3701-4f0d-a262-aeb8bc68e0c3",
+      "applyUrl": "https://jobs.ashbyhq.com/temporal/2a2a29fa-3701-4f0d-a262-aeb8bc68e0c3/application",
+      "descriptionHtml": "<h2><strong> Role Summary</strong></h2><p style=\"min-height:1.5em\">Cloud Data Store (CDS) owns the storage, retrieval, and lifecycle of all workflow data at planet scale. We design the persistence APIs, build storage abstractions that run across cloud vendors, and deliver the observability that lets customers trust their state machines for years. <em><strong>[to see more detail re: the Temporal CDS Eng team, </strong></em><a target=\"_blank\" rel=\"noopener\" href=\"https://temporalio.notion.site/Join-Temporal-s-Cloud-Data-Store-CDS-Team-21b8fc56773880028492cfbd915b0b60\"><em><strong>click here</strong></em></a><em><strong>]</strong></em></p>",
+      "descriptionPlain": " ROLE SUMMARY\n\nCloud Data Store (CDS) owns the storage, retrieval, and lifecycle of all workflow data at planet scale. We design the persistence APIs, build storage abstractions that run across cloud vendors, and deliver the observability that lets customers trust their state machines for years. [to",
+      "compensation": {
+        "compensationTierSummary": "$140.8K – $231K • Offers Equity • Multiple Ranges",
+        "scrapeableCompensationSalarySummary": "$140.8K - $231K",
+        "compensationTiers": [
+          {
+            "id": "f36e8102-aae8-45e3-b711-e4cc45d7c9ef",
+            "tierSummary": "Salary $176K – $231K • Offers Equity",
+            "title": "US - Tier 1",
+            "additionalInformation": null,
+            "components": [
+              {
+                "id": "bfd7649e-9323-4af5-9aee-3fac7860c57d",
+                "summary": "Salary $176K – $231K",
+                "compensationType": "Salary",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": 176000,
+                "maxValue": 231000
+              },
+              {
+                "id": "b758cb37-567f-44fd-af62-6a74bb04e413",
+                "summary": "Offers Equity",
+                "compensationType": "EquityCashValue",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": null,
+                "maxValue": null
+              }
+            ]
+          },
+          {
+            "id": "6bcd1c0d-50e8-4d0c-a09e-a863f107e88e",
+            "tierSummary": "Salary $158.4K – $207.9K • Offers Equity",
+            "title": "US - Tier 2",
+            "additionalInformation": null,
+            "components": [
+              {
+                "id": "7b9fd465-338e-46f0-aac9-17ca8c3cbe68",
+                "summary": "Salary $158.4K – $207.9K",
+                "compensationType": "Salary",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": 158400,
+                "maxValue": 207900
+              },
+              {
+                "id": "ebf038e7-3a8e-4e35-b009-07e054caf788",
+                "summary": "Offers Equity",
+                "compensationType": "EquityCashValue",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": null,
+                "maxValue": null
+              }
+            ]
+          },
+          {
+            "id": "ce0fee8c-6957-4708-98c3-665d9bd5540b",
+            "tierSummary": "Salary $140.8K – $184.8K • Offers Equity",
+            "title": "US - Tier 3",
+            "additionalInformation": null,
+            "components": [
+              {
+                "id": "00b8c4f7-54d6-4080-ab40-b6b938182c44",
+                "summary": "Offers Equity",
+                "compensationType": "EquityCashValue",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": null,
+                "maxValue": null
+              },
+              {
+                "id": "ff458bcd-1e6a-45de-968e-b0fb00c2abff",
+                "summary": "Salary $140.8K – $184.8K",
+                "compensationType": "Salary",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": 140800,
+                "maxValue": 184800
+              }
+            ]
+          }
+        ],
+        "summaryComponents": [
+          {
+            "minValue": 140800,
+            "maxValue": 231000,
+            "currencyCode": "USD",
+            "interval": "1 YEAR",
+            "compensationType": "Salary"
+          },
+          {
+            "compensationType": "EquityCashValue",
+            "minValue": null,
+            "maxValue": null,
+            "interval": "1 YEAR"
+          }
+        ]
+      }
     }
   ],
   "apiVersion": "1"

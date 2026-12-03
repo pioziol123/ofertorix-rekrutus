@@ -251,7 +251,7 @@ describe('Ashby ad content', () => {
   const [none] = recordedBoard('xdof') as [Job]
   const [hourly] = recordedBoard('sunday') as [Job]
   const [intern] = recordedBoard('generalintuition-medal') as [Job]
-  const [bonus] = recordedBoard('temporal') as [Job]
+  const [bonus, twice] = recordedBoard('temporal') as [Job, Job]
   const [once] = recordedBoard('lance') as [Job]
 
   async function readAd(job: Job, list = entry('clickhouse')) {
@@ -361,17 +361,17 @@ describe('Ashby ad content', () => {
     expect((await readAd(none, entry('XDOF'))).locations).toEqual([
       'Jakarta Onsite',
     ])
-    const repeated = builtJob(intern, {
-      // ASSUMPTION(oferty-pracy-amk.2/ASM-1): a job built from a recorded one.
-      secondaryLocations: [
-        { location: 'London' },
-        { location: 'New York City' },
-        { location: ' ' },
-        {},
-      ],
+    // Ashby repeats the main location among the other ones.
+    expect((await readAd(twice, entry('temporal'))).locations).toEqual([
+      'United States (Remote)',
+      'Seattle, Washington',
+    ])
+    // ASSUMPTION(oferty-pracy-amk.2/ASM-1): a job built from a recorded one.
+    const empty = builtJob(intern, {
+      secondaryLocations: [{ location: ' ' }, {}, { location: 'London' }],
     })
     expect(
-      (await readAd(repeated, entry('generalintuition-medal'))).locations,
+      (await readAd(empty, entry('generalintuition-medal'))).locations,
     ).toEqual(['New York City', 'London'])
   })
 

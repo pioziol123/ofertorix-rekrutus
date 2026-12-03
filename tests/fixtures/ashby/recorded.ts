@@ -13,7 +13,8 @@ import { readFileSync } from 'node:fs'
  * - `sunday`: an office job with an hourly salary.
  * - `generalintuition-medal`: an office internship with a monthly salary.
  * - `temporal`: a remote job whose three tiers each hold equity, a salary
- *   and a bonus with values; two tiers have the same salary.
+ *   and a bonus with values, two tiers with the same salary; and a job that
+ *   repeats its main location among the other ones.
  * - `lance`: a contract with a salary paid once (`1 TIME`).
  * - `roompricegenie`: the whole board, five jobs and six talent pools.
  * - `raycast`: an empty board.
