@@ -9,6 +9,7 @@ import { setTimeout as delay } from 'node:timers/promises'
 import { Pool } from 'pg'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { formatDate } from '../lib/time/index.ts'
+import { sourceConnectors } from '../modules/sources/index.ts'
 import { syncStates } from '../modules/sources/view.ts'
 
 /**
@@ -544,7 +545,10 @@ integration('page "Synchronizacje" over HTTP (T1)', () => {
     })
 
     it('answers 400 for a malformed body, an empty list and one longer than the catalogue, and refuses another origin', async () => {
-      const tooMany = Array.from({ length: 16 }, (_, i) => `source-${i}`)
+      const tooMany = Array.from(
+        { length: sourceConnectors.names().length + 1 },
+        (_, i) => `source-${i}`,
+      )
       for (const body of [
         'not json',
         JSON.stringify({ sources: 'bayt' }),
