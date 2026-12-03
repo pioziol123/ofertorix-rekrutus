@@ -92,6 +92,9 @@ export function createCompanyListTally(options: {
           reason: `Skipped ads: ${issues.join(', ')}; availability unchanged`,
           diagnostics,
         }
+      // ASSUMPTION(oferty-pracy-amk.1/ASM-3): the fetch is incomplete; a run
+      // that stored nothing is recorded as failed by the module's status rule,
+      // and either way no ad of the list changes its availability.
       if (options.filtered && counts.received === 0)
         return { complete: false, reason: emptyFilterReason, diagnostics }
       return { complete: true, diagnostics }

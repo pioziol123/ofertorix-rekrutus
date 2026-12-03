@@ -31,6 +31,8 @@ export const leverListNotFound = 'Company list not found on Lever'
 /**
  * The read of one company list: the whole list in one request, without
  * paging, in the list's region, with its filter as parameters of the read.
+ * ASSUMPTION(oferty-pracy-amk.1/ASM-2): the filter's parameters are added
+ * to the query of the read.
  */
 export function leverListUrl(parameters: LeverParameters): URL {
   const url = new URL(
