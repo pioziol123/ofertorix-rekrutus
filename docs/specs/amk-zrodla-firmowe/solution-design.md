@@ -24,12 +24,13 @@ Covers the [company list rules](requirements.md#cl). Every connector task of the
 1. **The list of company sources** is domain data of the Sources module, held in code. It is the one owner of the source id, the company name, the service, the company's identifier on the service, the region or host and the enabled flag of every company list ([CL-R01](requirements.md#cl)). The display name `<company name> · <service display name>` is derived from it ([CL-R02](requirements.md#cl)); the service display name (e.g. "Lever") is held once per service. Task L1 introduces it; each later task adds its entries.
 2. **One place that describes every catalogue source** answers, for any source id, its display name and whether its ads carry the source name and the remote-work assessment. The source-name lookup and the ad projection read it instead of checking each catalogue. Company lists enter it from the list of company sources, all with source name and assessment ([CL-R07](requirements.md#cl)); the existing sources keep their names and their present answer (the JobSpy portals, the Polish portals and Himalayas carry the source name and assessment, SOLID.Jobs does not). Task L1 introduces it.
 3. **One connector per service** reads one company list of that service and translates it into stored ad content. One instance is registered per enabled or disabled entry of that service; the instance takes its id, enabled flag, company identifier, company name and region or host from the entry. Every company list instance declares that the schedule requests it and that it infers unavailability from absence ([CL-R05](requirements.md#cl), [CL-R06](requirements.md#cl)); they are properties of the connector, not of the entry.
+4. **Shared decisions of every company list connector** (owner, 2026-12-03). Task L1 builds them once, and every later connector, remocate and each careers page connector uses them instead of building its own: the title rule of [entries that are not job ads](#cl) as one list of patterns; the decision whether a fetch is complete, taken over ads already translated into stored ad content ([completeness and failures](#cl)); and the read of ads one at a time for services that give an ad's content only in a separate read, where one failed read skips that ad, the others are stored, and the count of failed reads goes to the diagnostics. Each connector supplies to them what differs per service: where the identifier and the title come from, its own extra signals of an entry that is not a job ad (today only Recruitee's tag), joining entries of one job before the repeat check (Workable, Rippling), the read of one ad and what counts as its failure, and how an empty and a missing list are recognised.
 
 Nothing outside the Sources module changes; the public read of ads keeps its contract.
 
 ### Flow (Agreed)
 
-1. The panel, the command line or the schedule requests a sync through the existing request operation. A company list instance ignores the request's scope input and returns fixed scope parameters: the company identifier, the region or host and an adapter version. Equal parameters give the same scope fingerprint, so every sync of a list is the same scope ([CL-R04](requirements.md#cl)).
+1. The panel of the page "Synchronizacje", the command line or the schedule requests a sync through the existing request operation. A company list instance ignores the request's scope input and returns fixed scope parameters: the company identifier, the region or host and an adapter version. Equal parameters give the same scope fingerprint, so every sync of a list is the same scope ([CL-R04](requirements.md#cl)).
 2. The worker carries out the run through the existing job. The connector reads the whole list in the way its service section states and hands valid ads to the batch store; a connector that needs a separate read per ad hands them over in batches as they are read.
 3. The connector returns complete or incomplete; the existing run ending marks absent ads unavailable only for a complete run, and records how many it marked.
 
@@ -42,7 +43,7 @@ The schedule requests all enabled company lists in the same pass; the worker run
 - Description HTML is stored as the service gives it, joined from its sections in the service's order with each section's heading as a heading line; the projection turns it into plain text.
 - A salary is stored only from structured fields, with `origin` `employer`; periods use `Year`, `Month`, `Week`, `Day`, `Hour`, any other value giving null. A range with the minimum above the maximum is left out.
 - `skills` and `qualificationUnknown` are empty: a company list sync applies no search criteria.
-- `sourceRecord` keeps the service's record of the ad, which the remote-work assessment reads (title and description).
+- The remote-work assessment of an ad of a company list reads the stored `title`, `description` and `isRemote`, never `sourceRecord`, because each service names its fields differently (owner, 2026-12-03). Part 2 gives this answer for every company list.
 
 ### Entries that are not job ads (Agreed)
 
@@ -110,8 +111,38 @@ No migration. After deployment a task's lists appear on the page "Synchronizacje
 | CL-AC04, CL-AC06, CL-AC08, CL-AC09, CL-AC10 | Integration tests that carry out runs through the worker's job with recorded responses and read back ads, availability and the run's status and count. |
 | CL-AC07 | A unit test reading a translated ad through the projection, with a recorded ad limited to the United States. |
 | CL-AC11 | Unit tests of the connector with an injected fetch and a fake clock: two 503 retries, an oversized body and a timeout. |
+| CL-AC13 | A unit test of the shared title rule over the titles CL-AC13 names, the skipped ones and the kept ones, and one test per connector that a recorded response with one such entry stores the other ads, counts the entry as skipped and gives a complete fetch. |
 
-Recorded responses are trimmed copies of real answers of the service, gathered on 2026-11-27 unless the service section says otherwise; their shape is the one in the service section.
+Recorded responses are trimmed copies of real answers of the service. The repository holds none yet: the implementing task records them from the live service, from its sandbox, which reaches the internet (checked on 2026-12-03), and keeps them with its tests. Where a response the task needs (an empty or a missing list, a refused key) cannot be produced, the task builds it from a recorded one as the service section describes and records that as an assumption. Their shape is the one in the service section.
+
+<a id="rv"></a>
+
+## RV. A change of an ad ignores the service's original record
+
+Covers [RV](requirements.md#rv).
+
+### Existing code (Observed)
+
+The batch save upserts each ad, records its observation and compares the canonical hash of the whole stored ad content, `sourceRecord` included, with the `content_hash` of the ad's current revision, read after the row lock; a different hash adds a revision with the hash and the full content and makes it current. Match assessments are stale when the revision they assessed is no longer the ad's current revision.
+
+### Contract (Agreed)
+
+- **Change fingerprint.** The hash compared and stored as `content_hash` is the canonical hash of the stored ad content without its `sourceRecord` key. The revision's payload still holds the whole content, `sourceRecord` included.
+- **Equal fingerprint.** No revision is added; the current revision, its payload included, stays unchanged. The observation is recorded and the run's counters count the ad as seen and no revision, as today.
+- **Revisions stored before the task.** Their `content_hash` covers `sourceRecord`. When the new fingerprint differs from the stored `content_hash`, the save reads the current revision's payload and computes its fingerprint without `sourceRecord`; when that equals the new fingerprint, it replaces the current revision's `content_hash` with the new fingerprint and adds no revision; otherwise it adds a revision. Each ad is thus brought to the new fingerprint at its first sync, inside the batch's transaction, and no deployment step is needed.
+- **History.** Revisions already stored are neither removed nor merged.
+
+### Decisions
+
+**D1. Stored fingerprints are corrected at an ad's first sync, not at deployment.** Chosen: the save corrects the fingerprint of the current revision when it first meets an ad stored before the task. Discarded: recomputing every stored fingerprint once at deployment. Reason: the canonical hash is computed in the application's code, so a deployment step would have to run that code over every stored ad before the worker starts; the correction at the first sync gives the owner the same result without that step, at the cost of one extra read of a payload per ad, once.
+
+### Verification
+
+| Criterion | Verification |
+| --- | --- |
+| RV-AC01, RV-AC02 | Integration tests on a real database through the batch save with two batches of one ad, reading back the ad's revisions and the run's counters. |
+| RV-AC03 | An integration test that stores a revision whose `content_hash` covers `sourceRecord`, as before the task, with an assessment of it, then saves a batch with the same content and a changed record, then one with a changed description, reading back revisions and the assessment's stale flag through the public reads. |
+| RV-AC04 | An integration test with two stored revisions differing only in `sourceRecord`, reading the version list after a save. |
 
 <a id="l1"></a>
 
@@ -199,7 +230,7 @@ Covers [GH](requirements.md#gh).
 - **Request.** `GET https://boards-api.greenhouse.io/v1/boards/{board}/jobs?content=true&pay_transparency=true`, one request for the whole list, no paging; the board identifier is URL-encoded as a path segment. Every board, BVNK included, is read on this address (verified 2026-11-27; `boards-api.eu.greenhouse.io` does not resolve).
 - **Missing list.** HTTP 404 with `{"status":404,"error":"Job not found"}`.
 - **Body.** A JSON object with the array `jobs` and `meta.total` (equal to the number of jobs on every board seen); anything else is an unexpected shape. An empty board answers 200 `{"jobs":[],"meta":{"total":0}}` (Remote.com). Largest body on 2026-11-27: Cloudflare, 9.5 MB.
-- **Job fields used.** `id` (post id), `title`, `absolute_url` (on 14 of 28 boards the company's own site), `content` (HTML escaped as HTML entities, one block), `location.name` (free text), `first_published` (ISO), `pay_input_ranges[]` with `min_cents`, `max_cents`, `currency_type`.
+- **Job fields used.** `id` (post id), `title`, `absolute_url` (on many boards the company's own site), `content` (HTML escaped as HTML entities, one block), `location.name` (free text), `first_published` (ISO), `pay_input_ranges[]` with `min_cents`, `max_cents`, `currency_type`.
 - **Fields not used.** `internal_job_id` (repeats across per-country posts, [GH-R03](requirements.md#gh)), `company_name` (may carry a trailing space or a suffix such as "- USA"), `offices[]`, `metadata[]` (each company's own fields, the only place of work mode, employment type or seniority), `departments[]`, `language`, `updated_at`, `application_deadline` (null on every post), the range's `title` and `blurb` (the only place of its period).
 
 ### Contract: stored content of a Greenhouse ad (Agreed)
@@ -322,7 +353,7 @@ Covers [WK](requirements.md#wk).
 ### Contract: the Workable read (Agreed, response shape Observed)
 
 - **Request.** `GET https://apply.workable.com/api/v1/widget/accounts/{board}?details=true`, one request for the whole list, no paging; the board identifier is URL-encoded as a path segment. Without `details=true` the jobs carry no description. The paged v3 read and the per-job v2 read are not used.
-- **Pacing.** The worker process keeps one gate for Workable: a request starts no earlier than 4 s after the previous Workable request started; a waiting request holds its run, not the worker's other runs ([WK-R04](requirements.md#wk)). A 429 is retried by the shared HTTP helper, honouring `Retry-After`.
+- **Pacing.** The worker process keeps one gate for Workable: a request starts after a pause drawn at random between 4 and 10 s since the previous Workable request started (owner, 2026-12-03); a waiting request holds its run, not the worker's other runs ([WK-R04](requirements.md#wk)). A 429 is retried by the shared HTTP helper, honouring `Retry-After`.
 - **Missing list.** HTTP 404 with the plain-text body `Not Found`.
 - **Body.** A JSON object `{ name, description, jobs: [] }`; anything else is an unexpected shape. An empty list answers 200 with an empty `jobs` (Infiterra, Doist). Largest body 101 KB.
 - **Job fields used.** `shortcode` (job identifier), `title`, `url` (`apply.workable.com/j/{shortcode}`), `description` (HTML, includes the requirements), `city`, `state`, `country`, `telecommuting` (boolean), `employment_type` (`Full-time`, `Contract`, `Other` or empty), `experience` (e.g. `Mid-Senior level`), `published_on` (a date).
@@ -791,7 +822,7 @@ Beyond the [shared rule](#cl): a failed ad read skips that ad and makes the fetc
 | ZH-AC01 | A unit test over the source catalogue. |
 | ZH-AC02 | Unit tests of the translation over a recorded list page and recorded ad pages with `Remote_Job` true and false, read through the projection. |
 | ZH-AC03 | Integration tests carrying out runs through the worker's job with a recorded "Page does not exist" list page, and with one recorded "no longer available" ad page among good ones. |
-| ZH-AC04 | Reviewer reads the task record. |
+| ZH-AC04 | None: superseded by the owner on 2026-12-03 (the terms of use are not checked in this task). |
 
 <a id="nd"></a>
 
@@ -917,7 +948,7 @@ Beyond the [shared rule](#cl): a failed ad read skips that ad and makes the fetc
 | --- | --- |
 | LC-AC01 | A unit test over the source catalogue. |
 | LC-AC02 | Unit tests of the connector with an injected fetch over a recorded list page (with the spontaneous application) and recorded ad pages, one with and one without remote working, asserting no read of the skipped entry, read through the projection. |
-| LC-AC03 | Reviewer reads the task record. |
+| LC-AC03 | None: superseded by the owner on 2026-12-03 (the terms of use are not checked in this task). |
 
 <a id="rm"></a>
 
@@ -939,7 +970,7 @@ A sync makes three kinds of request, in this order:
 
 The ad's identifier is the `{slug}` of its page address, taken from the category page.
 
-### Change rule (Proposed, implementing S4)
+### Change rule (Agreed: the owner's decision S4 of 2026-11-27, read an ad page only for a new or changed ad)
 
 - Before the fetch, the run hands the connector the source's known ads: each one's identifier and the `lastmod` kept in its current content's source record.
 - After the category reads, each distinct ad is one of: **new** (not known, or known without a kept `lastmod`), **changed** (its sitemap `lastmod` differs from the kept one), **not in the sitemap**, or **unchanged** (equal `lastmod`). Pages are read for the first three; the ad's sitemap `lastmod` is stored in `sourceRecord.lastmod` with the content read.
@@ -987,7 +1018,7 @@ Recorded responses are trimmed copies of the sitemap, category pages and ad page
 
 ## CS. Skyro
 
-Covers [CS](requirements.md#cs). Adds the Skyro careers page reader and its entry in the list of company sources.
+Covers [CS](requirements.md#cs). Adds the Skyro careers page connector and its entry in the list of company sources.
 
 ### Contract: the read (Agreed, response shape Observed)
 
@@ -1018,14 +1049,14 @@ Covers [CS](requirements.md#cs). Adds the Skyro careers page reader and its entr
 | --- | --- |
 | CS-AC01 | A unit test over the source catalogue. |
 | CS-AC02 | Unit tests of the translation over the recorded page, with vacancies set to each `workSiteType` and to none, read through the projection. |
-| CS-AC03 | Reviewer reads the task record. |
+| CS-AC03 | None: superseded by the owner on 2026-12-03 (the terms of use are not checked in this task). |
 | CS-AC04 | Integration tests through the worker's job with the recorded page trimmed of the `open-roles` object, and with one description reference broken. |
 
 <a id="cb"></a>
 
 ## CB. Bending Spoons
 
-Covers [CB](requirements.md#cb). Adds the Bending Spoons careers page reader and its entry in the list of company sources.
+Covers [CB](requirements.md#cb). Adds the Bending Spoons careers page connector and its entry in the list of company sources.
 
 ### Contract: the read (Agreed, response shape Observed)
 
@@ -1057,7 +1088,7 @@ Covers [CB](requirements.md#cb). Adds the Bending Spoons careers page reader and
 | --- | --- |
 | CB-AC01 | A unit test over the source catalogue. |
 | CB-AC02 | Unit tests of the translation over the recorded page, with positions set to each work-mode case, read through the projection. |
-| CB-AC03 | Reviewer reads the task record. |
+| CB-AC03 | None: superseded by the owner on 2026-12-03 (the terms of use are not checked in this task). |
 | CB-AC04 | An integration test through the worker's job with the recorded page stripped of its data block. |
 | CB-AC05 | An integration test with two runs through the worker's job: the first stores A and B as active; the second uses the recorded page with B's and a new position C's `status` set to another value, and asserts the stored ads, the availability and the complete status. |
 
@@ -1065,7 +1096,7 @@ Covers [CB](requirements.md#cb). Adds the Bending Spoons careers page reader and
 
 ## CJ. JET BI
 
-Covers [CJ](requirements.md#cj). Adds the JET BI careers page reader and its entry in the list of company sources.
+Covers [CJ](requirements.md#cj). Adds the JET BI careers page connector and its entry in the list of company sources.
 
 ### Contract: the read (Agreed, response shape Observed)
 
@@ -1095,14 +1126,14 @@ Covers [CJ](requirements.md#cj). Adds the JET BI careers page reader and its ent
 | --- | --- |
 | CJ-AC01 | A unit test over the source catalogue. |
 | CJ-AC02 | Unit tests of the translation over the recorded list and an ad page, with one card's meta stripped of its mode, read through the projection. |
-| CJ-AC03 | Reviewer reads the task record. |
+| CJ-AC03 | None: superseded by the owner on 2026-12-03 (the terms of use are not checked in this task). |
 | CJ-AC04 | Integration tests through the worker's job with the list block removed, and with a pager link added. |
 
 <a id="co"></a>
 
 ## CO. Outside Digital
 
-Covers [CO](requirements.md#co). Adds the Outside Digital careers page reader and its entry in the list of company sources.
+Covers [CO](requirements.md#co). Adds the Outside Digital careers page connector and its entry in the list of company sources.
 
 ### Contract: the read (Agreed, response shape Observed)
 
@@ -1133,7 +1164,7 @@ Covers [CO](requirements.md#co). Adds the Outside Digital careers page reader an
 | --- | --- |
 | CO-AC01 | A unit test over the source catalogue. |
 | CO-AC02 | Unit tests of the translation over the recorded list and details, read through the projection. |
-| CO-AC03 | Reviewer reads the task record. |
+| CO-AC03 | None: superseded by the owner on 2026-12-03 (the terms of use are not checked in this task). |
 | CO-AC04 | An integration test through the worker's job with the recorded page stripped of its data block. |
 | CO-AC05 | Integration tests with an injected fetch answering 404 under the first build number, and then the success or a second failure. |
 
@@ -1141,7 +1172,7 @@ Covers [CO](requirements.md#co). Adds the Outside Digital careers page reader an
 
 ## C9. B9
 
-Covers [C9](requirements.md#c9). Adds the B9 careers page reader and its entry in the list of company sources.
+Covers [C9](requirements.md#c9). Adds the B9 careers page connector and its entry in the list of company sources.
 
 ### Contract: the read (Agreed, response shape Observed)
 
@@ -1169,14 +1200,14 @@ Covers [C9](requirements.md#c9). Adds the B9 careers page reader and its entry i
 | --- | --- |
 | C9-AC01 | A unit test over the source catalogue. |
 | C9-AC02 | Unit tests of the translation over the recorded list and an ad page, read through the projection. |
-| C9-AC03 | Reviewer reads the task record. |
+| C9-AC03 | None: superseded by the owner on 2026-12-03 (the terms of use are not checked in this task). |
 | C9-AC04 | Integration tests through the worker's job with the heading removed, and with an injected 302 for one ad page. |
 
 <a id="cc"></a>
 
 ## CC. Scalable Solutions
 
-Covers [CC](requirements.md#cc). Adds the Scalable Solutions careers page reader and its entry in the list of company sources.
+Covers [CC](requirements.md#cc). Adds the Scalable Solutions careers page connector and its entry in the list of company sources.
 
 ### Contract: the read (Agreed, response shape Observed)
 
@@ -1208,14 +1239,14 @@ Covers [CC](requirements.md#cc). Adds the Scalable Solutions careers page reader
 | --- | --- |
 | CC-AC01 | A unit test over the source catalogue. |
 | CC-AC02 | Unit tests of the decoding and translation over the recorded page, read through the projection. |
-| CC-AC03 | Reviewer reads the task record. |
+| CC-AC03 | None: superseded by the owner on 2026-12-03 (the terms of use are not checked in this task). |
 | CC-AC04 | An integration test through the worker's job with the island removed from the recorded page. |
 
 <a id="cn"></a>
 
 ## CN. Onde
 
-Covers [CN](requirements.md#cn). Adds the Onde careers page reader and its entry in the list of company sources.
+Covers [CN](requirements.md#cn). Adds the Onde careers page connector and its entry in the list of company sources.
 
 ### Contract: the read (Agreed, response shape Observed)
 
@@ -1243,14 +1274,14 @@ Covers [CN](requirements.md#cn). Adds the Onde careers page reader and its entry
 | --- | --- |
 | CN-AC01 | A unit test over the source catalogue. |
 | CN-AC02 | Unit tests of the translation over the recorded list and an ad page, read through the projection. |
-| CN-AC03 | Reviewer reads the task record. |
+| CN-AC03 | None: superseded by the owner on 2026-12-03 (the terms of use are not checked in this task). |
 | CN-AC04 | Integration tests through the worker's job with the list removed, and with its items removed. |
 
 <a id="ci"></a>
 
 ## CI. Immigram
 
-Covers [CI](requirements.md#ci). Adds the Immigram careers page reader and its entry in the list of company sources.
+Covers [CI](requirements.md#ci). Adds the Immigram careers page connector and its entry in the list of company sources.
 
 ### Contract: the read (Agreed, response shape Observed)
 
@@ -1281,14 +1312,14 @@ Covers [CI](requirements.md#ci). Adds the Immigram careers page reader and its e
 | --- | --- |
 | CI-AC01 | A unit test over the source catalogue. |
 | CI-AC02 | Unit tests of the translation over the recorded list and ad pages, with the mode parameter set to each word and removed, read through the projection. |
-| CI-AC03 | Reviewer reads the task record. |
+| CI-AC03 | None: superseded by the owner on 2026-12-03 (the terms of use are not checked in this task). |
 | CI-AC04 | Integration tests through the worker's job with one card copied into the promoted list, and with the open-positions block removed. |
 
 <a id="cf"></a>
 
 ## CF. Framer
 
-Covers [CF](requirements.md#cf). Adds the Framer careers page reader and its entry in the list of company sources.
+Covers [CF](requirements.md#cf). Adds the Framer careers page connector and its entry in the list of company sources.
 
 ### Contract: the read (Agreed, response shape Observed)
 
@@ -1317,14 +1348,14 @@ Covers [CF](requirements.md#cf). Adds the Framer careers page reader and its ent
 | --- | --- |
 | CF-AC01 | A unit test over the source catalogue. |
 | CF-AC02 | Unit tests of the translation over the recorded list and an ad page, read through the projection. |
-| CF-AC03 | Reviewer reads the task record. |
+| CF-AC03 | None: superseded by the owner on 2026-12-03 (the terms of use are not checked in this task). |
 | CF-AC04 | An integration test through the worker's job with every role link removed from the recorded page, after a run that stored ads, asserting the failed run's message and the availability. |
 
 <a id="ct"></a>
 
 ## CT. Better Stack
 
-Covers [CT](requirements.md#ct). Adds the Better Stack careers page reader and its entry in the list of company sources.
+Covers [CT](requirements.md#ct). Adds the Better Stack careers page connector and its entry in the list of company sources.
 
 ### Contract: the read (Agreed, response shape Observed)
 
@@ -1355,14 +1386,14 @@ Covers [CT](requirements.md#ct). Adds the Better Stack careers page reader and i
 | --- | --- |
 | CT-AC01 | A unit test over the source catalogue. |
 | CT-AC02 | Unit tests of the translation over the recorded page, with one block's `data-role-title` changed to differ from its heading and blocks set to each location case (remote only, remote and on-site, on-site only, neither), read through the projection. |
-| CT-AC03 | Reviewer reads the task record. |
+| CT-AC03 | None: superseded by the owner on 2026-12-03 (the terms of use are not checked in this task). |
 | CT-AC04 | An integration test through the worker's job with every role block removed, after a run that stored ads, asserting the failed run's message and the availability. |
 
 <a id="ca"></a>
 
 ## CA. Automattic
 
-Covers [CA](requirements.md#ca). Adds the Automattic careers page reader and its entry in the list of company sources.
+Covers [CA](requirements.md#ca). Adds the Automattic careers page connector and its entry in the list of company sources.
 
 ### Contract: the read (Agreed, response shape Observed)
 
@@ -1390,14 +1421,14 @@ Covers [CA](requirements.md#ca). Adds the Automattic careers page reader and its
 | --- | --- |
 | CA-AC01 | A unit test over the source catalogue. |
 | CA-AC02 | Unit tests of the translation over the recorded page, read through the projection, asserting the description holds no escaped markup. |
-| CA-AC03 | Reviewer reads the task record. |
+| CA-AC03 | None: superseded by the owner on 2026-12-03 (the terms of use are not checked in this task). |
 | CA-AC04 | An integration test through the worker's job with the script removed from the recorded page. |
 
 <a id="c3"></a>
 
 ## C3. 37signals
 
-Covers [C3](requirements.md#c3). Adds the 37signals jobs feed reader and its entry in the list of company sources.
+Covers [C3](requirements.md#c3). Adds the 37signals jobs feed connector and its entry in the list of company sources.
 
 ### Contract: the read (Agreed, feed shape from the Atom standard; entries not observed)
 
@@ -1428,5 +1459,5 @@ Covers [C3](requirements.md#c3). Adds the 37signals jobs feed reader and its ent
 | C3-AC02 | Unit tests of the translation over a feed entry written by hand to the Atom standard, read through the projection. |
 
 Test responses for this task (owner, 2026-11-27): the feed held no entry on 2026-11-27, so the recorded empty feed serves the empty and failure cases, and every test that needs an ad, C3-AC02 and the company list criteria included, uses a feed whose entries are written by hand to the Atom standard. This is an exception to SH-AC03's recorded responses for this task only; no test contacts the site.
-| C3-AC03 | Reviewer reads the task record. |
+| C3-AC03 | None: superseded by the owner on 2026-12-03 (the terms of use are not checked in this task). |
 | C3-AC04 | Integration tests through the worker's job with the recorded empty feed and with an HTML answer. |

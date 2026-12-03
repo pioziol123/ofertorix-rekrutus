@@ -16,6 +16,12 @@ Each task of the epic has its own section here. Requirement IDs (`<section>-R..`
 | List of company sources | The one list of every company list the application knows: for each, the service, the company's identifier on that service, the company name, the region the service reads it from, and whether it is enabled. |
 | Enabled source | A source the application allows to sync. A disabled one keeps its history and ads, cannot be synced and is skipped by the daily schedule. |
 | Daily schedule | The application's request of a sync of every scheduled source once per schedule day. |
+| Source catalogue | Every source the application knows: the job portals it read before this epic and every company list, remocate and careers page this epic adds. The list of company sources is the part of it that this epic adds for company lists. |
+| Job | One position a company recruits for. A service may list one job as several entries, e.g. one per location; whether those entries are one ad or several is stated per service. |
+| The application | The job offers program itself, not an application for a job (the glossary's sense of applying). |
+| Panel | The part of the page "Synchronizacje" where the owner requests syncs; its scope PHP · senior is the only scope it sends today. |
+| Original record | The ad exactly as the service gave it, kept with each version of a source ad. |
+| Collection task | The bd task `oferty-pracy-sz5`, which collects things to check or fix later; an item number cites one of them. |
 
 <a id="shared"></a>
 
@@ -73,6 +79,32 @@ Each connector task proves these for every company list of its service, with rec
 | CL-AC12 | CL-R12 | A disabled company list cannot be requested, its earlier syncs stay in the history with its display name, and its ads keep its display name. | Automated test on a real database |
 | CL-AC13 | CL-R13 | A recorded response holding the titles "General Application", "Talent Pool: Fullstack Engineer (m/f/d)", "Join our Talent Community to learn about future job opportunities!", "Account Executive - EMEA - Future opportunities" and "Please send us your CV - Spontaneous Application", and the real titles "General Counsel", "Application Security Engineer", "Talent Acquisition Partner", "Experienced Software Engineer" and "Top talent wanted", stores exactly the five real titles, and the sync is complete. | Automated test on a real database |
 
+<a id="rv"></a>
+
+## RV. A change of an ad ignores the service's original record (`oferty-pracy-amk.39`)
+
+Every source keeps, with each version of an ad, the service's original record: the ad exactly as the service gave it. Some services change that record without changing the ad, e.g. a count of days since publication, so the application stores a new version that differs from the previous one in nothing the owner sees, and the owner's match assessment of the ad becomes stale. In the local database on 2026-12-03, 83 of the 85 later versions of No Fluff Jobs ads were of this kind, as were 39 of Just Join IT, 22 of theprotocol, 9 of Bulldogjob, 4 of Himalayas and 2 of Naukri. Out of scope: removing versions of this kind that are already stored. The connector tasks of this epic depend on this task.
+
+| ID | Requirement |
+| --- | --- |
+| RV-R01 | For every source, a sync gives an ad a new version only when its content without the service's original record differs from its current version. The original record is still kept with every new version. (owner, 2026-12-03) |
+| RV-R02 | An ad whose only change is in the service's original record keeps its current version, record included, and is recorded as seen by the sync as any other ad. (owner, 2026-12-03) |
+| RV-R03 | An ad stored before this task gets no new version from its first sync after this task when its content without the service's original record equals its current version, so the owner's match assessments of such ads stay current. (owner, 2026-12-03) |
+| RV-R04 | Versions stored before this task stay in the ad change history as they are. (owner, 2026-12-03) |
+
+| ID | Requirements | Criterion | How it is checked |
+| --- | --- | --- | --- |
+| RV-AC01 | RV-R01, RV-R02 | An ad synced twice, the second time with only its original record changed, has one version, with the record of the first sync, and the second sync records it as seen and counts no new version. | Automated test on a real database |
+| RV-AC02 | RV-R01 | An ad synced twice, the second time with a changed title and a changed original record, has two versions, the second holding the new title and the new record. | Automated test on a real database |
+| RV-AC03 | RV-R03 | An ad stored as before this task, with a match assessment of its current version, synced with the same content and a changed original record, gets no new version and its assessment is not stale; synced again with a changed description, it gets a new version. | Automated test on a real database |
+| RV-AC04 | RV-R04 | An ad with two stored versions that differ only in the original record keeps both in its change history after a sync under this task. | Automated test on a real database |
+
+Shared criteria: SH-AC01, SH-AC02, SH-AC03.
+
+### Decisions and open questions
+
+- Confirmed by the owner on 2026-12-03: the original record is kept; it is ignored when deciding whether an ad changed; the rule holds for every source, not a list of affected ones; the work is its own task before the connector tasks.
+
 <a id="l1"></a>
 
 ## L1. Lever and the list of company sources (`oferty-pracy-amk.1`)
@@ -102,7 +134,7 @@ Company list criteria for Lever: CL-AC01 to CL-AC13. Shared criteria: SH-AC01, S
 ### Decisions and open questions
 
 - Confirmed by the owner on 2026-11-27: one task for the connector and the list; all nine companies; the company list rules; adding a company as an entry in code.
-- Observed on 2026-11-27: each of the nine lists answered the public read (132 ads in all), and a board that does not exist answered "not found". The recorded responses for the tests come from that day.
+- Observed on 2026-11-27: each of the nine lists answered the public read (132 ads in all), and a board that does not exist answered "not found". The recorded responses for the tests are recorded by the task itself (see the design's verification of the company list criteria).
 - No open question blocks the task.
 
 <a id="as"></a>
@@ -194,7 +226,7 @@ The application syncs the lists of seven companies on BambooHR, each as its own 
 | BH-R01 | The list of company sources holds seven company lists on BambooHR, each read on the company's own BambooHR address `<identifier>.bamboohr.com`, all enabled: Chainstack (`chainstack`), Mercuryo (`mercuryo`), ToYou (`toyou`), Prezi (`prezi`), Wildix (`wildix`), Appewa (`appewa`, empty on 2026-11-27) and, from the Scribble portfolio, Verto (`verto`). (owner, 2026-11-27) | <!-- altitude-ok: a company list is identified by its address or identifier on the service -->
 | BH-R02 | An ad from BambooHR carries: the title; the link to the ad on BambooHR; the description from the ad's own read; the location made of the city, the state or province and the country BambooHR gives; the work mode, remote or office as BambooHR marks it and unknown otherwise; the working time as BambooHR's text; the experience level as BambooHR's minimum experience, e.g. "Mid-level", unknown when not given; and the publication date. The salary and the expiry date are unknown. |
 | BH-R03 | BambooHR gives an ad's description only in a separate read of that ad, so a sync reads the list once and then each ad once. A read of an ad that fails, also because the ad is gone by then, skips that ad and makes the sync incomplete (CL-R08). (owner, 2026-11-27) |
-| BH-R04 | BambooHR answers a list that does not exist by sending the reader to BambooHR's main site; that answer is a missing list (CL-R10). |
+| BH-R04 | BambooHR answers a list that does not exist by redirecting the request to BambooHR's main site; that answer is a missing list (CL-R10). |
 
 ### Acceptance criteria
 
@@ -264,7 +296,7 @@ The application syncs the lists of seven companies on Workable, each as its own 
 | WK-R01 | The list of company sources holds seven company lists on Workable, all enabled: BrandBastion (`brandbastion`), Feeld (`feeldco`), TheSoul Publishing (`thesoul-publishing-1`), Infiterra (`infiterra`, empty on 2026-11-27), Hugging Face (`huggingface`), Doist (`doist`, empty on 2026-11-27) and, from the Scribble portfolio, Checkmate (`usemate`). (owner, 2026-11-27) |
 | WK-R02 | An ad from Workable carries: the title; the link to the ad on Workable; the description as Workable gives it, which includes the requirements; every location Workable gives for the job; the work mode remote when Workable marks the job as remote work and unknown otherwise, because Workable has no mark for hybrid or office work; the working time as Workable's text, e.g. "Full-time", unknown when empty; the experience level as Workable's text, e.g. "Mid-Senior level"; and the publication date, a day without a time. The salary and the expiry date are unknown. |
 | WK-R03 | Workable lists a job once per location. Entries with the same job identifier are one ad whose locations are those of all its entries; they are not repeated ads in the sense of CL-R08 and do not make the sync incomplete. |
-| WK-R04 | Requests to Workable start at least 4 seconds apart, also when several Workable lists sync at the same time, because Workable refused requests sent without a pause on 2026-11-27. (owner, 2026-12-03) |
+| WK-R04 | Requests to Workable start apart by a pause chosen at random between 4 and 10 seconds, also when several Workable lists sync at the same time, because Workable refused requests sent without a pause on 2026-11-27. (owner, 2026-12-03) |
 
 ### Acceptance criteria
 
@@ -273,7 +305,7 @@ The application syncs the lists of seven companies on Workable, each as its own 
 | WK-AC01 | WK-R01 | The source catalogue contains the seven company lists of WK-R01, each enabled, as "BrandBastion · Workable", "Feeld · Workable", "TheSoul Publishing · Workable", "Infiterra · Workable", "Hugging Face · Workable", "Doist · Workable" and "Checkmate · Workable". | Automated test |
 | WK-AC02 | WK-R02 | Each field of an ad stored from a recorded Workable response, read through the application's read of current ads, has the value WK-R02 names: title, link, description containing the requirements, locations, work mode remote for a remote job and unknown for any other, working time when given and unknown when empty, experience level, publication date, and unknown salary and expiry date. | Automated test |
 | WK-AC03 | WK-R03 | A recorded response in which one job appears in three entries for three locations stores one ad with the three locations, and the sync is complete. | Automated test on a real database |
-| WK-AC04 | WK-R04 | Two Workable syncs carried out at the same time send their requests at least 4 seconds apart. | Automated test |
+| WK-AC04 | WK-R04 | Two Workable syncs carried out at the same time send their requests at least 4 and at most 10 seconds apart. | Automated test |
 
 Company list criteria for Workable: CL-AC01 to CL-AC13; CL-AC08 is proved with an ad lacking a title only, because a repeated job is one ad under WK-R03. Shared criteria: SH-AC01, SH-AC02, SH-AC03.
 
@@ -282,7 +314,7 @@ Company list criteria for Workable: CL-AC01 to CL-AC13; CL-AC08 is proved with a
 - Confirmed by the owner on 2026-11-27: every Workable list follows the company list rules with no filter and is fetched whole, Feeld included; the companies of WK-R01, with Doist (empty) and Checkmate; Onodrim left out.
 - Observed on 2026-11-27: every list of WK-R01 answered in one request (largest 101 KB); Infiterra and Doist answered an empty list; a board that does not exist answered "not found"; BrandBastion's six entries were one job in six locations; requests sent in quick succession were refused as too many, and none was refused with 4 to 8 seconds between them.
 - The company name comes from the entry: Workable names TheSoul Publishing's account "TheSoul Group".
-- Confirmed by the owner on 2026-12-03: WK-R04, the 4-second pause between Workable requests.
+- Confirmed by the owner on 2026-12-03: WK-R04, a random pause of 4 to 10 seconds between Workable requests. The pause holds within one worker process; two processes may each send a Workable request at the same moment, which the owner accepts (a refused request is retried).
 
 <a id="rc"></a>
 
@@ -415,7 +447,7 @@ The application syncs the lists of two companies on JazzHR, each as its own sour
 | JZ-R01 | The list of company sources holds two company lists on JazzHR, both enabled and without a filter: Digital Alchemy (`digitalalchemylimited`) and Codekeeper (`codekeeper`). (owner, 2026-11-27) |
 | JZ-R02 | An ad from JazzHR carries: the title; the link to the ad page on JazzHR; the description as the ad page gives it; the location the ad page gives; the working time as JazzHR's text, e.g. "Full Time"; and the experience level as JazzHR's text when the ad page gives one. The work mode, the salary, the publication date and the expiry date are unknown: JazzHR's pages do not give them as fields. (owner, 2026-11-27) |
 | JZ-R03 | JazzHR gives the content of an ad only on the ad's own page. A read of that page that fails skips the ad and makes the sync incomplete (CL-R08). An entry skipped as not a job ad (CL-R13) is not read. (owner, 2026-11-27) |
-| JZ-R04 | JazzHR answers an unknown company by sending the reader to its general page for job seekers; that answer is a missing list under CL-R10. |
+| JZ-R04 | JazzHR answers an unknown company by redirecting the request to its general page for job seekers; that answer is a missing list under CL-R10. |
 
 ### Acceptance criteria
 
@@ -533,7 +565,7 @@ Company list criteria for Comeet: CL-AC01 to CL-AC13, with CL-AC09 and CL-AC10 i
 - Confirmed by the owner on 2026-11-27: Muse Group and SuperPlay; the documented read with each company's widget key; no filter (Comeet offers none).
 - Confirmed by the owner on 2026-11-27: Chaos Labs is included, with the key taken from its page chaoslabs.xyz/careers (CM-R01, CM-R03).
 - Confirmed by the owner on 2026-11-27: the key is not kept in the list of company sources but read from the company's careers page at every sync; a page without a readable key fails the sync, and the key never appears in stored messages (CM-R03).
-- Observed on 2026-11-27: the read with the key answered Muse Group 25 and SuperPlay 19 ads; Chaos Labs, read on Comeet's hosted page because its key was not yet allowed, held about 6. Muse Group's "Talent Pool" is skipped by the shared title rule. Comeet's own hosted page, read without the key, held the same ads and answered an unknown company by sending the reader to Comeet's home page.
+- Observed on 2026-11-27: the read with the key answered Muse Group 25 and SuperPlay 19 ads; Chaos Labs, read on Comeet's hosted page because its key was not yet allowed, held about 6. Muse Group's "Talent Pool" is skipped by the shared title rule. Comeet's own hosted page, read without the key, held the same ads and answered an unknown company by redirecting the request to Comeet's home page.
 - Assumption of the task, does not block (owner, 2026-12-03): the implementing task settles it from the recorded responses and records a correction as an assumption — CL-AC09 and CL-AC10 for Comeet: how the keyed read answers an unknown company, a refused key and a company with no ads was not recorded. The design proposes: an empty list of ads is an empty list (complete sync); a "not found" or "not allowed" answer is a missing list whose message says the list was not found or the key was refused. A recorded answer confirms or corrects it.
 
 <a id="pp"></a>
@@ -612,7 +644,7 @@ Depends on: oferty-pracy-amk.1 (L1).
 
 ### Scope
 
-The application syncs the list of one company on Zoho Recruit, Effvision, as its own source, under the [company list rules](#cl). Zoho Recruit has no data feed; its careers site carries the list and each ad's content as data inside its pages, so the connector reads the list page and one page per ad. The task starts by checking the site's terms of use (ZH-R05). Out of scope: everything L1 leaves out.
+The application syncs the list of one company on Zoho Recruit, Effvision, as its own source, under the [company list rules](#cl). Zoho Recruit has no data feed; its careers site carries the list and each ad's content as data inside its pages, so the connector reads the list page and one page per ad. Out of scope: everything L1 leaves out.
 
 ### Requirements
 
@@ -622,7 +654,7 @@ The application syncs the list of one company on Zoho Recruit, Effvision, as its
 | ZH-R02 | An ad from Zoho Recruit carries: the title; the link to the ad page; the description as Zoho Recruit gives it; the location (city and country); the work mode remote when Zoho Recruit marks the job as remote, otherwise unknown, because Zoho Recruit does not tell office from hybrid; the working time as Zoho Recruit's job type; the experience level as Zoho Recruit's text; and the date the job was opened as the publication date. The expiry date is unknown; the salary stays unknown until its form is known (see below). (owner, 2026-11-27) |
 | ZH-R03 | Zoho Recruit gives the content of an ad only on the ad's own page. A read of that page that fails, or that says the ad is no longer available, skips the ad and makes the sync incomplete (CL-R08). An entry skipped as not a job ad (CL-R13) is not read. (owner, 2026-11-27; the ad that is no longer available owner, 2026-12-03) |
 | ZH-R04 | Zoho Recruit answers an unknown company with a success and a page saying the page does not exist; that page is a missing list under CL-R10. |
-| ZH-R05 | Done first, before any other work of this section, although numbered last: the task reads the terms of use that govern Zoho Recruit's careers sites, the site careers.effvision.com included. If they forbid automated reading, the task moves to the epic `oferty-pracy-pob` and nothing else of this section is built; otherwise the task records which terms it read, on what date and what they say about automated access. (owner, 2026-11-27) |
+| ZH-R05 | Superseded (owner, 2026-12-03): the task does not check the site's terms of use; that check is item 61 of the collection task `oferty-pracy-sz5`. |
 
 ### Acceptance criteria
 
@@ -631,13 +663,13 @@ The application syncs the list of one company on Zoho Recruit, Effvision, as its
 | ZH-AC01 | ZH-R01 | The source catalogue contains the company list of ZH-R01 as "Effvision · Zoho Recruit", enabled, without a filter and read from its careers host. | Automated test |
 | ZH-AC02 | ZH-R02 | Each field of an ad stored from a recorded list page and ad page, read through the application's read of current ads, has the value ZH-R02 names: title, link, description, location, work mode remote for a remote job and unknown otherwise, working time, experience level, publication date, and unknown expiry date and salary. | Automated test |
 | ZH-AC03 | ZH-R03, ZH-R04 | A recorded "page does not exist" answer to the list read gives a failed sync whose message says the list was not found and the list's stored available ads stay available; a recorded "no longer available" answer to one ad read skips that ad, stores the others, and the sync is incomplete. | Automated test on a real database |
-| ZH-AC04 | ZH-R05 | The task's record holds, before the reader is built, the terms read, the date and what they say about automated access. | Review of the task record |
+| ZH-AC04 | ZH-R05 | Superseded (owner, 2026-12-03): the task does not check the site's terms of use; that check is item 61 of the collection task `oferty-pracy-sz5`. | None |
 
 Company list criteria for Zoho Recruit: CL-AC01 to CL-AC13. Shared criteria: SH-AC01, SH-AC02, SH-AC03.
 
 ### Decisions and open questions
 
-- Confirmed by the owner on 2026-11-27: Effvision; the whole list without a filter (Zoho Recruit offers none); one read per ad; the terms check first, as for the own careers pages, with a move to epic `oferty-pracy-pob` if they forbid automated reading (ZH-R05).
+- Confirmed by the owner on 2026-11-27: Effvision; the whole list without a filter (Zoho Recruit offers none); one read per ad.
 - Observed on 2026-11-27: Effvision 20 ads; both a missing company and a missing ad answer with success and a page of text, so they are recognised by their content; Effvision's company name appears only in the page title.
 - Assumption of the task, does not block (owner, 2026-12-03): the implementing task settles it from the recorded responses and records a correction as an assumption — the salary in ZH-AC02: the form of Zoho Recruit's salary field was not recorded. Until the recorded ad pages show a structured range, the salary is not read (CL-R07).
 - Assumption of the task, does not block (owner, 2026-12-03): the implementing task settles it from the recorded responses and records a correction as an assumption — the empty case of CL-AC09 for Zoho Recruit: no company with no ads was seen; the design proposes a list page whose embedded list is empty.
@@ -652,7 +684,7 @@ Depends on: oferty-pracy-amk.1 (L1).
 
 ### Scope
 
-The application syncs the list of one company on Nodi, dLocal, as its own source, under the [company list rules](#cl). dLocal's careers page sends the reader to Nodi. Out of scope: everything L1 leaves out.
+The application syncs the list of one company on Nodi, dLocal, as its own source, under the [company list rules](#cl). dLocal's careers page links to Nodi. Out of scope: everything L1 leaves out.
 
 ### Requirements
 
@@ -718,7 +750,7 @@ Depends on: oferty-pracy-amk.1 (L1).
 
 ### Scope
 
-The application syncs the list of one company on Lucca, Tremau, as its own source, under the [company list rules](#cl). Lucca has no public data feed for a company, so the connector reads Lucca's public job board pages: the list page and one page per ad. The task starts by checking the site's terms of use (LC-R04). Out of scope: Lucca's application form, and everything L1 leaves out.
+The application syncs the list of one company on Lucca, Tremau, as its own source, under the [company list rules](#cl). Lucca has no public data feed for a company, so the connector reads Lucca's public job board pages: the list page and one page per ad. Out of scope: Lucca's application form, and everything L1 leaves out.
 
 ### Requirements
 
@@ -727,7 +759,7 @@ The application syncs the list of one company on Lucca, Tremau, as its own sourc
 | LC-R01 | The list of company sources holds one company list on Lucca, enabled and without a filter: Tremau (`tremau`). (owner, 2026-11-27) |
 | LC-R02 | An ad from Lucca carries: the title; the link to the ad page on Lucca; the description made of the ad page's description, expected profile and company description, each with its heading; the location; the work mode remote when the ad page says remote working, otherwise unknown; the working time as Lucca's contract text; and the publication date. The salary, the experience level and the expiry date are unknown: Lucca's pages do not give them as fields. (owner, 2026-11-27) |
 | LC-R03 | Lucca gives the content of an ad only on the ad's own page. A read of that page that fails skips the ad and makes the sync incomplete (CL-R08). An entry skipped as not a job ad (CL-R13), such as Tremau's spontaneous application, is not read. (owner, 2026-11-27) |
-| LC-R04 | Done first, before any other work of this section, although numbered last: the task reads the terms of use of Lucca's public job board at jobs.world.luccasoftware.com. If they forbid automated reading, the task moves to the epic `oferty-pracy-pob` and nothing else of this section is built; otherwise the task records which terms it read, on what date and what they say about automated access. (owner, 2026-11-27) |
+| LC-R04 | Superseded (owner, 2026-12-03): the task does not check the site's terms of use; that check is item 61 of the collection task `oferty-pracy-sz5`. |
 
 ### Acceptance criteria
 
@@ -735,13 +767,13 @@ The application syncs the list of one company on Lucca, Tremau, as its own sourc
 | --- | --- | --- | --- |
 | LC-AC01 | LC-R01 | The source catalogue contains the company list of LC-R01 as "Tremau · Lucca", enabled and without a filter. | Automated test |
 | LC-AC02 | LC-R02, LC-R03 | Each field of an ad stored from a recorded Lucca list page and ad pages, read through the application's read of current ads, has the value LC-R02 names: title, link, description with its three parts, location, work mode remote for an ad saying remote working and unknown otherwise, working time, publication date read as month/day/year, and unknown salary, experience level and expiry date; the spontaneous application entry is neither read nor stored. | Automated test |
-| LC-AC03 | LC-R04 | The task's record holds, before the reader is built, the terms read, the date and what they say about automated access. | Review of the task record |
+| LC-AC03 | LC-R04 | Superseded (owner, 2026-12-03): the task does not check the site's terms of use; that check is item 61 of the collection task `oferty-pracy-sz5`. | None |
 
 Company list criteria for Lucca: CL-AC01 to CL-AC13. Shared criteria: SH-AC01, SH-AC02, SH-AC03.
 
 ### Decisions and open questions
 
-- Confirmed by the owner on 2026-11-27: Tremau; the whole list without a filter (Lucca filters only by place and contract); one read per ad; the terms check first, as for the own careers pages, with a move to epic `oferty-pracy-pob` if they forbid automated reading (LC-R04).
+- Confirmed by the owner on 2026-11-27: Tremau; the whole list without a filter (Lucca filters only by place and contract); one read per ad.
 - Observed on 2026-11-27: Tremau's list held 4 entries, one of them "Please send us your CV - Spontaneous Application", which the shared title rule skips; an unknown company or ad answered "not found"; bot protection guards only the application form, not the pages read.
 - Open, blocks the work mode in LC-AC02 beyond "remote working": only that wording was seen; other wordings (e.g. partial remote work) give an unknown work mode until the recorded pages show them.
 - Assumption of the task, does not block (owner, 2026-12-03): the implementing task settles it from the recorded responses and records a correction as an assumption — the empty case of CL-AC09 for Lucca: no company with no ads was seen; the design proposes a list page whose list holds no ads.
@@ -784,7 +816,7 @@ Company list criteria for remocate: CL-AC01, CL-AC03 to CL-AC13, where CL-AC07 c
 
 - Confirmed by the owner on 2026-11-27: remocate is one source with the identifier `remocate` and the display name "remocate"; the company of each ad comes from the ad; the filter of three categories read separately; reading ad pages only for ads new or changed by the modification date (S4).
 - Observed on 2026-11-27: 2 674 ads on remocate; development 1 004, manager 417, QA 93 (1 514 in the three); the robots rules allow the whole site except its programming interface, which the reads do not use; remocate's terms say nothing about automated access. The titles "Talents Pool", "Talent pool: Benchling Expert" and "Frontend Developer (Top Talent Pipeline)" are not job ads and are skipped by CL-R13. Many remocate ads copy ads that also reach the application from a company list; the Offers module groups them.
-- Consequence accepted with S4: the first sync reads about 1 500 ad pages. A run attempt keeps its one-hour limit; an attempt that runs out is taken over by the next one, which keeps the ads already stored and, since those are now known and unchanged, reads only the remaining pages.
+- Consequence accepted with the owner's decision of 2026-11-27 to read an ad page only for a new or changed ad (RM-R05): the first sync reads about 1 500 ad pages. A run attempt keeps its one-hour limit; an attempt that runs out is taken over by the next one, which keeps the ads already stored and, since those are now known and unchanged, reads only the remaining pages.
 - Risk accepted by the owner on 2026-11-27: an ad removed from a category while the sync reads it moves the later ads one place up, so another ad can slip onto a page already read and be missed without any repeat showing it. A complete sync then marks that ad unavailable at the source until the next sync sees it again. RM-R04 gets no further check for this.
 - Open, does not block: the ad's identifier is its address on remocate, because the identifier inside the ad's page is read only for new or changed ads. Whether remocate keeps the address when an ad is edited is unknown; if it changes it, the edited ad appears as new and the old one becomes unavailable.
 - Open, does not block: what a page past the end of a category returns, and whether the list shows a category's total, was not checked; a total would allow a stronger completeness check than the short last page.
@@ -799,13 +831,13 @@ Depends on: oferty-pracy-amk.1 (L1).
 
 ### Scope
 
-The application syncs the ads on Skyro's own careers page as one source, read by a reader made for this page alone, under the [company list rules](#cl). The task starts by checking the site's terms of use. Out of scope: any other page of the site and spreading syncs over the day (epic `oferty-pracy-7un`).
+The application syncs the ads on Skyro's own careers page as one source, read by a connector made for this page alone, under the [company list rules](#cl). Out of scope: any other page of the site and spreading syncs over the day (epic `oferty-pracy-7un`).
 
 ### Requirements
 
 | ID | Requirement |
 | --- | --- |
-| CS-R01 | Before any other work, the task reads the terms of use of www.skyro.io. If they forbid automated access, the task moves to the epic `oferty-pracy-pob` and nothing else of this section is built; otherwise the task records which terms it read, on what date and what they say about automated access. (owner, 2026-11-27) |
+| CS-R01 | Superseded (owner, 2026-12-03): the task does not check the site's terms of use; that check is item 61 of the collection task `oferty-pracy-sz5`. |
 | CS-R02 | The list of company sources holds one entry: Skyro, read from its careers page at www.skyro.io, with the identifier `careers-skyro` and the display name "Skyro · strona kariery", enabled. (owner, 2026-11-27) |
 | CS-R03 | An ad from Skyro carries: the title; the link to the ad's page on the site; the description as plain text; every location the page gives; the work mode, remote or office as the page marks it and unknown otherwise; the company name Skyro. The working time, salary, experience level, publication date and expiry date are unknown. (owner, 2026-11-27) |
 | CS-R04 | The whole list comes in one read of the careers page, with no filter (CL-R04), description included. The page's list of open roles with no role in it is an empty list (CL-R09); the page answering "not found" is a missing list (CL-R10). A page that answers but no longer holds the list of open roles in the form the design describes gives a failed sync whose message says the page layout changed, and the known ads keep their availability. An ad whose description cannot be found in the same page is skipped and makes the sync incomplete (CL-R08). |
@@ -816,14 +848,14 @@ The application syncs the ads on Skyro's own careers page as one source, read by
 | --- | --- | --- | --- |
 | CS-AC01 | CS-R02 | The source catalogue contains "Skyro · strona kariery" with the identifier `careers-skyro`, enabled. | Automated test |
 | CS-AC02 | CS-R03 | Each field of an ad stored from the recorded careers page, read through the application's read of current ads, has the value CS-R03 names: title, link, plain-text description, locations, work mode for each of remote, office and neither, company Skyro, and unknown working time, salary, experience level, publication and expiry dates. | Automated test |
-| CS-AC03 | CS-R01 | The task's record holds, before the reader is built, the terms read, the date and what they say about automated access. | Review of the task record |
+| CS-AC03 | CS-R01 | Superseded (owner, 2026-12-03): the task does not check the site's terms of use; that check is item 61 of the collection task `oferty-pracy-sz5`. | None |
 | CS-AC04 | CS-R04 | A recorded page without the list of open roles gives a failed sync whose message says the page layout changed, and the stored ads stay available; a recorded page in which one ad's description is missing gives an incomplete sync without that ad. | Automated test on a real database |
 
-Company list criteria for Skyro: CL-AC01, CL-AC03 to CL-AC13. CL-AC02 does not apply: the reader serves this page only. Shared criteria: SH-AC01, SH-AC02, SH-AC03.
+Company list criteria for Skyro: CL-AC01, CL-AC03 to CL-AC13. CL-AC02 does not apply: the connector serves this page only. Shared criteria: SH-AC01, SH-AC02, SH-AC03.
 
 ### Decisions and open questions
 
-- Confirmed by the owner on 2026-11-27: the careers page is a source with its own reader; the identifier prefix `careers-` and the service display name "strona kariery"; the terms check first; no filter.
+- Confirmed by the owner on 2026-11-27: the careers page is a source with its own connector; the identifier prefix `careers-` and the service display name "strona kariery"; no filter.
 - Observed on 2026-11-27: 41 ads; the robots rules allow the careers page (they close only the site's build files and programming interface, which the read does not request); the page's data belongs to its web framework, so a site update can change it (fragility medium).
 - Open, does not block: the work modes seen were remote and office only; another value gives an unknown mode.
 
@@ -835,13 +867,13 @@ Depends on: oferty-pracy-amk.1 (L1).
 
 ### Scope
 
-The application syncs the ads on Bending Spoons' own careers page as one source, read by a reader made for this page alone, under the [company list rules](#cl). The task starts by checking the site's terms of use. Out of scope: spreading syncs over the day (epic `oferty-pracy-7un`).
+The application syncs the ads on Bending Spoons' own careers page as one source, read by a connector made for this page alone, under the [company list rules](#cl). Out of scope: spreading syncs over the day (epic `oferty-pracy-7un`).
 
 ### Requirements
 
 | ID | Requirement |
 | --- | --- |
-| CB-R01 | Before any other work, the task reads the terms of use of jobs.bendingspoons.com. If they forbid automated access, the task moves to the epic `oferty-pracy-pob` and nothing else of this section is built; otherwise the task records which terms it read, on what date and what they say about automated access. (owner, 2026-11-27) |
+| CB-R01 | Superseded (owner, 2026-12-03): the task does not check the site's terms of use; that check is item 61 of the collection task `oferty-pracy-sz5`. |
 | CB-R02 | The list of company sources holds one entry: Bending Spoons, read from its careers page at jobs.bendingspoons.com, with the identifier `careers-bending-spoons` and the display name "Bending Spoons · strona kariery", enabled. (owner, 2026-11-27) |
 | CB-R03 | An ad from Bending Spoons carries: the title; the link to the ad's page on the site; a description made of the ad's summary, responsibilities, requirements and what the company offers; the office locations and the extra countries the ad allows remote work from, as its locations; the work mode, remote when the ad allows remote work, office when it names only offices, unknown otherwise; the working time as the contract types and work schedule the ad gives; the company name Bending Spoons. The salary, experience level, publication date and expiry date are unknown. (owner, 2026-11-27) |
 | CB-R04 | The whole list comes in one read of the careers page, with no filter (CL-R04), content included. An empty list in the page is an empty list (CL-R09); the page answering "not found" is a missing list (CL-R10). A page that answers but no longer holds the list in the form the design describes gives a failed sync whose message says the page layout changed, and the known ads keep their availability. |
@@ -853,15 +885,15 @@ The application syncs the ads on Bending Spoons' own careers page as one source,
 | --- | --- | --- | --- |
 | CB-AC01 | CB-R02 | The source catalogue contains "Bending Spoons · strona kariery" with the identifier `careers-bending-spoons`, enabled. | Automated test |
 | CB-AC02 | CB-R03 | Each field of an ad stored from the recorded careers page, read through the application's read of current ads, has the value CB-R03 names: title, link, description with its four parts, locations, work mode for an ad allowing remote work, one with offices only and one with neither, working time, company Bending Spoons, and unknown salary, experience level, publication and expiry dates. | Automated test |
-| CB-AC03 | CB-R01 | The task's record holds, before the reader is built, the terms read, the date and what they say about automated access. | Review of the task record |
+| CB-AC03 | CB-R01 | Superseded (owner, 2026-12-03): the task does not check the site's terms of use; that check is item 61 of the collection task `oferty-pracy-sz5`. | None |
 | CB-AC04 | CB-R04 | A recorded page without the list gives a failed sync whose message says the page layout changed, and the stored ads stay available. | Automated test on a real database |
 | CB-AC05 | CB-R05 | Given stored available ads A and B, a recorded page holding A with the status "active", B with another status and a new ad C with another status stores no content for B or C, keeps A available, marks B unavailable at the source, and the sync is complete. | Automated test on a real database |
 
-Company list criteria for Bending Spoons: CL-AC01, CL-AC03 to CL-AC13. CL-AC02 does not apply: the reader serves this page only. Shared criteria: SH-AC01, SH-AC02, SH-AC03.
+Company list criteria for Bending Spoons: CL-AC01, CL-AC03 to CL-AC13. CL-AC02 does not apply: the connector serves this page only. Shared criteria: SH-AC01, SH-AC02, SH-AC03.
 
 ### Decisions and open questions
 
-- Confirmed by the owner on 2026-11-27: the careers page is a source with its own reader; the identifier prefix `careers-` and the service display name "strona kariery"; the terms check first; no filter.
+- Confirmed by the owner on 2026-11-27: the careers page is a source with its own connector; the identifier prefix `careers-` and the service display name "strona kariery"; no filter.
 - Observed on 2026-11-27: 40 ads with full content in the page; the robots file is empty; fragility low.
 - Confirmed by the owner on 2026-11-27: an ad whose status is not "active" is a closed position and is skipped, not stored as available (CB-R05). The status values were not recorded on 2026-11-27; the recorded page shows them, and every value other than "active" is skipped.
 - Open, does not block: an ad can allow remote work "in default countries" without naming them; those countries are not among its locations.
@@ -875,13 +907,13 @@ Depends on: oferty-pracy-amk.1 (L1).
 
 ### Scope
 
-The application syncs the ads on JET BI's own careers page as one source, read by a reader made for this page alone, under the [company list rules](#cl). The task starts by checking the site's terms of use. Out of scope: spreading syncs over the day (epic `oferty-pracy-7un`).
+The application syncs the ads on JET BI's own careers page as one source, read by a connector made for this page alone, under the [company list rules](#cl). Out of scope: spreading syncs over the day (epic `oferty-pracy-7un`).
 
 ### Requirements
 
 | ID | Requirement |
 | --- | --- |
-| CJ-R01 | Before any other work, the task reads the terms of use of jetbi.com. If they forbid automated access, the task moves to the epic `oferty-pracy-pob` and nothing else of this section is built; otherwise the task records which terms it read, on what date and what they say about automated access. (owner, 2026-11-27) |
+| CJ-R01 | Superseded (owner, 2026-12-03): the task does not check the site's terms of use; that check is item 61 of the collection task `oferty-pracy-sz5`. |
 | CJ-R02 | The list of company sources holds one entry: JET BI, read from its careers page at jetbi.com, with the identifier `careers-jet-bi` and the display name "JET BI · strona kariery", enabled. (owner, 2026-11-27) |
 | CJ-R03 | An ad from JET BI carries: the title; the link to the ad's page on the site; a description made of the ad page's overview, requirements and what the company offers; the work mode the list gives (remote, hybrid or office), unknown otherwise; the working time as the list's other terms, e.g. "Full-time, B2B"; the company name JET BI. The locations, salary, experience level, publication date and expiry date are unknown. (owner, 2026-11-27) |
 | CJ-R04 | The list comes in one read of the careers page, with no filter (CL-R04); a list with no ad is an empty list (CL-R09); the page answering "not found" is a missing list (CL-R10). A page that answers but no longer holds the list in the form the design describes gives a failed sync whose message says the page layout changed, and the known ads keep their availability. A list that shows a link to a next page gives an incomplete sync, because the reader reads one page. |
@@ -893,14 +925,14 @@ The application syncs the ads on JET BI's own careers page as one source, read b
 | --- | --- | --- | --- |
 | CJ-AC01 | CJ-R02 | The source catalogue contains "JET BI · strona kariery" with the identifier `careers-jet-bi`, enabled. | Automated test |
 | CJ-AC02 | CJ-R03 | Each field of an ad stored from the recorded list and ad page, read through the application's read of current ads, has the value CJ-R03 names: title, link, description with its three parts, work mode for remote and for a list entry without a mode, working time, company JET BI, and unknown locations, salary, experience level, publication and expiry dates. | Automated test |
-| CJ-AC03 | CJ-R01 | The task's record holds, before the reader is built, the terms read, the date and what they say about automated access. | Review of the task record |
+| CJ-AC03 | CJ-R01 | Superseded (owner, 2026-12-03): the task does not check the site's terms of use; that check is item 61 of the collection task `oferty-pracy-sz5`. | None |
 | CJ-AC04 | CJ-R04, CJ-R05 | A recorded page without the list gives a failed sync whose message says the page layout changed, and the stored ads stay available; a recorded list with a link to a next page gives an incomplete sync. | Automated test on a real database |
 
-Company list criteria for JET BI: CL-AC01, CL-AC03 to CL-AC13 (CL-AC08 with one failed read of an ad page). CL-AC02 does not apply: the reader serves this page only. Shared criteria: SH-AC01, SH-AC02, SH-AC03.
+Company list criteria for JET BI: CL-AC01, CL-AC03 to CL-AC13 (CL-AC08 with one failed read of an ad page). CL-AC02 does not apply: the connector serves this page only. Shared criteria: SH-AC01, SH-AC02, SH-AC03.
 
 ### Decisions and open questions
 
-- Confirmed by the owner on 2026-11-27: the careers page is a source with its own reader; the identifier prefix `careers-` and the service display name "strona kariery"; the terms check first; no filter; one read per ad follows CL-R08.
+- Confirmed by the owner on 2026-11-27: the careers page is a source with its own connector; the identifier prefix `careers-` and the service display name "strona kariery"; no filter; one read per ad follows CL-R08.
 - Observed on 2026-11-27: 6 ads, one page, every one marked "Full-time, Remote, B2B"; the robots rules allow the pages read.
 - Open, does not block: only the mode word "Remote" was seen; the words for hybrid and office work are taken as "Hybrid" and "Office" or "On-site", any other gives an unknown mode.
 - Open, does not block: whether the list pages past some number of ads was not seen; CJ-R04 keeps the sync honest until it is.
@@ -913,13 +945,13 @@ Depends on: oferty-pracy-amk.1 (L1).
 
 ### Scope
 
-The application syncs the ads on Outside Digital's own careers page as one source, read by a reader made for this page alone, under the [company list rules](#cl). The task starts by checking the site's terms of use. Out of scope: spreading syncs over the day (epic `oferty-pracy-7un`).
+The application syncs the ads on Outside Digital's own careers page as one source, read by a connector made for this page alone, under the [company list rules](#cl). Out of scope: spreading syncs over the day (epic `oferty-pracy-7un`).
 
 ### Requirements
 
 | ID | Requirement |
 | --- | --- |
-| CO-R01 | Before any other work, the task reads the terms of use of outside.digital. If they forbid automated access, the task moves to the epic `oferty-pracy-pob` and nothing else of this section is built; otherwise the task records which terms it read, on what date and what they say about automated access. (owner, 2026-11-27) |
+| CO-R01 | Superseded (owner, 2026-12-03): the task does not check the site's terms of use; that check is item 61 of the collection task `oferty-pracy-sz5`. |
 | CO-R02 | The list of company sources holds one entry: Outside Digital, read from its careers page at outside.digital, with the identifier `careers-outside-digital` and the display name "Outside Digital · strona kariery", enabled. (owner, 2026-11-27) |
 | CO-R03 | An ad from Outside Digital carries: the title; the link to the ad's page on the site; the description; the city the ad gives, as its location; the experience level the ad states in its own field; the publication date; the company name Outside Digital. The work mode, working time, salary and expiry date are unknown. The skills the ad lists are kept with its source record and not used as search criteria. (owner, 2026-11-27) |
 | CO-R04 | The list comes in one read of the careers page, with no filter (CL-R04); a list with no ad is an empty list (CL-R09); the page answering "not found" is a missing list (CL-R10). A page that answers but no longer holds the list in the form the design describes gives a failed sync whose message says the page layout changed, and the known ads keep their availability. |
@@ -931,15 +963,15 @@ The application syncs the ads on Outside Digital's own careers page as one sourc
 | --- | --- | --- | --- |
 | CO-AC01 | CO-R02 | The source catalogue contains "Outside Digital · strona kariery" with the identifier `careers-outside-digital`, enabled. | Automated test |
 | CO-AC02 | CO-R03 | Each field of an ad stored from the recorded list and ad content, read through the application's read of current ads, has the value CO-R03 names: title, link, description, location, experience level, publication date, company Outside Digital, and unknown work mode, working time, salary and expiry date. | Automated test |
-| CO-AC03 | CO-R01 | The task's record holds, before the reader is built, the terms read, the date and what they say about automated access. | Review of the task record |
+| CO-AC03 | CO-R01 | Superseded (owner, 2026-12-03): the task does not check the site's terms of use; that check is item 61 of the collection task `oferty-pracy-sz5`. | None |
 | CO-AC04 | CO-R04 | A recorded page without the list gives a failed sync whose message says the page layout changed, and the stored ads stay available. | Automated test on a real database |
 | CO-AC05 | CO-R05 | When an ad's read answers "not found" and a fresh read of the careers page gives a new address under which the read succeeds, the ad is stored and the sync is complete; when the second read also fails, the ad is skipped and the sync is incomplete. | Automated test on a real database |
 
-Company list criteria for Outside Digital: CL-AC01, CL-AC03 to CL-AC13 (CL-AC08 with one failed read of an ad). CL-AC02 does not apply: the reader serves this page only. Shared criteria: SH-AC01, SH-AC02, SH-AC03.
+Company list criteria for Outside Digital: CL-AC01, CL-AC03 to CL-AC13 (CL-AC08 with one failed read of an ad). CL-AC02 does not apply: the connector serves this page only. Shared criteria: SH-AC01, SH-AC02, SH-AC03.
 
 ### Decisions and open questions
 
-- Confirmed by the owner on 2026-11-27: the careers page is a source with its own reader; the identifier prefix `careers-` and the service display name "strona kariery"; the terms check first; no filter; one read per ad follows CL-R08.
+- Confirmed by the owner on 2026-11-27: the careers page is a source with its own connector; the identifier prefix `careers-` and the service display name "strona kariery"; no filter; one read per ad follows CL-R08.
 - Observed on 2026-11-27: 6 ads in categories; the robots rules allow the pages read; the address of the per-ad read carries a site build number that changes with each site update, and an old one answers "not found".
 - The empty form of the list was not seen on 2026-11-27; a list with no ad in any category is taken as empty.
 
@@ -951,17 +983,17 @@ Depends on: oferty-pracy-amk.1 (L1).
 
 ### Scope
 
-The application syncs the ads on B9's own careers page as one source, read by a reader made for this page alone, under the [company list rules](#cl). The task starts by checking the site's terms of use. Out of scope: spreading syncs over the day (epic `oferty-pracy-7un`).
+The application syncs the ads on B9's own careers page as one source, read by a connector made for this page alone, under the [company list rules](#cl). Out of scope: spreading syncs over the day (epic `oferty-pracy-7un`).
 
 ### Requirements
 
 | ID | Requirement |
 | --- | --- |
-| C9-R01 | Before any other work, the task reads the terms of use of bnine.com. If they forbid automated access, the task moves to the epic `oferty-pracy-pob` and nothing else of this section is built; otherwise the task records which terms it read, on what date and what they say about automated access. (owner, 2026-11-27) |
+| C9-R01 | Superseded (owner, 2026-12-03): the task does not check the site's terms of use; that check is item 61 of the collection task `oferty-pracy-sz5`. |
 | C9-R02 | The list of company sources holds one entry: B9, read from its careers page at bnine.com, with the identifier `careers-b9` and the display name "B9 · strona kariery", enabled. (owner, 2026-11-27) |
 | C9-R03 | An ad from B9 carries: the title; the link to the ad's page on the site; the description made of the ad page's sections; the company name B9. The locations, work mode, working time, salary, experience level, publication date and expiry date are unknown: the page gives the salary and work mode only as text in the description, which is not read (CL-R07). (owner, 2026-11-27) |
 | C9-R04 | The list comes in one read of the careers page, with no filter (CL-R04). The section "Open positions" with no ad in it is an empty list (CL-R09); the page answering "not found" is a missing list (CL-R10). A page that answers but has no section "Open positions" gives a failed sync whose message says the page layout changed, and the known ads keep their availability. |
-| C9-R05 | An ad's description comes from one read of the ad's own page (CL-R08): a failed read skips that ad and makes the sync incomplete. An ad page that sends the reader back to the list counts as a failed read. |
+| C9-R05 | An ad's description comes from one read of the ad's own page (CL-R08): a failed read skips that ad and makes the sync incomplete. An ad page that redirects the request back to the list counts as a failed read. |
 
 ### Acceptance criteria
 
@@ -969,16 +1001,16 @@ The application syncs the ads on B9's own careers page as one source, read by a 
 | --- | --- | --- | --- |
 | C9-AC01 | C9-R02 | The source catalogue contains "B9 · strona kariery" with the identifier `careers-b9`, enabled. | Automated test |
 | C9-AC02 | C9-R03 | Each field of an ad stored from the recorded list and ad page, read through the application's read of current ads, has the value C9-R03 names: title, link, description with the page's sections, company B9, and every other field unknown. | Automated test |
-| C9-AC03 | C9-R01 | The task's record holds, before the reader is built, the terms read, the date and what they say about automated access. | Review of the task record |
+| C9-AC03 | C9-R01 | Superseded (owner, 2026-12-03): the task does not check the site's terms of use; that check is item 61 of the collection task `oferty-pracy-sz5`. | None |
 | C9-AC04 | C9-R04, C9-R05 | A recorded page without the section "Open positions" gives a failed sync whose message says the page layout changed, and the stored ads stay available; an ad page answered by a redirect to the list skips that ad and the sync is incomplete. | Automated test on a real database |
 
-Company list criteria for B9: CL-AC01, CL-AC03 to CL-AC13 (CL-AC08 with one failed read of an ad page). CL-AC02 does not apply: the reader serves this page only. Shared criteria: SH-AC01, SH-AC02, SH-AC03.
+Company list criteria for B9: CL-AC01, CL-AC03 to CL-AC13 (CL-AC08 with one failed read of an ad page). CL-AC02 does not apply: the connector serves this page only. Shared criteria: SH-AC01, SH-AC02, SH-AC03.
 
 ### Decisions and open questions
 
-- Confirmed by the owner on 2026-11-27: the careers page is a source with its own reader; the identifier prefix `careers-` and the service display name "strona kariery"; the terms check first; no filter; one read per ad follows CL-R08.
+- Confirmed by the owner on 2026-11-27: the careers page is a source with its own connector; the identifier prefix `careers-` and the service display name "strona kariery"; no filter; one read per ad follows CL-R08.
 - Observed on 2026-11-27: 5 ads, each with its own page; the site's robots file and sitemap answered with a bot-protection refusal while the pages answered normally; fragility high. A missing ad page redirects to the list.
-- Open, does not block: the robots rules could not be read; the terms check of C9-R01 decides alone. If the bot protection starts refusing the pages as well, every sync fails and the known ads keep their availability.
+- Open, does not block: the robots rules could not be read. If the bot protection starts refusing the pages as well, every sync fails and the known ads keep their availability.
 - The empty form of the section "Open positions" was not seen on 2026-11-27.
 
 <a id="cc"></a>
@@ -989,13 +1021,13 @@ Depends on: oferty-pracy-amk.1 (L1).
 
 ### Scope
 
-The application syncs the ads on Scalable Solutions' own careers page as one source, read by a reader made for this page alone, under the [company list rules](#cl). The task starts by checking the site's terms of use. Out of scope: spreading syncs over the day (epic `oferty-pracy-7un`).
+The application syncs the ads on Scalable Solutions' own careers page as one source, read by a connector made for this page alone, under the [company list rules](#cl). Out of scope: spreading syncs over the day (epic `oferty-pracy-7un`).
 
 ### Requirements
 
 | ID | Requirement |
 | --- | --- |
-| CC-R01 | Before any other work, the task reads the terms of use of scalablesolutions.io. If they forbid automated access, the task moves to the epic `oferty-pracy-pob` and nothing else of this section is built; otherwise the task records which terms it read, on what date and what they say about automated access. (owner, 2026-11-27) |
+| CC-R01 | Superseded (owner, 2026-12-03): the task does not check the site's terms of use; that check is item 61 of the collection task `oferty-pracy-sz5`. |
 | CC-R02 | The list of company sources holds one entry: Scalable Solutions, read from its careers page at scalablesolutions.io, with the identifier `careers-scalable-solutions` and the display name "Scalable Solutions · strona kariery", enabled. (owner, 2026-11-27) |
 | CC-R03 | An ad from Scalable Solutions carries: the title; the link to the ad's page on the site; the description as the page gives it; the location as the page's text; the working time as the page's text; the experience level the ad states in its own field; the publication date; the company name Scalable Solutions. The work mode, salary and expiry date are unknown. (owner, 2026-11-27) |
 | CC-R04 | The whole list comes in one read of the careers page, with no filter (CL-R04), content included. A list with no ad is an empty list (CL-R09); the page answering "not found" is a missing list (CL-R10). A page that answers but no longer holds the list in the form the design describes gives a failed sync whose message says the page layout changed, and the known ads keep their availability. |
@@ -1006,14 +1038,14 @@ The application syncs the ads on Scalable Solutions' own careers page as one sou
 | --- | --- | --- | --- |
 | CC-AC01 | CC-R02 | The source catalogue contains "Scalable Solutions · strona kariery" with the identifier `careers-scalable-solutions`, enabled. | Automated test |
 | CC-AC02 | CC-R03 | Each field of an ad stored from the recorded careers page, read through the application's read of current ads, has the value CC-R03 names: title, link, description, location, working time, experience level, publication date, company Scalable Solutions, and unknown work mode, salary and expiry date. | Automated test |
-| CC-AC03 | CC-R01 | The task's record holds, before the reader is built, the terms read, the date and what they say about automated access. | Review of the task record |
+| CC-AC03 | CC-R01 | Superseded (owner, 2026-12-03): the task does not check the site's terms of use; that check is item 61 of the collection task `oferty-pracy-sz5`. | None |
 | CC-AC04 | CC-R04 | A recorded page without the list gives a failed sync whose message says the page layout changed, and the stored ads stay available. | Automated test on a real database |
 
-Company list criteria for Scalable Solutions: CL-AC01, CL-AC03 to CL-AC13. CL-AC02 does not apply: the reader serves this page only. Shared criteria: SH-AC01, SH-AC02, SH-AC03.
+Company list criteria for Scalable Solutions: CL-AC01, CL-AC03 to CL-AC13. CL-AC02 does not apply: the connector serves this page only. Shared criteria: SH-AC01, SH-AC02, SH-AC03.
 
 ### Decisions and open questions
 
-- Confirmed by the owner on 2026-11-27: the careers page is a source with its own reader; the identifier prefix `careers-` and the service display name "strona kariery"; the terms check first; no filter.
+- Confirmed by the owner on 2026-11-27: the careers page is a source with its own connector; the identifier prefix `careers-` and the service display name "strona kariery"; no filter.
 - Observed on 2026-11-27: 5 ads with full content in the page; the robots rules allow the page.
 - Consequence accepted: the description is the page's own formatted text in a lightweight markup, not HTML; it is shown as plain text with its markup characters.
 - Open, does not block: whether the location text ever names remote work was not checked; the work mode stays unknown.
@@ -1027,13 +1059,13 @@ Depends on: oferty-pracy-amk.1 (L1).
 
 ### Scope
 
-The application syncs the ads on Onde's own careers page as one source, read by a reader made for this page alone, under the [company list rules](#cl). The task starts by checking the site's terms of use. Out of scope: spreading syncs over the day (epic `oferty-pracy-7un`).
+The application syncs the ads on Onde's own careers page as one source, read by a connector made for this page alone, under the [company list rules](#cl). Out of scope: spreading syncs over the day (epic `oferty-pracy-7un`).
 
 ### Requirements
 
 | ID | Requirement |
 | --- | --- |
-| CN-R01 | Before any other work, the task reads the terms of use of onde.app. If they forbid automated access, the task moves to the epic `oferty-pracy-pob` and nothing else of this section is built; otherwise the task records which terms it read, on what date and what they say about automated access. (owner, 2026-11-27) |
+| CN-R01 | Superseded (owner, 2026-12-03): the task does not check the site's terms of use; that check is item 61 of the collection task `oferty-pracy-sz5`. |
 | CN-R02 | The list of company sources holds one entry: Onde, read from its careers page at onde.app, with the identifier `careers-onde` and the display name "Onde · strona kariery", enabled. (owner, 2026-11-27) |
 | CN-R03 | An ad from Onde carries: the title; the link to the ad's page on the site; the description; the company name Onde. The locations, work mode, working time, salary, experience level, publication date and expiry date are unknown. The ad page's tags (its department and employment type) are kept with the ad's source record. (owner, 2026-11-27) |
 | CN-R04 | The list comes in one read of the careers page, with no filter (CL-R04). The list of vacancies with no ad in it is an empty list (CL-R09); the page answering "not found" is a missing list (CL-R10). A page that answers but has no list of vacancies gives a failed sync whose message says the page layout changed, and the known ads keep their availability. |
@@ -1045,14 +1077,14 @@ The application syncs the ads on Onde's own careers page as one source, read by 
 | --- | --- | --- | --- |
 | CN-AC01 | CN-R02 | The source catalogue contains "Onde · strona kariery" with the identifier `careers-onde`, enabled. | Automated test |
 | CN-AC02 | CN-R03 | Each field of an ad stored from the recorded list and ad page, read through the application's read of current ads, has the value CN-R03 names: title, link, description, company Onde, every other field unknown, and the tags in the source record. | Automated test |
-| CN-AC03 | CN-R01 | The task's record holds, before the reader is built, the terms read, the date and what they say about automated access. | Review of the task record |
+| CN-AC03 | CN-R01 | Superseded (owner, 2026-12-03): the task does not check the site's terms of use; that check is item 61 of the collection task `oferty-pracy-sz5`. | None |
 | CN-AC04 | CN-R04 | A recorded page without the list of vacancies gives a failed sync whose message says the page layout changed, and the stored ads stay available; a recorded page with an empty list gives a complete sync with no ads. | Automated test on a real database |
 
-Company list criteria for Onde: CL-AC01, CL-AC03 to CL-AC13 (CL-AC08 with one failed read of an ad page). CL-AC02 does not apply: the reader serves this page only. Shared criteria: SH-AC01, SH-AC02, SH-AC03.
+Company list criteria for Onde: CL-AC01, CL-AC03 to CL-AC13 (CL-AC08 with one failed read of an ad page). CL-AC02 does not apply: the connector serves this page only. Shared criteria: SH-AC01, SH-AC02, SH-AC03.
 
 ### Decisions and open questions
 
-- Confirmed by the owner on 2026-11-27: the careers page is a source with its own reader; the identifier prefix `careers-` and the service display name "strona kariery"; the terms check first; no filter; one read per ad follows CL-R08.
+- Confirmed by the owner on 2026-11-27: the careers page is a source with its own connector; the identifier prefix `careers-` and the service display name "strona kariery"; no filter; one read per ad follows CL-R08.
 - Observed on 2026-11-27: 3 ads; the robots rules close only addresses with a query, which the reads do not use.
 - Open, does not block: the tags carry the department and the employment type without saying which is which, so the working time stays unknown. If the recorded pages show a fixed order, the working time can be taken from it in a later change.
 
@@ -1064,13 +1096,13 @@ Depends on: oferty-pracy-amk.1 (L1).
 
 ### Scope
 
-The application syncs the ads on Immigram's own careers page as one source, read by a reader made for this page alone, under the [company list rules](#cl). The task starts by checking the site's terms of use. Out of scope: spreading syncs over the day (epic `oferty-pracy-7un`).
+The application syncs the ads on Immigram's own careers page as one source, read by a connector made for this page alone, under the [company list rules](#cl). Out of scope: spreading syncs over the day (epic `oferty-pracy-7un`).
 
 ### Requirements
 
 | ID | Requirement |
 | --- | --- |
-| CI-R01 | Before any other work, the task reads the terms of use of www.immigram.io. If they forbid automated access, the task moves to the epic `oferty-pracy-pob` and nothing else of this section is built; otherwise the task records which terms it read, on what date and what they say about automated access. (owner, 2026-11-27) |
+| CI-R01 | Superseded (owner, 2026-12-03): the task does not check the site's terms of use; that check is item 61 of the collection task `oferty-pracy-sz5`. |
 | CI-R02 | The list of company sources holds one entry: Immigram, read from its careers page at www.immigram.io, with the identifier `careers-immigram` and the display name "Immigram · strona kariery", enabled. (owner, 2026-11-27) |
 | CI-R03 | An ad from Immigram carries: the title; the link to the ad's page on the site; the description; the work mode the ad page gives (remote, hybrid or office), unknown otherwise; the working time and the experience level as the ad page states them in their own fields; the company name Immigram. The locations, salary, publication date and expiry date are unknown. (owner, 2026-11-27) |
 | CI-R04 | The list comes in one read of the careers page, with no filter (CL-R04). The page shows open positions in two lists, promoted and regular; together they are the source's list, and an ad shown in both is one ad, stored once, without making the sync incomplete. Both lists showing the site's "no items" marker is an empty list (CL-R09); the page answering "not found" is a missing list (CL-R10). A page that answers but has no open-positions block gives a failed sync whose message says the page layout changed, and the known ads keep their availability. |
@@ -1082,14 +1114,14 @@ The application syncs the ads on Immigram's own careers page as one source, read
 | --- | --- | --- | --- |
 | CI-AC01 | CI-R02 | The source catalogue contains "Immigram · strona kariery" with the identifier `careers-immigram`, enabled. | Automated test |
 | CI-AC02 | CI-R03 | Each field of an ad stored from the recorded list and ad page, read through the application's read of current ads, has the value CI-R03 names: title, link, description, work mode for each mode word seen and for none, working time, experience level, company Immigram, and unknown locations, salary, publication and expiry dates. | Automated test |
-| CI-AC03 | CI-R01 | The task's record holds, before the reader is built, the terms read, the date and what they say about automated access. | Review of the task record |
+| CI-AC03 | CI-R01 | Superseded (owner, 2026-12-03): the task does not check the site's terms of use; that check is item 61 of the collection task `oferty-pracy-sz5`. | None |
 | CI-AC04 | CI-R04 | A recorded page with one ad in both the promoted and the regular list stores it once and gives a complete sync; a page without the open-positions block gives a failed sync whose message says the page layout changed, and the stored ads stay available. | Automated test on a real database |
 
-Company list criteria for Immigram: CL-AC01, CL-AC03 to CL-AC13 (CL-AC08 with one failed read of an ad page). CL-AC02 does not apply: the reader serves this page only. Shared criteria: SH-AC01, SH-AC02, SH-AC03.
+Company list criteria for Immigram: CL-AC01, CL-AC03 to CL-AC13 (CL-AC08 with one failed read of an ad page). CL-AC02 does not apply: the connector serves this page only. Shared criteria: SH-AC01, SH-AC02, SH-AC03.
 
 ### Decisions and open questions
 
-- Confirmed by the owner on 2026-11-27: the careers page is a source with its own reader; the identifier prefix `careers-` and the service display name "strona kariery"; the terms check first; no filter; one read per ad follows CL-R08.
+- Confirmed by the owner on 2026-11-27: the careers page is a source with its own connector; the identifier prefix `careers-` and the service display name "strona kariery"; no filter; one read per ad follows CL-R08.
 - Observed on 2026-11-27: 3 ads; the robots rules allow everything.
 - Confirmed by the owner on 2026-12-03: an ad in both lists is one ad (CI-R04). Whether the promoted list repeats ads of the regular one was not seen; the rule holds either way.
 - Open, does not block: the words the page uses for the work mode were not recorded; "Remote", "Hybrid" and "Office" are mapped, any other word gives an unknown mode. The task confirms them from the recorded pages.
@@ -1102,13 +1134,13 @@ Depends on: oferty-pracy-amk.1 (L1).
 
 ### Scope
 
-The application syncs the ads on Framer's own careers page as one source, read by a reader made for this page alone, under the [company list rules](#cl). The task starts by checking the site's terms of use. Out of scope: spreading syncs over the day (epic `oferty-pracy-7un`).
+The application syncs the ads on Framer's own careers page as one source, read by a connector made for this page alone, under the [company list rules](#cl). Out of scope: spreading syncs over the day (epic `oferty-pracy-7un`).
 
 ### Requirements
 
 | ID | Requirement |
 | --- | --- |
-| CF-R01 | Before any other work, the task reads the terms of use of www.framer.com. If they forbid automated access, the task moves to the epic `oferty-pracy-pob` and nothing else of this section is built; otherwise the task records which terms it read, on what date and what they say about automated access. (owner, 2026-11-27) |
+| CF-R01 | Superseded (owner, 2026-12-03): the task does not check the site's terms of use; that check is item 61 of the collection task `oferty-pracy-sz5`. |
 | CF-R02 | The list of company sources holds one entry: Framer, read from its careers page at www.framer.com, with the identifier `careers-framer` and the display name "Framer · strona kariery", enabled. (owner, 2026-11-27) |
 | CF-R03 | An ad from Framer carries: the title; the link to the ad's page on the site; the description from the ad's page; the location the list gives; the company name Framer. The work mode, working time, salary, experience level, publication date and expiry date are unknown. The team the list gives is kept with the ad's source record. (owner, 2026-11-27) |
 | CF-R04 | The list comes in one read of the careers page, with no filter (CL-R04); the page answering "not found" is a missing list (CL-R10). A page that answers but in which the list of roles cannot be found, whether because it is empty or because the layout changed, gives a failed sync whose message says the list was not found, and the known ads keep their availability. For this page the case of CL-R09 in which an empty list gives a complete sync does not apply. (owner, 2026-11-27) |
@@ -1120,17 +1152,17 @@ The application syncs the ads on Framer's own careers page as one source, read b
 | --- | --- | --- | --- |
 | CF-AC01 | CF-R02 | The source catalogue contains "Framer · strona kariery" with the identifier `careers-framer`, enabled. | Automated test |
 | CF-AC02 | CF-R03 | Each field of an ad stored from the recorded list and ad page, read through the application's read of current ads, has the value CF-R03 names: title, link, description, location, company Framer, every other field unknown, and the team in the source record. | Automated test |
-| CF-AC03 | CF-R01 | The task's record holds, before the reader is built, the terms read, the date and what they say about automated access. | Review of the task record |
+| CF-AC03 | CF-R01 | Superseded (owner, 2026-12-03): the task does not check the site's terms of use; that check is item 61 of the collection task `oferty-pracy-sz5`. | None |
 | CF-AC04 | CF-R04 | Given stored available ads, a recorded page from which every role entry was removed gives a failed sync whose message says the list was not found, and each of those ads stays available. | Automated test on a real database |
 
-Company list criteria for Framer: CL-AC01, CL-AC03 to CL-AC08 and CL-AC10 to CL-AC13 (CL-AC08 with one failed read of an ad page). CL-AC02 does not apply: the reader serves this page only. CL-AC09 does not apply: a page with no role is a failed sync (CF-R04), which CF-AC04 checks. Shared criteria: SH-AC01, SH-AC02, SH-AC03.
+Company list criteria for Framer: CL-AC01, CL-AC03 to CL-AC08 and CL-AC10 to CL-AC13 (CL-AC08 with one failed read of an ad page). CL-AC02 does not apply: the connector serves this page only. CL-AC09 does not apply: a page with no role is a failed sync (CF-R04), which CF-AC04 checks. Shared criteria: SH-AC01, SH-AC02, SH-AC03.
 
 ### Decisions and open questions
 
-- Confirmed by the owner on 2026-11-27: the careers page is a source with its own reader; the identifier prefix `careers-` and the service display name "strona kariery"; the terms check first; no filter; one read per ad follows CL-R08.
+- Confirmed by the owner on 2026-11-27: the careers page is a source with its own connector; the identifier prefix `careers-` and the service display name "strona kariery"; no filter; one read per ad follows CL-R08.
 - Observed on 2026-11-27: 9 ads; the page is built with Framer's own site builder and marks roles only by names given in the editor (fragility high).
 - Confirmed by the owner on 2026-11-27: the page shows no list element that stays when there is no role, so an empty list cannot be told from a changed layout. A page whose list of roles cannot be found fails the sync with a message saying the list was not found, and the known ads keep their availability, even when Framer really has no openings; the empty-list case of CL-R09 does not apply to this page (CF-R04). A wrong "all unavailable" is worse than a sync that keeps failing until the reader is fixed.
-- Open, blocks CF-R03 (description): the ad page is free text without a marked description block; which part of the page is the description is settled from the recorded pages before the translation is written.
+- Assumption of the task, does not block (owner, 2026-12-03) — CF-R03 (description): the ad page is free text without a marked description block; which part of the page is the description is settled from the recorded pages before the translation is written.
 
 <a id="ct"></a>
 
@@ -1140,13 +1172,13 @@ Depends on: oferty-pracy-amk.1 (L1).
 
 ### Scope
 
-The application syncs the ads on Better Stack's own careers page as one source, read by a reader made for this page alone, under the [company list rules](#cl). The task starts by checking the site's terms of use. Out of scope: spreading syncs over the day (epic `oferty-pracy-7un`).
+The application syncs the ads on Better Stack's own careers page as one source, read by a connector made for this page alone, under the [company list rules](#cl). Out of scope: spreading syncs over the day (epic `oferty-pracy-7un`).
 
 ### Requirements
 
 | ID | Requirement |
 | --- | --- |
-| CT-R01 | Before any other work, the task reads the terms of use of betterstack.com. If they forbid automated access, the task moves to the epic `oferty-pracy-pob` and nothing else of this section is built; otherwise the task records which terms it read, on what date and what they say about automated access. (owner, 2026-11-27) |
+| CT-R01 | Superseded (owner, 2026-12-03): the task does not check the site's terms of use; that check is item 61 of the collection task `oferty-pracy-sz5`. |
 | CT-R02 | The list of company sources holds one entry: Better Stack, read from its careers page at betterstack.com, with the identifier `careers-better-stack` and the display name "Better Stack · strona kariery", enabled. (owner, 2026-11-27) |
 | CT-R03 | An ad from Better Stack carries: the title as the page shows it to a visitor, not the page's hidden copy of the title; the link to the careers page, because roles have no pages of their own; the full description; the remote and the office locations the role gives, as its locations; the work mode, remote when the role gives a remote location, also when it gives an office location as well, office when it gives only an office location, unknown otherwise; the company name Better Stack. The working time, experience level, publication date and expiry date are unknown; the salary is unknown until the open question on it is settled. (owner, 2026-11-27) |
 | CT-R04 | The whole list comes in one read of the careers page, with no filter (CL-R04), content included; the page answering "not found" is a missing list (CL-R10). A page that answers but in which the list of roles cannot be found, whether because it is empty or because the layout changed, gives a failed sync whose message says the list was not found, and the known ads keep their availability. For this page the case of CL-R09 in which an empty list gives a complete sync does not apply. (owner, 2026-11-27) |
@@ -1157,14 +1189,14 @@ The application syncs the ads on Better Stack's own careers page as one source, 
 | --- | --- | --- | --- |
 | CT-AC01 | CT-R02 | The source catalogue contains "Better Stack · strona kariery" with the identifier `careers-better-stack`, enabled. | Automated test |
 | CT-AC02 | CT-R03 | Each field of an ad stored from the recorded careers page, read through the application's read of current ads, has the value CT-R03 names: the visible title where the hidden copy differs, link to the careers page, description, locations, work mode for a role with only a remote location, one with both a remote and an office location (remote), one with only an office location and one with neither, company Better Stack, and unknown working time, experience level, publication and expiry dates and salary. | Automated test |
-| CT-AC03 | CT-R01 | The task's record holds, before the reader is built, the terms read, the date and what they say about automated access. | Review of the task record |
+| CT-AC03 | CT-R01 | Superseded (owner, 2026-12-03): the task does not check the site's terms of use; that check is item 61 of the collection task `oferty-pracy-sz5`. | None |
 | CT-AC04 | CT-R04 | Given stored available ads, a recorded page with no role gives a failed sync whose message says the list was not found, and each of those ads stays available. | Automated test on a real database |
 
-Company list criteria for Better Stack: CL-AC01, CL-AC03 to CL-AC08, CL-AC10 to CL-AC13. CL-AC02 does not apply: the reader serves this page only. CL-AC09 does not apply: a page with no role is a failed sync (CT-R04), which CT-AC04 checks. Shared criteria: SH-AC01, SH-AC02, SH-AC03.
+Company list criteria for Better Stack: CL-AC01, CL-AC03 to CL-AC08, CL-AC10 to CL-AC13. CL-AC02 does not apply: the connector serves this page only. CL-AC09 does not apply: a page with no role is a failed sync (CT-R04), which CT-AC04 checks. Shared criteria: SH-AC01, SH-AC02, SH-AC03.
 
 ### Decisions and open questions
 
-- Confirmed by the owner on 2026-11-27: the careers page is a source with its own reader; the identifier prefix `careers-` and the service display name "strona kariery"; the terms check first; no filter; the visible title, not the page's hidden copy.
+- Confirmed by the owner on 2026-11-27: the careers page is a source with its own connector; the identifier prefix `careers-` and the service display name "strona kariery"; no filter; the visible title, not the page's hidden copy.
 - Observed on 2026-11-27: 8 roles, all on one page with their full description; no role pages and no dates; the robots rules allow the page.
 - Confirmed by the owner on 2026-11-27: no element of the page is known to stay when there is no role, so an empty list cannot be told from a changed layout. A page whose list of roles cannot be found fails the sync with a message saying the list was not found, and the known ads keep their availability; the empty-list case of CL-R09 does not apply to this page (CT-R04). The same choice as for Framer.
 - Confirmed by the owner on 2026-11-27: a role with both a remote and an office location counts as remote, because it can be done remotely (CT-R03).
@@ -1179,13 +1211,13 @@ Depends on: oferty-pracy-amk.1 (L1).
 
 ### Scope
 
-The application syncs the ads on Automattic's own careers page as one source, read by a reader made for this page alone, under the [company list rules](#cl). Automattic keeps its ads in Greenhouse without a public board, so the page is the only public list. The task starts by checking the site's terms of use. Out of scope: spreading syncs over the day (epic `oferty-pracy-7un`).
+The application syncs the ads on Automattic's own careers page as one source, read by a connector made for this page alone, under the [company list rules](#cl). Automattic keeps its ads in Greenhouse without a public board, so the page is the only public list. Out of scope: spreading syncs over the day (epic `oferty-pracy-7un`).
 
 ### Requirements
 
 | ID | Requirement |
 | --- | --- |
-| CA-R01 | Before any other work, the task reads the terms of use of automattic.com. If they forbid automated access, the task moves to the epic `oferty-pracy-pob` and nothing else of this section is built; otherwise the task records which terms it read, on what date and what they say about automated access. (owner, 2026-11-27) |
+| CA-R01 | Superseded (owner, 2026-12-03): the task does not check the site's terms of use; that check is item 61 of the collection task `oferty-pracy-sz5`. |
 | CA-R02 | The list of company sources holds one entry: Automattic, read from its careers page at automattic.com, with the identifier `careers-automattic` and the display name "Automattic · strona kariery", enabled. (owner, 2026-11-27) |
 | CA-R03 | An ad from Automattic carries: the title; the link to the ad's page on the site; the description; the company name Automattic. The locations, work mode, working time, salary, experience level, publication date and expiry date are unknown. The ad's additional data from the page is kept with its source record. (owner, 2026-11-27) |
 | CA-R04 | The whole list comes in one read of the careers page, with no filter (CL-R04), content included. A list with no ad is an empty list (CL-R09); the page answering "not found" is a missing list (CL-R10). A page that answers but no longer holds the list in the form the design describes gives a failed sync whose message says the page layout changed, and the known ads keep their availability. |
@@ -1196,14 +1228,14 @@ The application syncs the ads on Automattic's own careers page as one source, re
 | --- | --- | --- | --- |
 | CA-AC01 | CA-R02 | The source catalogue contains "Automattic · strona kariery" with the identifier `careers-automattic`, enabled. | Automated test |
 | CA-AC02 | CA-R03 | Each field of an ad stored from the recorded careers page, read through the application's read of current ads, has the value CA-R03 names: title, link, description as readable text, company Automattic, and every other field unknown. | Automated test |
-| CA-AC03 | CA-R01 | The task's record holds, before the reader is built, the terms read, the date and what they say about automated access. | Review of the task record |
+| CA-AC03 | CA-R01 | Superseded (owner, 2026-12-03): the task does not check the site's terms of use; that check is item 61 of the collection task `oferty-pracy-sz5`. | None |
 | CA-AC04 | CA-R04 | A recorded page without the list gives a failed sync whose message says the page layout changed, and the stored ads stay available. | Automated test on a real database |
 
-Company list criteria for Automattic: CL-AC01, CL-AC03 to CL-AC13. CL-AC02 does not apply: the reader serves this page only. Shared criteria: SH-AC01, SH-AC02, SH-AC03.
+Company list criteria for Automattic: CL-AC01, CL-AC03 to CL-AC13. CL-AC02 does not apply: the connector serves this page only. Shared criteria: SH-AC01, SH-AC02, SH-AC03.
 
 ### Decisions and open questions
 
-- Confirmed by the owner on 2026-11-27: the careers page is a source with its own reader; the identifier prefix `careers-` and the service display name "strona kariery"; the terms check first; no filter. "Experienced Software Engineer" is a job ad and is kept (CL-R13), although its description says the opening collects candidates.
+- Confirmed by the owner on 2026-11-27: the careers page is a source with its own connector; the identifier prefix `careers-` and the service display name "strona kariery"; no filter. "Experienced Software Engineer" is a job ad and is kept (CL-R13), although its description says the opening collects candidates.
 - Observed on 2026-11-27: 6 ads with full content in the page; a missing ad page redirects to the list.
 - Open, does not block: the research recorded only the identifier, title, address, description and additional data of each ad. If the recorded page also gives a location or a date, the task adds them to the mapping as Greenhouse gives them; otherwise they stay unknown.
 - The empty form of the list was not seen on 2026-11-27; an empty array is taken as empty.
@@ -1216,13 +1248,13 @@ Depends on: oferty-pracy-amk.1 (L1).
 
 ### Scope
 
-The application syncs the ads 37signals publishes on its own site as one source, read by a reader made for this site alone, under the [company list rules](#cl). The site gives its ads as a news feed. The task starts by checking the site's terms of use. Out of scope: spreading syncs over the day (epic `oferty-pracy-7un`).
+The application syncs the ads 37signals publishes on its own site as one source, read by a connector made for this site alone, under the [company list rules](#cl). The site gives its ads as a news feed. Out of scope: spreading syncs over the day (epic `oferty-pracy-7un`).
 
 ### Requirements
 
 | ID | Requirement |
 | --- | --- |
-| C3-R01 | Before any other work, the task reads the terms of use of 37signals.com. If they forbid automated access, the task moves to the epic `oferty-pracy-pob` and nothing else of this section is built; otherwise the task records which terms it read, on what date and what they say about automated access. (owner, 2026-11-27) |
+| C3-R01 | Superseded (owner, 2026-12-03): the task does not check the site's terms of use; that check is item 61 of the collection task `oferty-pracy-sz5`. |
 | C3-R02 | The list of company sources holds one entry: 37signals, read from its jobs feed at 37signals.com, with the identifier `careers-37signals` and the display name "37signals · strona kariery", enabled. (owner, 2026-11-27) |
 | C3-R03 | An ad from 37signals carries: the title; the link to the ad; the description; the publication date; the company name 37signals. The locations, work mode, working time, salary, experience level and expiry date are unknown. (owner, 2026-11-27) |
 | C3-R04 | The whole list comes in one read of the feed, with no filter (CL-R04). A feed with no entry is an empty list (CL-R09); the feed answering "not found" is a missing list (CL-R10). An answer that is not a news feed gives a failed sync whose message says the page layout changed, and the known ads keep their availability. |
@@ -1233,13 +1265,13 @@ The application syncs the ads 37signals publishes on its own site as one source,
 | --- | --- | --- | --- |
 | C3-AC01 | C3-R02 | The source catalogue contains "37signals · strona kariery" with the identifier `careers-37signals`, enabled. | Automated test |
 | C3-AC02 | C3-R03 | Each field of an ad stored from a feed entry written by hand to the Atom feed standard, read through the application's read of current ads, has the value C3-R03 names: title, link, description, publication date, company 37signals, and every other field unknown. | Automated test |
-| C3-AC03 | C3-R01 | The task's record holds, before the reader is built, the terms read, the date and what they say about automated access. | Review of the task record |
+| C3-AC03 | C3-R01 | Superseded (owner, 2026-12-03): the task does not check the site's terms of use; that check is item 61 of the collection task `oferty-pracy-sz5`. | None |
 | C3-AC04 | C3-R04 | The recorded empty feed gives a complete sync with no ads; an answer that is not a feed gives a failed sync whose message says the page layout changed, and the stored ads stay available. | Automated test on a real database |
 
-Company list criteria for 37signals: CL-AC01, CL-AC03 to CL-AC13. CL-AC02 does not apply: the reader serves this site only. Shared criteria: SH-AC01, SH-AC02, SH-AC03, where for this task alone a test that needs a feed entry uses one written by hand to the Atom feed standard instead of a recorded response (owner, 2026-11-27; see below).
+Company list criteria for 37signals: CL-AC01, CL-AC03 to CL-AC13. CL-AC02 does not apply: the connector serves this site only. Shared criteria: SH-AC01, SH-AC02, SH-AC03, where for this task alone a test that needs a feed entry uses one written by hand to the Atom feed standard instead of a recorded response (owner, 2026-11-27; see below).
 
 ### Decisions and open questions
 
-- Confirmed by the owner on 2026-11-27: the careers page is a source with its own reader; the identifier prefix `careers-` and the service display name "strona kariery"; the terms check first; no filter.
+- Confirmed by the owner on 2026-11-27: the careers page is a source with its own connector; the identifier prefix `careers-` and the service display name "strona kariery"; no filter.
 - Observed on 2026-11-27: the feed had no entry, so no ad of 37signals has ever been seen in it.
 - Confirmed by the owner on 2026-11-27, an exception to SH-AC03 for this task only: the feed is empty on 2026-11-27, so the tests of C3-AC02 and of the company list criteria that need ads use an entry written by hand to the Atom feed standard, not a response recorded from the site. SH-AC03's other condition, that no test contacts the site, still holds. The mapping is checked against the first real entry when one appears.

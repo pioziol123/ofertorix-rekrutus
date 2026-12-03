@@ -4,7 +4,7 @@ Beads epic: `oferty-pracy-amk`. Terms follow the [glossary](../../../GLOSSARY.md
 
 ## Context
 
-On 22 November 2026 the owner gave 89 links to careers pages and job portals. The [research on company career pages](../../research/zrodla-firmowe-ats-2026-11-22.md) opened each one. Almost every company keeps its ads as a list in an external recruitment service (Lever, Ashby, Greenhouse and seventeen others), and that list can be read publicly without an account. A few links lead to job portals with ads of many companies, and nine companies publish ads only on their own careers page.
+On 22 November 2026 the owner gave 89 links to careers pages and job portals. The [research on company career pages](../../research/zrodla-firmowe-ats-2026-11-22.md) opened each one. Almost every company keeps its ads as a list in an external recruitment service (Lever, Ashby, Greenhouse and others; this epic reads nineteen such services), and that list can be read publicly without an account. A few links lead to job portals with ads of many companies, and some companies publish ads only on their own careers page; this epic reads twelve of those pages.
 
 ## Problem
 
@@ -33,7 +33,7 @@ The owner looks for work at specific companies, many of them remote-first, whose
 
 ## Stages
 
-Each task delivers one connector together with the company lists it serves, the job portal remocate, or the reader of one company's own careers page. The first task, `oferty-pracy-amk.1` (Lever), also introduces the shared list of company sources that the later connector tasks extend; every other connector task depends on it. The order of the remaining tasks is open.
+The first task, `oferty-pracy-amk.39`, stops the application from storing a new version of an ad when only the service's original record of it changed, which today happens for most later versions of No Fluff Jobs ads and makes the owner's match assessments stale; every other task depends on it. Each other task delivers one connector together with the company lists it serves, the job portal remocate, or the connector of one company's own careers page. Of those, `oferty-pracy-amk.1` (Lever) comes first and also introduces the shared list of company sources that the later connector tasks extend; every other connector task depends on it. The order of the remaining tasks is open.
 
 ## Risks
 
