@@ -476,7 +476,14 @@ describe('Greenhouse completeness', () => {
   })
 
   it('ends with a connector error on an unexpected shape or status', async () => {
-    for (const body of [[], { meta: { total: 0 } }, { jobs: {} }])
+    for (const body of [
+      [],
+      { meta: { total: 0 } },
+      { jobs: {}, meta: { total: 0 } },
+      { jobs: [] },
+      { jobs: [], meta: {} },
+      { jobs: [], meta: { total: '0' } },
+    ])
       await expect(
         sync(entry('mozilla'), () => Response.json(body)),
       ).rejects.toThrow(

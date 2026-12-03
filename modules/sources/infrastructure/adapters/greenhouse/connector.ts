@@ -81,7 +81,11 @@ export function createGreenhouseConnector(
 
 const unexpectedShape = 'Greenhouse response has an unexpected shape'
 
-/** The body is a JSON object with the array `jobs`. */
+/**
+ * The body is a JSON object with the array `jobs` and a numeric
+ * `meta.total`; anything else is an unexpected shape. The total is not
+ * compared with the posts: completeness follows the shared rule alone.
+ */
 function parseBody(body: Buffer): unknown[] {
   let value: unknown
   try {
@@ -89,11 +93,23 @@ function parseBody(body: Buffer): unknown[] {
   } catch {
     throw new ConnectorError(unexpectedShape)
   }
-  const jobs =
+  const object =
     value && typeof value === 'object' && !Array.isArray(value)
-      ? (value as Record<string, unknown>).jobs
-      : undefined
-  if (!Array.isArray(jobs)) throw new ConnectorError(unexpectedShape)
+      ? (value as Record<string, unknown>)
+      : {}
+  const meta =
+    object.meta &&
+    typeof object.meta === 'object' &&
+    !Array.isArray(object.meta)
+      ? (object.meta as Record<string, unknown>)
+      : {}
+  const jobs = object.jobs
+  if (
+    !Array.isArray(jobs) ||
+    typeof meta.total !== 'number' ||
+    !Number.isFinite(meta.total)
+  )
+    throw new ConnectorError(unexpectedShape)
   return jobs
 }
 
