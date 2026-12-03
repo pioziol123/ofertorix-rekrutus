@@ -5,11 +5,13 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { closePool, setPool, transaction } from '../../lib/db.ts'
 import { readOffer } from '../offers/index.ts'
 import { hash } from './domain/canonical-hash.ts'
+import { changeFingerprint } from './domain/change-fingerprint.ts'
 import {
   toConnectorAd,
   type AdContent,
   type ConnectorAd,
 } from './infrastructure/adapters/connector.ts'
+import { readAdVersionList } from './read-source-ads.ts'
 import { BatchSaveError, saveBatch, type BatchRun } from './save-batch.ts'
 import {
   admitRun,
@@ -146,7 +148,7 @@ integration('batch save in an isolated PostgreSQL schema', () => {
     expect(await observations(run.id)).toEqual(['a', 'b', 'c'])
     for (const key of ['a', 'b', 'c'])
       expect(await revisions(key)).toEqual([
-        { content_hash: hash(ad(key).content), current: true },
+        { content_hash: changeFingerprint(ad(key).content), current: true },
       ])
     expect(await counters(run.id)).toEqual({
       pages: 2,
@@ -175,7 +177,7 @@ integration('batch save in an isolated PostgreSQL schema', () => {
     expect(await observations(php.id)).toEqual(['x'])
     expect(await observations(java.id)).toEqual(['x'])
     expect(await revisions('x')).toEqual([
-      { content_hash: hash(ad('x').content), current: true },
+      { content_hash: changeFingerprint(ad('x').content), current: true },
     ])
 
     const again = await runningRun('php')
@@ -187,8 +189,8 @@ integration('batch save in an isolated PostgreSQL schema', () => {
     })
     expect(await ads()).toHaveLength(1)
     expect(await revisions('x')).toEqual([
-      { content_hash: hash(ad('x').content), current: false },
-      { content_hash: hash(changed.content), current: true },
+      { content_hash: changeFingerprint(ad('x').content), current: false },
+      { content_hash: changeFingerprint(changed.content), current: true },
     ])
   })
 
@@ -288,6 +290,123 @@ integration('batch save in an isolated PostgreSQL schema', () => {
       uniqueAds: 1,
       revisions: 1,
     })
+  })
+
+  /** The ad's revisions, oldest first, with their stored content. */
+  const storedRevisions = async (key: string) =>
+    (
+      await pool.query<{
+        id: string
+        content_hash: string
+        payload: Record<string, unknown>
+        current: boolean
+      }>(
+        `SELECT r.id, r.content_hash, r.payload, r.id=a.current_revision_id AS current
+        FROM source_ad_revisions r JOIN source_ads a ON a.id=r.source_ad_id
+        WHERE a.external_id=$1 ORDER BY r.retrieved_at`,
+        [key],
+      )
+    ).rows
+  /** A later sync of the same scope, after the earlier one finished. */
+  async function laterRun(earlier: BatchRun): Promise<BatchRun> {
+    await finishRun(earlier.id, { status: 'complete', error: null })
+    return runningRun()
+  }
+
+  it('keeps the version when only the original record changed and records the ad as seen (RV-AC01)', async () => {
+    const first = await runningRun()
+    const original = ad('r', { sourceRecord: { id: 'r', daysAgo: 1 } })
+    await saveBatch(first, [original])
+    const second = await laterRun(first)
+    expect(
+      await saveBatch(second, [
+        ad('r', { sourceRecord: { id: 'r', daysAgo: 2 } }),
+      ]),
+    ).toEqual({ newObservations: 1, repeatedObservations: 0, newRevisions: 0 })
+    expect(await observations(second.id)).toEqual(['r'])
+    expect(await counters(second.id)).toEqual({
+      pages: 1,
+      uniqueAds: 1,
+      revisions: 0,
+    })
+    expect(await storedRevisions('r')).toEqual([
+      expect.objectContaining({
+        content_hash: changeFingerprint(original.content),
+        payload: original.content,
+        current: true,
+      }),
+    ])
+  })
+
+  it('adds a version holding the new title and the new original record (RV-AC02)', async () => {
+    const first = await runningRun()
+    const original = ad('r', { sourceRecord: { id: 'r', daysAgo: 1 } })
+    await saveBatch(first, [original])
+    const second = await laterRun(first)
+    const changed = ad('r', {
+      title: 'Changed title',
+      sourceRecord: { id: 'r', daysAgo: 2, title: 'Changed title' },
+    })
+    expect(await saveBatch(second, [changed])).toEqual({
+      newObservations: 1,
+      repeatedObservations: 0,
+      newRevisions: 1,
+    })
+    expect(await counters(second.id)).toMatchObject({ revisions: 1 })
+    expect(await storedRevisions('r')).toEqual([
+      expect.objectContaining({ payload: original.content, current: false }),
+      expect.objectContaining({
+        content_hash: changeFingerprint(changed.content),
+        payload: changed.content,
+        current: true,
+      }),
+    ])
+  })
+
+  it('keeps stored versions that differ only in the original record (RV-AC04)', async () => {
+    // Two versions stored before the change fingerprint: each hash covers
+    // the original record.
+    const first = await runningRun()
+    const older = ad('r', { sourceRecord: { id: 'r', daysAgo: 1 } })
+    await saveBatch(first, [older])
+    const [stored] = await storedRevisions('r')
+    await pool.query(
+      `UPDATE source_ad_revisions SET content_hash=$2, retrieved_at=now()-interval '2 days' WHERE id=$1`,
+      [stored!.id, hash(older.content)],
+    )
+    const newer = ad('r', { sourceRecord: { id: 'r', daysAgo: 2 } })
+    const newerId = randomUUID()
+    await pool.query(
+      `INSERT INTO source_ad_revisions(id,source_ad_id,content_hash,payload,retrieved_at)
+      VALUES ($1,$2,$3,$4,now()-interval '1 day')`,
+      [newerId, await adId('r'), hash(newer.content), newer.content],
+    )
+    await pool.query(
+      'UPDATE source_ads SET current_revision_id=$2 WHERE external_id=$1',
+      ['r', newerId],
+    )
+    const versionsBefore = await readAdVersionList(await adId('r'))
+    expect(versionsBefore).toHaveLength(2)
+
+    const second = await laterRun(first)
+    expect(
+      await saveBatch(second, [
+        ad('r', { sourceRecord: { id: 'r', daysAgo: 3 } }),
+      ]),
+    ).toMatchObject({ newRevisions: 0 })
+    expect(await readAdVersionList(await adId('r'))).toEqual(versionsBefore)
+    expect(await storedRevisions('r')).toEqual([
+      expect.objectContaining({
+        content_hash: hash(older.content),
+        payload: older.content,
+        current: false,
+      }),
+      expect.objectContaining({
+        content_hash: changeFingerprint(newer.content),
+        payload: newer.content,
+        current: true,
+      }),
+    ])
   })
 
   it('becomes part of a running transaction and rolls back with it', async () => {

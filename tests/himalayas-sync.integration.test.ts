@@ -22,6 +22,8 @@ import {
 // ASSUMPTION(oferty-pracy-0mq.12/ASM-1): a test reaches a module's internals.
 import { hash } from '../modules/sources/infrastructure/adapters/solid-jobs/api.ts'
 // ASSUMPTION(oferty-pracy-0mq.12/ASM-1): a test reaches a module's internals.
+import { changeFingerprint } from '../modules/sources/domain/change-fingerprint.ts'
+// ASSUMPTION(oferty-pracy-0mq.12/ASM-1): a test reaches a module's internals.
 import { readOffers } from '../modules/offers/read-offers.ts'
 import { requestSync } from '../modules/sources/index.ts'
 // ASSUMPTION(oferty-pracy-0mq.12/ASM-1): a test reaches a module's internals.
@@ -170,17 +172,21 @@ integration(
           await pool.query(
             'SELECT a.external_id,a.url,a.valid_to,r.content_hash,r.payload FROM source_ads a JOIN source_ad_revisions r ON r.id=a.current_revision_id ORDER BY a.external_id',
           )
-        ).rows.map(({ payload, valid_to, ...row }) => {
-          // The stored content is the content the hash was computed from.
-          expect(hash(payload)).toBe(row.content_hash)
-          return { ...row, valid_to: valid_to?.toISOString() ?? null }
+        ).rows.map(({ payload, valid_to, content_hash, ...row }) => {
+          // The stored hash is the change fingerprint of the stored content.
+          expect(content_hash).toBe(changeFingerprint(payload))
+          return {
+            ...row,
+            valid_to: valid_to?.toISOString() ?? null,
+            payload_hash: hash(payload),
+          }
         }),
       ).toEqual([
         {
           external_id: 'https://himalayas.app/companies/acme/jobs/pinned',
           url: 'https://himalayas.app/companies/acme/jobs/pinned?ref=api%2Bfeed',
           valid_to: '2027-01-15T08:00:00.000Z',
-          content_hash:
+          payload_hash:
             'd1a100ef1f4457880c11826b7dbd71d1619ea68df82b0c02ebbc7e5db27f51d7',
         },
       ])

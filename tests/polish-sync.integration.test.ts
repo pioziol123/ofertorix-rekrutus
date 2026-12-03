@@ -33,6 +33,8 @@ import {
 } from './sync-run.fixtures.ts'
 // ASSUMPTION(oferty-pracy-0mq.12/ASM-1): a test reaches a module's internals.
 import { hash } from '../modules/sources/infrastructure/adapters/solid-jobs/api.ts'
+// ASSUMPTION(oferty-pracy-0mq.12/ASM-1): a test reaches a module's internals.
+import { changeFingerprint } from '../modules/sources/domain/change-fingerprint.ts'
 import { nfjAliasRecord } from './fixtures/polish/json-record.ts'
 import { query, record, result } from './fixtures/polish/result.ts'
 import { polishWith } from './source-connectors.fixtures.ts'
@@ -133,7 +135,7 @@ integration('Polish sources in isolated PostgreSQL schemas', () => {
     ])
   })
   it.each(polishSources)(
-    'persists raw %s fields and idempotently records content changes',
+    'persists raw %s fields and records no version for a change only in them (RV-R01)',
     async (source) => {
       const q = query(source)
       expect(await run(q)).toMatchObject({
@@ -148,8 +150,9 @@ integration('Polish sources in isolated PostgreSQL schemas', () => {
       })
       const changed = record(source)
       changed.detail.futureField = { changed: true }
-      expect(await run(q, [changed])).toMatchObject({ revisions: 1 })
-      expect(await run(q)).toMatchObject({ revisions: 1 })
+      // A change only in the original record is not a change of the ad.
+      expect(await run(q, [changed])).toMatchObject({ seen: 1, revisions: 0 })
+      expect(await run(q)).toMatchObject({ seen: 1, revisions: 0 })
       const stored = (await pool.query('SELECT * FROM source_ads')).rows
       expect(stored).toHaveLength(1)
       expect(stored[0]).toMatchObject({
@@ -165,7 +168,7 @@ integration('Polish sources in isolated PostgreSQL schemas', () => {
       })
       expect(
         (await pool.query('SELECT * FROM source_ad_revisions')).rows,
-      ).toHaveLength(3)
+      ).toHaveLength(1)
       const offers = await readOffers()
       expect(offers[0]).toMatchObject({
         source: polishCatalog[source].name,
@@ -213,19 +216,23 @@ integration('Polish sources in isolated PostgreSQL schemas', () => {
     ],
   ] as const)(
     'stores %s ads with the identifiers, links, expiry, hashes and content from before connectors',
-    async (source, external_id, url, valid_to, content_hash) => {
+    async (source, external_id, url, valid_to, payload_hash) => {
       expect((await run(query(source))).status).toBe('complete')
       expect(
         (
           await pool.query(
             'SELECT a.external_id,a.url,a.valid_to,r.content_hash,r.payload FROM source_ads a JOIN source_ad_revisions r ON r.id=a.current_revision_id ORDER BY a.external_id',
           )
-        ).rows.map(({ payload, valid_to, ...row }) => {
-          // The stored content is the content the hash was computed from.
-          expect(hash(payload)).toBe(row.content_hash)
-          return { ...row, valid_to: valid_to?.toISOString() ?? null }
+        ).rows.map(({ payload, valid_to, content_hash, ...row }) => {
+          // The stored hash is the change fingerprint of the stored content.
+          expect(content_hash).toBe(changeFingerprint(payload))
+          return {
+            ...row,
+            valid_to: valid_to?.toISOString() ?? null,
+            payload_hash: hash(payload),
+          }
         }),
-      ).toEqual([{ external_id, url, valid_to, content_hash }])
+      ).toEqual([{ external_id, url, valid_to, payload_hash }])
     },
   )
   // ASM-2: since 0mq.5 the page counter counts saved batches, one per
@@ -248,10 +255,11 @@ integration('Polish sources in isolated PostgreSQL schemas', () => {
       seen: 1,
       revisions: 1,
     })
+    // The aliases differ only in the original record (RV-R01).
     expect(await run(q, [region])).toMatchObject({
       status: 'complete',
       seen: 1,
-      revisions: 1,
+      revisions: 0,
     })
     const stored = (await pool.query('SELECT external_id,url FROM source_ads'))
       .rows
@@ -263,7 +271,7 @@ integration('Polish sources in isolated PostgreSQL schemas', () => {
     ])
     expect(
       (await pool.query('SELECT * FROM source_ad_revisions')).rows,
-    ).toHaveLength(2)
+    ).toHaveLength(1)
   })
   it('retains old availability after partial and complete empty filtered searches', async () => {
     await run()

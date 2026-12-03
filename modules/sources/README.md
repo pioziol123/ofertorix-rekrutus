@@ -32,7 +32,7 @@ A connector fetches the ads of sources built the same way, so one connector may 
 
 An ad is recognised by its source and the ID given to it in that source. Fetching the same ad again, also in a different search scope, updates the existing record.
 
-When an ad's content changes, the module keeps the new version without deleting the previous ones. Fetching identical content again does not create another version. This way the history shows changes to the publication, not just the fetch frequency.
+When an ad's content changes, the module keeps the new version without deleting the previous ones. Fetching identical content again does not create another version, and neither does content that differs only in the service's original record, the ad exactly as the service gave it ([RV](../../docs/specs/amk-zrodla-firmowe/requirements.md#rv)): the version keeps the record it was stored with, and each new version keeps the record it came with. Versions stored before this rule stay in the history as they are; the first fetch of such an ad brings the stored fingerprint of its current version to the rule instead of adding a version. This way the history shows changes to the publication, not just the fetch frequency.
 
 Regardless of content changes, an **observation** is recorded: the information that a specific ad was found in a given run. An ad can therefore be observed again without a new version being created. Observations later make it possible to establish which known ads appeared in the sync results.
 

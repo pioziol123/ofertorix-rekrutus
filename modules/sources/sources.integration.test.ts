@@ -24,6 +24,7 @@ import {
   requestSync,
   syncJob,
 } from './index.ts'
+import { changeFingerprint } from './domain/change-fingerprint.ts'
 import type { ConnectorProvider } from './infrastructure/adapters/connector-registry.ts'
 import {
   source,
@@ -340,17 +341,21 @@ integration('source ingestion in isolated PostgreSQL schemas', () => {
         await pool.query(
           'SELECT a.external_id,a.url,a.valid_to,r.content_hash,r.payload FROM source_ads a JOIN source_ad_revisions r ON r.id=a.current_revision_id ORDER BY a.external_id',
         )
-      ).rows.map(({ payload, valid_to, ...row }) => {
-        // The stored content is the content the hash was computed from.
-        expect(hash(payload)).toBe(row.content_hash)
-        return { ...row, valid_to: valid_to?.toISOString() ?? null }
+      ).rows.map(({ payload, valid_to, content_hash, ...row }) => {
+        // The stored hash is the change fingerprint of the stored content.
+        expect(content_hash).toBe(changeFingerprint(payload))
+        return {
+          ...row,
+          valid_to: valid_to?.toISOString() ?? null,
+          payload_hash: hash(payload),
+        }
       }),
     ).toEqual([
       {
         external_id: 'pinned',
         url: 'https://solid.jobs/offer/pinned',
         valid_to: '2027-01-31T23:59:59.000Z',
-        content_hash:
+        payload_hash:
           '9bc31069b6c2c759fb30a4816ee1529d9f71d9978ff478ddaa815198df2f7f9e',
       },
     ])

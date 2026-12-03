@@ -18,24 +18,59 @@ export type ObservedAd = {
 /**
  * Inserts or updates the ad identified by source and external id as observed
  * now in the scope: available, with the observed URL and expiry. Returns the
- * ad id and the content hash of its current revision, read after the row
- * lock, so a concurrent save of the same ad sees the other's revision.
+ * ad id and the id and content hash of its current revision, read after the
+ * row lock, so a concurrent save of the same ad sees the other's revision.
  */
-export async function upsertObservedAd(
-  ad: ObservedAd,
-): Promise<{ id: string; currentContentHash: string | null }> {
-  const result = await db().query<{ id: string; content_hash: string | null }>(
+export async function upsertObservedAd(ad: ObservedAd): Promise<{
+  id: string
+  currentRevisionId: string | null
+  currentContentHash: string | null
+}> {
+  const result = await db().query<{
+    id: string
+    current_revision_id: string | null
+    content_hash: string | null
+  }>(
     `WITH upsert AS (
       INSERT INTO source_ads(id,source,external_id,url,last_seen_scope_id,valid_to)
       VALUES ($1,$2,$3,$4,$5,$6)
       ON CONFLICT(source,external_id) DO UPDATE SET url=EXCLUDED.url,last_seen_at=now(),
         last_seen_scope_id=EXCLUDED.last_seen_scope_id,availability='available',valid_to=EXCLUDED.valid_to
       RETURNING id,current_revision_id
-    ) SELECT upsert.id,r.content_hash FROM upsert LEFT JOIN source_ad_revisions r ON r.id=upsert.current_revision_id`,
+    ) SELECT upsert.id,upsert.current_revision_id,r.content_hash FROM upsert LEFT JOIN source_ad_revisions r ON r.id=upsert.current_revision_id`,
     [randomUUID(), ad.source, ad.externalId, ad.url, ad.scopeId, ad.validTo],
   )
   const row = result.rows[0]!
-  return { id: row.id, currentContentHash: row.content_hash }
+  return {
+    id: row.id,
+    currentRevisionId: row.current_revision_id,
+    currentContentHash: row.content_hash,
+  }
+}
+
+/** The stored content of a revision. */
+export async function readRevisionPayload(
+  revisionId: string,
+): Promise<Record<string, unknown>> {
+  const result = await db().query<{ payload: Record<string, unknown> }>(
+    'SELECT payload FROM source_ad_revisions WHERE id=$1',
+    [revisionId],
+  )
+  return result.rows[0]!.payload
+}
+
+/**
+ * Replaces the content hash of a revision and leaves its content as it is:
+ * brings a revision stored before the change fingerprint (RV) to it.
+ */
+export async function replaceRevisionContentHash(
+  revisionId: string,
+  contentHash: string,
+): Promise<void> {
+  await db().query(
+    'UPDATE source_ad_revisions SET content_hash=$2 WHERE id=$1',
+    [revisionId, contentHash],
+  )
 }
 
 /** Records that the run saw the ad; false when it had already seen it. */

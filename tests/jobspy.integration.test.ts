@@ -24,6 +24,8 @@ import {
 // ASSUMPTION(oferty-pracy-0mq.12/ASM-1): a test reaches a module's internals.
 import { hash } from '../modules/sources/infrastructure/adapters/solid-jobs/api.ts'
 // ASSUMPTION(oferty-pracy-0mq.12/ASM-1): a test reaches a module's internals.
+import { changeFingerprint } from '../modules/sources/domain/change-fingerprint.ts'
+// ASSUMPTION(oferty-pracy-0mq.12/ASM-1): a test reaches a module's internals.
 import { readOffers } from '../modules/offers/read-offers.ts'
 import { job, result, sourceResult } from './fixtures/jobspy/result.ts'
 import { jobspyWith, solidJobsWith } from './source-connectors.fixtures.ts'
@@ -180,17 +182,21 @@ integration('offline JobSpy persistence and real queue requests', () => {
         await pool.query(
           'SELECT a.external_id,a.url,a.valid_to,r.content_hash,r.payload FROM source_ads a JOIN source_ad_revisions r ON r.id=a.current_revision_id ORDER BY a.external_id',
         )
-      ).rows.map(({ payload, valid_to, ...row }) => {
-        // The stored content is the content the hash was computed from.
-        expect(hash(payload)).toBe(row.content_hash)
-        return { ...row, valid_to: valid_to?.toISOString() ?? null }
+      ).rows.map(({ payload, valid_to, content_hash, ...row }) => {
+        // The stored hash is the change fingerprint of the stored content.
+        expect(content_hash).toBe(changeFingerprint(payload))
+        return {
+          ...row,
+          valid_to: valid_to?.toISOString() ?? null,
+          payload_hash: hash(payload),
+        }
       }),
     ).toEqual([
       {
         external_id: 'ab123',
         url: 'https://pl.indeed.com/viewjob?jk=ab123',
         valid_to: null,
-        content_hash:
+        payload_hash:
           'ec649f38b03cdf598c90c2d231c0fe4fbbd8ff6a1d428be9674cfa18e08624fa',
       },
     ])

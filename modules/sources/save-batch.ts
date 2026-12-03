@@ -1,9 +1,11 @@
 import { transaction } from '../../lib/db.ts'
-import { hash } from './domain/canonical-hash.ts'
+import { changeFingerprint } from './domain/change-fingerprint.ts'
 import type { ConnectorAd } from './infrastructure/adapters/connector.ts'
 import {
   addCurrentRevision,
   insertObservation,
+  readRevisionPayload,
+  replaceRevisionContentHash,
   upsertObservedAd,
 } from './infrastructure/persistence/source-ads.ts'
 import { addBatchToRunCounters } from './infrastructure/persistence/sync-runs.ts'
@@ -30,8 +32,10 @@ export class BatchSaveError extends Error {
 /**
  * Saves one batch of a run's ads: each ad is upserted as observed and
  * available with the source's expiry, the run's observation is recorded and
- * changed content becomes a new current revision. Ads outside the batch keep
- * their availability (F2-12). Repeated ads do not stop the save (F2-03).
+ * changed content becomes a new current revision. Content that differs only
+ * in the service's original record has not changed (RV-R01, RV-R02). Ads
+ * outside the batch keep their availability (F2-12). Repeated ads do not
+ * stop the save (F2-03).
  *
  * The whole batch, with the run's counters, is one transaction: on its own a
  * transaction per batch, inside a running transaction a part of it. Any
@@ -59,11 +63,25 @@ export async function saveBatch(
         if (await insertObservation(run.id, stored.id))
           summary.newObservations++
         else summary.repeatedObservations++
-        const contentHash = hash(ad.content)
-        if (contentHash !== stored.currentContentHash) {
-          await addCurrentRevision(stored.id, contentHash, ad.content)
-          summary.newRevisions++
+        const fingerprint = changeFingerprint(ad.content)
+        if (fingerprint === stored.currentContentHash) continue
+        // A revision stored before the change fingerprint has a hash that
+        // covers the original record; with otherwise equal content it is
+        // brought to the fingerprint instead of getting a successor (RV-R03).
+        if (
+          stored.currentRevisionId !== null &&
+          changeFingerprint(
+            await readRevisionPayload(stored.currentRevisionId),
+          ) === fingerprint
+        ) {
+          await replaceRevisionContentHash(
+            stored.currentRevisionId,
+            fingerprint,
+          )
+          continue
         }
+        await addCurrentRevision(stored.id, fingerprint, ad.content)
+        summary.newRevisions++
       }
       await addBatchToRunCounters(run.id, {
         uniqueAds: summary.newObservations,
