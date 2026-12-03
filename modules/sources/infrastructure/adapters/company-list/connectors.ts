@@ -3,6 +3,7 @@ import {
   type CompanySource,
 } from '../../../domain/company-sources.ts'
 import { createAshbyConnector } from '../ashby/connector.ts'
+import { createBambooHrConnector } from '../bamboohr/connector.ts'
 import type { SourceConnector } from '../connector.ts'
 import { createGreenhouseConnector } from '../greenhouse/connector.ts'
 import { createLeverConnector } from '../lever/connector.ts'
@@ -24,6 +25,8 @@ export function createCompanyListConnectors(
         return createAshbyConnector(entry, transport)
       case 'greenhouse':
         return createGreenhouseConnector(entry, transport)
+      case 'bamboohr':
+        return createBambooHrConnector(entry, transport)
     }
   })
 }

@@ -1,0 +1,65 @@
+{
+  "list": {
+    "meta": {
+      "totalCount": 1
+    },
+    "result": [
+      {
+        "id": "338",
+        "jobOpeningName": "Student Success Advisor - Florence",
+        "departmentId": "18779",
+        "departmentLabel": "Student Success",
+        "employmentStatusLabel": "Temporary Employee",
+        "employmentType": null,
+        "location": {
+          "city": "Firenze",
+          "state": "FI"
+        },
+        "atsLocation": {
+          "country": null,
+          "state": null,
+          "province": null,
+          "city": null
+        },
+        "isRemote": null,
+        "locationType": "0"
+      }
+    ]
+  },
+  "details": {
+    "338": {
+      "meta": {},
+      "result": {
+        "jobOpening": {
+          "jobOpeningShareUrl": "https://verto.bamboohr.com/careers/338",
+          "jobOpeningName": "Student Success Advisor - Florence",
+          "jobOpeningStatus": "Open",
+          "jobCategoryId": null,
+          "departmentId": "18779",
+          "departmentLabel": "Student Success",
+          "employmentStatusLabel": "Temporary Employee",
+          "employmentType": null,
+          "location": {
+            "city": "Firenze",
+            "state": "FI",
+            "postalCode": "50123",
+            "addressCountry": "Italy"
+          },
+          "atsLocation": {
+            "country": null,
+            "countryId": null,
+            "state": null,
+            "city": null
+          },
+          "description": "<p><span style=\"font-size: 18pt; font-weight: bold\">🌍 Student Success Advisor - Florence, Temporary</span></p>\n<p><span style=\"font-size: 10pt\">📍 On-site - Florence | Verto Education</span><span style=\"font-size: 10pt\"><br></span><span style=\"font-size: 10pt\">🔗 Learn more about us:</span><a href=\"https://vertoeducation.org/\" target=\"_blank\" rel=\"noopener noreferrer\"><br><span style=\"font-size: 10pt\">https://vertoeducation.org</span></a></p>\n<p><br></p>\n<p><span style=\"font-size: 12pt; font-weight: bold\">🌍 About Verto</span></p>\n<p><span style=\"font-size: 10pt\">Verto is on a mission to provide the best possible start to college. We make travel and experiential education a core part of the first year, enabling students to begin their academic journey overseas before transferring to one of 70+ partner universities in the United States.</span></p>\n<p><br></p>\n<p><span style=\"font-size: 10pt\">We are building a more accessible, more impactful model of higher education. We are a fast-growing, mission-driven organisation creating transformational global experiences.</span><span style=\"font-size: 12pt; font-weight: bold\"><br></span><span style=\"font-size: 12pt; font-weight: bold\"><br></span><span style=\"font-size: 12pt; font-weight: bold\">✨ About the Role</span></p>",
+          "compensation": null,
+          "datePosted": "2026-04-22",
+          "minimumExperience": "Entry-level",
+          "locationType": "0",
+          "seekPromoted": false,
+          "aiProcessingDisclosureEnabled": false
+        }
+      }
+    }
+  }
+}

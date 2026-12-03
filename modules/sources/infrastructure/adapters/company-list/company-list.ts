@@ -53,6 +53,11 @@ export type CompanyListTally = {
    * duplicate.
    */
   take(ads: readonly AdContent[]): ConnectorAd[]
+  /**
+   * Whether `take` would store an ad that has no identifier repeated:
+   * it is a job ad and has an identifier and a title. Counts nothing.
+   */
+  admits(ad: AdContent): boolean
   /** Counts one separate read of an ad that failed. */
   readFailed(): void
   /** The outcome once the whole list was read. */
@@ -87,18 +92,27 @@ export function createCompanyListTally(options: {
     skipped: 0,
     failed: 0,
   }
+  /**
+   * An entry that is not a job ad is skipped before the completeness check,
+   * whatever else it lacks; then one without an identifier or a title is
+   * rejected.
+   */
+  const verdict = (ad: AdContent): 'skipped' | 'rejected' | 'valid' => {
+    const id = ad.jobOfferKey.trim()
+    const title = typeof ad.title === 'string' ? ad.title.trim() : ''
+    if (title && (isNotJobAdTitle(title) || options.isNotJobAd?.(ad)))
+      return 'skipped'
+    return id && title ? 'valid' : 'rejected'
+  }
   return {
     take(ads) {
       const kept: ConnectorAd[] = []
       for (const ad of ads) {
         counts.received++
         const id = ad.jobOfferKey.trim()
-        const title = typeof ad.title === 'string' ? ad.title.trim() : ''
-        // An entry that is not a job ad is skipped before the completeness
-        // check, whatever else it lacks.
-        if (title && (isNotJobAdTitle(title) || options.isNotJobAd?.(ad)))
-          counts.skipped++
-        else if (!id || !title) counts.rejected++
+        const outcome = verdict(ad)
+        if (outcome === 'skipped') counts.skipped++
+        else if (outcome === 'rejected') counts.rejected++
         else if (ids.has(id)) counts.duplicated++
         else {
           ids.add(id)
@@ -107,6 +121,9 @@ export function createCompanyListTally(options: {
         }
       }
       return kept
+    },
+    admits(ad) {
+      return verdict(ad) === 'valid'
     },
     readFailed() {
       counts.failed++
@@ -165,4 +182,37 @@ export async function readAdsOneByOne<T>(
     if (batch.length >= batchSize) await handOver()
   }
   await handOver()
+}
+
+/**
+ * Reads the content of each ad of a list one at a time, for services whose
+ * list gives an ad's identifier and title but its content only in a separate
+ * read (company list connectors, part 4). Only an ad the tally admits is
+ * read, once per identifier; any other entry of the list (not a job ad,
+ * without an identifier or a title, or repeating an identifier listed
+ * before) is handed to the tally as listed, which skips or rejects it. A
+ * read that fails skips its ad and counts as failed.
+ */
+export async function readListedAdsOneByOne(
+  listed: readonly AdContent[],
+  read: (ad: AdContent, signal: AbortSignal) => Promise<AdContent>,
+  tally: CompanyListTally,
+  onBatch: BatchReceiver,
+  signal: AbortSignal,
+  batchSize?: number,
+): Promise<void> {
+  const reading = new Set<string>()
+  await readAdsOneByOne(
+    listed,
+    async (ad, signal) => {
+      const id = ad.jobOfferKey.trim()
+      if (!tally.admits(ad) || reading.has(id)) return ad
+      reading.add(id)
+      return read(ad, signal)
+    },
+    tally,
+    onBatch,
+    signal,
+    batchSize,
+  )
 }

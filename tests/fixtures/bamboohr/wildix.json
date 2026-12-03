@@ -1,0 +1,65 @@
+{
+  "list": {
+    "meta": {
+      "totalCount": 1
+    },
+    "result": [
+      {
+        "id": "367",
+        "jobOpeningName": "Business Development Representative (retail) - USA, Remote",
+        "departmentId": "19726",
+        "departmentLabel": "x-hoppers",
+        "employmentStatusLabel": "EOR - Remote.com",
+        "employmentType": null,
+        "location": {
+          "city": null,
+          "state": null
+        },
+        "atsLocation": {
+          "country": "United States",
+          "state": "Illinois",
+          "province": null,
+          "city": "Chicago"
+        },
+        "isRemote": null,
+        "locationType": "1"
+      }
+    ]
+  },
+  "details": {
+    "367": {
+      "meta": {},
+      "result": {
+        "jobOpening": {
+          "jobOpeningShareUrl": "https://wildix.bamboohr.com/careers/367",
+          "jobOpeningName": "Business Development Representative (retail) - USA, Remote",
+          "jobOpeningStatus": "Open",
+          "jobCategoryId": null,
+          "departmentId": "19726",
+          "departmentLabel": "x-hoppers",
+          "employmentStatusLabel": "EOR - Remote.com",
+          "employmentType": null,
+          "location": {
+            "city": null,
+            "state": null,
+            "postalCode": null,
+            "addressCountry": null
+          },
+          "atsLocation": {
+            "country": "United States",
+            "countryId": "1",
+            "state": "Illinois",
+            "city": "Chicago"
+          },
+          "description": "<p><span style=\"color: rgb(0, 0, 0); font-family: Inter, sans-serif; font-size: 18pt\">Hello! ✨</span></p>\n<p><br></p>\n<p><span style=\"color: rgb(0, 0, 0); font-family: Inter, sans-serif; font-size: 12pt\">We're x-hoppers, and we believe connected teams create better stores. Built for retail and powered by Wildix, our AI-driven platform helps store associates <span style=\"font-weight: bold\">connect, train faster and serve smarter</span>, so they can deliver the kind of in-store experience today's customers actually expect.</span></p>\n<p><br></p>\n<p><span style=\"color: rgb(0, 0, 0); font-family: Inter, sans-serif; font-size: 12pt; font-weight: bold\">About Us…</span></p>\n<p><span style=\"color: rgb(0, 0, 0); font-family: Inter, sans-serif; font-size: 12pt\">x-hoppers is on a mission to bring the communications revolution to the shop floor. Whether it's finding a product, answering a customer's question, getting a new hire up to speed or stopping shrink in its tracks, we put the right information in the right hands, at the right time.</span></p>",
+          "compensation": null,
+          "datePosted": "2026-10-30",
+          "minimumExperience": "Experienced",
+          "locationType": "1",
+          "seekPromoted": false,
+          "aiProcessingDisclosureEnabled": false
+        }
+      }
+    }
+  }
+}

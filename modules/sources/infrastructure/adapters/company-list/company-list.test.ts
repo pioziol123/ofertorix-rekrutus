@@ -9,6 +9,7 @@ import {
   createCompanyListTally,
   emptyFilterReason,
   readAdsOneByOne,
+  readListedAdsOneByOne,
 } from './company-list.ts'
 
 const ad = (id: string, title: unknown = `Engineer ${id}`): AdContent => ({
@@ -130,5 +131,74 @@ describe('reading ads one at a time', () => {
       ),
     ).rejects.toThrow(ConnectorAbortedError)
     expect(onBatch).not.toHaveBeenCalled()
+  })
+})
+
+describe('reading the listed ads one at a time', () => {
+  it('reads only the ads the tally admits, once per identifier, and hands the other entries to the tally as listed', async () => {
+    const tally = createCompanyListTally({ filtered: false })
+    const read = vi.fn(async (listed: AdContent) => ({
+      ...listed,
+      description: `read ${listed.jobOfferKey}`,
+    }))
+    const stored: ConnectorAd[] = []
+    await readListedAdsOneByOne(
+      [
+        ad('a'),
+        ad('b', 'Open application'),
+        ad('', 'Engineer'),
+        ad('c', null),
+        ad('a'),
+        ad('d'),
+      ],
+      read,
+      tally,
+      async (batch) => {
+        stored.push(...batch)
+      },
+      new AbortController().signal,
+    )
+    expect(read.mock.calls.map(([listed]) => listed.jobOfferKey)).toEqual([
+      'a',
+      'd',
+    ])
+    expect(stored.map((x) => [x.externalId, x.content.description])).toEqual([
+      ['a', 'read a'],
+      ['d', 'read d'],
+    ])
+    expect(tally.result()).toMatchObject({
+      complete: false,
+      diagnostics: {
+        received: 6,
+        stored: 2,
+        skipped: 1,
+        rejected: 2,
+        duplicated: 1,
+        failed: 0,
+      },
+    })
+  })
+
+  it('skips an ad whose read fails and reports the list incomplete', async () => {
+    const tally = createCompanyListTally({ filtered: false })
+    const stored: ConnectorAd[] = []
+    await readListedAdsOneByOne(
+      [ad('a'), ad('b')],
+      async (listed) => {
+        if (listed.jobOfferKey === 'a') throw new ConnectorError('gone')
+        return listed
+      },
+      tally,
+      async (batch) => {
+        stored.push(...batch)
+      },
+      new AbortController().signal,
+    )
+    expect(stored.map((x) => x.externalId)).toEqual(['b'])
+    expect(tally.result()).toMatchObject({
+      complete: false,
+      reason: expect.stringContaining('1 failed to read'),
+      diagnostics: { failed: 1, stored: 1 },
+    })
   })
 })

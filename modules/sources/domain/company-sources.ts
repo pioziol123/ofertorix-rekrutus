@@ -21,6 +21,7 @@ export const companyListServices = {
   lever: { name: 'Lever' },
   ashby: { name: 'Ashby' },
   greenhouse: { name: 'Greenhouse' },
+  bamboohr: { name: 'BambooHR' },
 } as const
 
 export type CompanyListService = keyof typeof companyListServices
@@ -52,8 +53,18 @@ export type AshbyCompanySource = Entry & { service: 'ashby' }
  */
 export type GreenhouseCompanySource = Entry & { service: 'greenhouse' }
 
+/**
+ * A company list on BambooHR (BH-R01). `company` is the company's
+ * identifier, the first label of its own address `<company>.bamboohr.com`,
+ * on which its list is read.
+ */
+export type BambooHrCompanySource = Entry & { service: 'bamboohr' }
+
 export type CompanySource =
-  LeverCompanySource | AshbyCompanySource | GreenhouseCompanySource
+  | LeverCompanySource
+  | AshbyCompanySource
+  | GreenhouseCompanySource
+  | BambooHrCompanySource
 
 /**
  * The source id `<service>-<company identifier>`, e.g. `lever-1inch`. Ashby

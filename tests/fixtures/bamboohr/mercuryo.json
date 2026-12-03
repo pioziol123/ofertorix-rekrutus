@@ -1,0 +1,65 @@
+{
+  "list": {
+    "meta": {
+      "totalCount": 1
+    },
+    "result": [
+      {
+        "id": "465",
+        "jobOpeningName": "Associate Counsel, US",
+        "departmentId": "18441",
+        "departmentLabel": "Legal Department",
+        "employmentStatusLabel": "Full-Time LC",
+        "employmentType": null,
+        "location": {
+          "city": null,
+          "state": null
+        },
+        "atsLocation": {
+          "country": "United States",
+          "state": null,
+          "province": null,
+          "city": null
+        },
+        "isRemote": null,
+        "locationType": "1"
+      }
+    ]
+  },
+  "details": {
+    "465": {
+      "meta": {},
+      "result": {
+        "jobOpening": {
+          "jobOpeningShareUrl": "https://Mercuryo.bamboohr.com/careers/465",
+          "jobOpeningName": "Associate Counsel, US",
+          "jobOpeningStatus": "Open",
+          "jobCategoryId": null,
+          "departmentId": "18441",
+          "departmentLabel": "Legal Department",
+          "employmentStatusLabel": "Full-Time LC",
+          "employmentType": null,
+          "location": {
+            "city": null,
+            "state": null,
+            "postalCode": null,
+            "addressCountry": null
+          },
+          "atsLocation": {
+            "country": "United States",
+            "countryId": "1",
+            "state": null,
+            "city": null
+          },
+          "description": "<p>Hi! We're<span> </span><span style=\"font-weight: bold\">Mercuryo</span>, and we’re on a mission to redefine finance by blending the best of traditional banking with the power of decentralized finance (DeFi). We believe everyone deserves seamless access to Web3 and traditional financial services, so we're building the platform that makes it real: one that simplifies crypto and integrates it into the broader financial ecosystem.</p>\n<p><br></p>\n<p>Since launching in 2018, we've grown into a recognized force in the industry, named one of Europe's Fastest-Growing Startups 2025 by Sifted and awarded Best Crypto On-Ramp &amp; Payments Solution 2025 by Cryptonomist. We've partnered with leading brands including Visa, Mastercard, MetaMask, Trust Wallet, Ledger, and Jupiter, powering over 200 products and collaborating directly with major ecosystems like Solana, Consensys, and BNB Chain.</p>\n<p><br></p>\n<p><span style=\"font-weight: bold\">Why Mercuryo?</span></p>\n<p><span style=\"font-weight: bold\">Industry Impact</span></p>",
+          "compensation": null,
+          "datePosted": "2026-12-03",
+          "minimumExperience": null,
+          "locationType": "1",
+          "seekPromoted": false,
+          "aiProcessingDisclosureEnabled": false
+        }
+      }
+    }
+  }
+}

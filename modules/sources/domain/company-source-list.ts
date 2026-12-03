@@ -1,5 +1,6 @@
 import type {
   AshbyCompanySource,
+  BambooHrCompanySource,
   CompanySource,
   GreenhouseCompanySource,
   LeverCompanySource,
@@ -7,7 +8,7 @@ import type {
 
 /**
  * The entries of the list of company sources (CL-R01, L1-R01, AS-R01,
- * GH-R01). Adding a company on a service with a connector is a new entry here and needs no
+ * GH-R01, BH-R01). Adding a company on a service with a connector is a new entry here and needs no
  * other change; a withdrawn company is disabled, not removed (CL-R12).
  */
 const lever = (
@@ -35,6 +36,16 @@ const greenhouse = (
 ): GreenhouseCompanySource => ({
   service: 'greenhouse',
   company: board,
+  companyName,
+  enabled: true,
+})
+
+const bamboohr = (
+  company: string,
+  companyName: string,
+): BambooHrCompanySource => ({
+  service: 'bamboohr',
+  company,
   companyName,
   enabled: true,
 })
@@ -178,4 +189,11 @@ export const companySources: readonly CompanySource[] = [
   greenhouse('sesolabor', 'Seso'),
   greenhouse('omenai', 'Omen AI'),
   greenhouse('vivodyne', 'Vivodyne'),
+  bamboohr('chainstack', 'Chainstack'),
+  bamboohr('mercuryo', 'Mercuryo'),
+  bamboohr('toyou', 'ToYou'),
+  bamboohr('prezi', 'Prezi'),
+  bamboohr('wildix', 'Wildix'),
+  bamboohr('appewa', 'Appewa'),
+  bamboohr('verto', 'Verto'),
 ]

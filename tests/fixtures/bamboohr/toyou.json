@@ -1,0 +1,173 @@
+{
+  "list": {
+    "meta": {
+      "totalCount": 3
+    },
+    "result": [
+      {
+        "id": "99",
+        "jobOpeningName": "Open application",
+        "departmentId": "18704",
+        "departmentLabel": "Human Resources",
+        "employmentStatusLabel": "Full-Time",
+        "employmentType": null,
+        "location": {
+          "city": "Limassol, Riyadh, Jeddah, Amman and remote",
+          "state": "Various regions"
+        },
+        "atsLocation": {
+          "country": null,
+          "state": null,
+          "province": null,
+          "city": null
+        },
+        "isRemote": null,
+        "locationType": "0"
+      },
+      {
+        "id": "240",
+        "jobOpeningName": "Merchant Onboarding Specialist",
+        "departmentId": "18751",
+        "departmentLabel": "Operations",
+        "employmentStatusLabel": "Full-Time",
+        "employmentType": null,
+        "location": {
+          "city": "Amman",
+          "state": "Jordan"
+        },
+        "atsLocation": {
+          "country": null,
+          "state": null,
+          "province": null,
+          "city": null
+        },
+        "isRemote": null,
+        "locationType": "0"
+      },
+      {
+        "id": "408",
+        "jobOpeningName": "Engineering Manager (Operations)",
+        "departmentId": "18751",
+        "departmentLabel": "Operations",
+        "employmentStatusLabel": "Full-Time",
+        "employmentType": null,
+        "location": {
+          "city": null,
+          "state": null
+        },
+        "atsLocation": {
+          "country": "Cyprus",
+          "state": null,
+          "province": "3021",
+          "city": "Limassol"
+        },
+        "isRemote": null,
+        "locationType": "1"
+      }
+    ]
+  },
+  "details": {
+    "99": {
+      "meta": {},
+      "result": {
+        "jobOpening": {
+          "jobOpeningShareUrl": "https://toyou.bamboohr.com/careers/99",
+          "jobOpeningName": "Open application",
+          "jobOpeningStatus": "Open",
+          "jobCategoryId": null,
+          "departmentId": "18704",
+          "departmentLabel": "Human Resources",
+          "employmentStatusLabel": "Full-Time",
+          "employmentType": null,
+          "location": {
+            "city": "Limassol, Riyadh, Jeddah, Amman and remote",
+            "state": "Various regions",
+            "postalCode": "3021",
+            "addressCountry": "Cyprus"
+          },
+          "atsLocation": {
+            "country": null,
+            "countryId": null,
+            "state": null,
+            "city": null
+          },
+          "description": "<p><a rel=\"noopener noreferrer\" href=\"https://toyou.io/en\"><span style=\"font-weight: bold;\">ToYou</span><span><span style=\"font-weight: bold;\"> </span></span></a><span>is a leading online Saudi food ordering and delivery super-app with one of the largest and most comprehensive networks of merchants across the Kingdom of Saudi Arabia. We seek to deliver all necessities across the Kingdom, whether they be from restaurants, supermarkets, pharmacies, or more.</span></p>\n<p><br></p>\n<p><span>At </span><span style=\"font-weight: bold;\">ToYou</span><span> we aim to provide all our customers with a great experience by connecting them with thousands of merchants across Saudi Arabia, and we take great pride in our diverse team which represents different backgrounds, experiences, and visions. We truly value them and count them as a key factor to our success. <span style=\"font-family: Lato, sans-serif; font-weight: bold;\">S</span></span><span style=\"font-weight: bold;\">o, if you are interested in joining a team full of intelligence, ambition, and great talent, ToYou is the right place for you.</span></p>\n<p><br></p>\n<p><span style=\"font-weight: bold;\">We are always on the lookout for talent, so even if your dream job is not among our current openings, we encourage you to share your CV with us! </span></p>\n<p><br></p>\n<p>Locations we are looking for are:</p>\n<ul>\n<li>Cyprus</li>\n<li>Saudi Arabia</li>\n<li>Jordan</li>\n<li>Remote</li>\n</ul>",
+          "compensation": null,
+          "datePosted": "2021-07-28",
+          "minimumExperience": null,
+          "locationType": "0",
+          "seekPromoted": false,
+          "aiProcessingDisclosureEnabled": false
+        }
+      }
+    },
+    "240": {
+      "meta": {},
+      "result": {
+        "jobOpening": {
+          "jobOpeningShareUrl": "https://toyou.bamboohr.com/careers/240",
+          "jobOpeningName": "Merchant Onboarding Specialist",
+          "jobOpeningStatus": "Open",
+          "jobCategoryId": null,
+          "departmentId": "18751",
+          "departmentLabel": "Operations",
+          "employmentStatusLabel": "Full-Time",
+          "employmentType": null,
+          "location": {
+            "city": "Amman",
+            "state": "Jordan",
+            "postalCode": "11181",
+            "addressCountry": "Jordan"
+          },
+          "atsLocation": {
+            "country": null,
+            "countryId": null,
+            "state": null,
+            "city": null
+          },
+          "description": "<p><a href=\"https://toyou.io/en\" target=\"_blank\" rel=\"noopener noreferrer\"><span>ToYou</span><span> </span></a><span>is a leading online Saudi food ordering and delivery super-app with one of the largest and most comprehensive networks of merchants across the Kingdom of Saudi Arabia. We seek to deliver all necessities across the Kingdom, whether they be from restaurants, supermarkets, pharmacies, or more.</span></p>\n<p><br></p>\n<p><span>At </span><span>ToYou</span><span> we aim to provide all our customers with a great experience by connecting them with thousands of merchants across Saudi Arabia, and we take great pride in our diverse team which represents different backgrounds, experiences, and visions. We truly value them and count them as a key factor to our success. S</span><span>o, if you are interested in joining a team full of intelligence, ambition, and great talent, ToYou is the right place for you.</span></p>\n<p><br></p>\n<p><u><span style=\"font-weight: bold\">Duties &amp; Responsibilities:</span></u></p>",
+          "compensation": null,
+          "datePosted": "2023-06-14",
+          "minimumExperience": null,
+          "locationType": "0",
+          "seekPromoted": false,
+          "aiProcessingDisclosureEnabled": false
+        }
+      }
+    },
+    "408": {
+      "meta": {},
+      "result": {
+        "jobOpening": {
+          "jobOpeningShareUrl": "https://toyou.bamboohr.com/careers/408",
+          "jobOpeningName": "Engineering Manager (Operations)",
+          "jobOpeningStatus": "Open",
+          "jobCategoryId": null,
+          "departmentId": "18751",
+          "departmentLabel": "Operations",
+          "employmentStatusLabel": "Full-Time",
+          "employmentType": null,
+          "location": {
+            "city": null,
+            "state": null,
+            "postalCode": null,
+            "addressCountry": null
+          },
+          "atsLocation": {
+            "country": "Cyprus",
+            "countryId": "55",
+            "state": "3021",
+            "city": "Limassol"
+          },
+          "description": "<p><span style=\"font-family: arial, helvetica, sans-serif; font-size: 12pt\">The technology company that develops and operates digital products, including <a href=\"https://toyou.io/en\" target=\"_blank\" rel=\"noopener noreferrer\"><span style=\"font-weight: bold\">ToYou</span></a>, a leading Saudi delivery super app, is looking for an <span style=\"font-weight: bold\">Engineering Manager</span> to lead the technology of the <span style=\"font-weight: bold\">Operations vertical</span>, responsible for the end-to-end order journey from warehouses and merchants to customers.</span></p>\n<p><br></p>\n<p><span style=\"font-family: arial, helvetica, sans-serif; font-size: 12pt\">Reporting to the Director of Operations in Technology and aligning with the CTO, you will lead backend and mobile engineers through their Technical Owners, owning the domain’s technical strategy, architecture, engineering delivery, reliability and technology costs. This is a technically focused leadership role for an engineering-driven leader who combines deep technical expertise, architectural judgment and business understanding. You are passionate about technology, enjoy solving complex engineering problems and stay deeply involved in technical decisions, without needing to write production code daily.</span></p>",
+          "compensation": null,
+          "datePosted": "2026-12-02",
+          "minimumExperience": "Experienced",
+          "locationType": "1",
+          "seekPromoted": false,
+          "aiProcessingDisclosureEnabled": false
+        }
+      }
+    }
+  }
+}

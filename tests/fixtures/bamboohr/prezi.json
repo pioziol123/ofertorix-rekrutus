@@ -1,0 +1,173 @@
+{
+  "list": {
+    "meta": {
+      "totalCount": 3
+    },
+    "result": [
+      {
+        "id": "106",
+        "jobOpeningName": "LATAM Market Manager",
+        "departmentId": "18290",
+        "departmentLabel": "Marketing",
+        "employmentStatusLabel": "Regular - Full-Time",
+        "employmentType": null,
+        "location": {
+          "city": null,
+          "state": null
+        },
+        "atsLocation": {
+          "country": "Brazil",
+          "state": null,
+          "province": null,
+          "city": null
+        },
+        "isRemote": null,
+        "locationType": "1"
+      },
+      {
+        "id": "123",
+        "jobOpeningName": "Client Relations Specialist (1-year contract)",
+        "departmentId": "18836",
+        "departmentLabel": "Sales",
+        "employmentStatusLabel": "Regular - Full-Time",
+        "employmentType": null,
+        "location": {
+          "city": null,
+          "state": null
+        },
+        "atsLocation": {
+          "country": "Latvia",
+          "state": null,
+          "province": null,
+          "city": null
+        },
+        "isRemote": null,
+        "locationType": "1"
+      },
+      {
+        "id": "124",
+        "jobOpeningName": "Intern position",
+        "departmentId": "20535",
+        "departmentLabel": "People & Productivity",
+        "employmentStatusLabel": "Intern",
+        "employmentType": null,
+        "location": {
+          "city": null,
+          "state": null
+        },
+        "atsLocation": {
+          "country": "Hungary",
+          "state": null,
+          "province": null,
+          "city": null
+        },
+        "isRemote": null,
+        "locationType": "1"
+      }
+    ]
+  },
+  "details": {
+    "106": {
+      "meta": {},
+      "result": {
+        "jobOpening": {
+          "jobOpeningShareUrl": "https://prezi.bamboohr.com/careers/106",
+          "jobOpeningName": "LATAM Market Manager",
+          "jobOpeningStatus": "Open",
+          "jobCategoryId": null,
+          "departmentId": "18290",
+          "departmentLabel": "Marketing",
+          "employmentStatusLabel": "Regular - Full-Time",
+          "employmentType": null,
+          "location": {
+            "city": null,
+            "state": null,
+            "postalCode": null,
+            "addressCountry": null
+          },
+          "atsLocation": {
+            "country": "Brazil",
+            "countryId": "31",
+            "state": null,
+            "city": null
+          },
+          "description": "<p><span style=\"font-weight: bold\">LATAM Market Manager/Director</span></p>\n<p><br><br></p>\n<p><span style=\"font-family: Arial, sans-serif; font-size: 10pt\">Prezi is building what comes next for modern communication.</span></p>\n<p><span style=\"font-family: Arial, sans-serif; font-size: 10pt\">Used by millions worldwide, Prezi brings together AI, design, and storytelling to help ideas land with clarity and impact. Our focus is on making communication more effective, more intuitive, and better suited to how people actually work today.</span></p>\n<p><span style=\"font-size: 10pt\"><span style=\"font-family: Arial, sans-serif; font-weight: bold\">LATAM is exploding.</span><span style=\"font-family: Arial, sans-serif\"> It's one of our fastest-growing regions, with surging adoption across education, business, and creator communities — from classrooms in São Paulo to boardrooms in Mexico City to creative studios in Buenos Aires. And we're just getting started.</span></span></p>\n<p><span style=\"font-size: 10pt\"><span style=\"font-family: Arial, sans-serif; font-weight: bold\">We move quickly, value ownership, and build with an eye toward real outcomes.</span><span style=\"font-family: Arial, sans-serif\"> Whether that's a student acing their thesis defense, an executive winning board approval, or a founder closing their Series A — we believe great communication changes results.</span></span></p>",
+          "compensation": null,
+          "datePosted": "2025-09-25",
+          "minimumExperience": "Mid-level",
+          "locationType": "1",
+          "seekPromoted": false,
+          "aiProcessingDisclosureEnabled": false
+        }
+      }
+    },
+    "123": {
+      "meta": {},
+      "result": {
+        "jobOpening": {
+          "jobOpeningShareUrl": "https://prezi.bamboohr.com/careers/123",
+          "jobOpeningName": "Client Relations Specialist (1-year contract)",
+          "jobOpeningStatus": "Open",
+          "jobCategoryId": null,
+          "departmentId": "18836",
+          "departmentLabel": "Sales",
+          "employmentStatusLabel": "Regular - Full-Time",
+          "employmentType": null,
+          "location": {
+            "city": null,
+            "state": null,
+            "postalCode": null,
+            "addressCountry": null
+          },
+          "atsLocation": {
+            "country": "Latvia",
+            "countryId": "118",
+            "state": null,
+            "city": null
+          },
+          "description": "<p><span style=\"color: rgba(0, 0, 0, 0.9); font-size: 12pt\">Location: remote in Latvia.</span><br></p>\n<p><br></p>\n<p>The Infogram Client Relations Specialist provides responsive, high-quality support to Infogram users across multiple channels. This is an <span style=\"font-weight: bold\">entry-level position</span>, well suited for early-career professionals or final-year students looking to build experience in a SaaS client relations environment. The role focuses on resolving user issues efficiently, contributing to lead generation efforts, and maintaining up-to-date knowledge base content — ensuring clients get the help they need while supporting the broader team's goals. You'll be supported with structured onboarding and ongoing training as you grow into the full scope of the role.</p>\n<p><br></p>\n<p><span style=\"font-size: 14pt; font-weight: bold\">Key Responsibilities</span></p>\n<ul>\n<li><span style=\"font-weight: bold\">Client Relations Delivery</span> — Respond to and resolve client inquiries across multiple communication channels (email, chat, ticketing) during evening shift hours, ensuring a positive user experience.</li>\n<li><span style=\"font-weight: bold\">Sales Lead Generation</span> — Over time, learn to identify and flag potential sales opportunities surfaced through client interactions.</li>\n<li><span style=\"font-weight: bold\">User Feedback &amp; Insights</span> — Collect and document user feedback, flagging recurring issues and trends to help inform product and process improvements.</li>\n<li><span style=\"font-weight: bold\">Knowledge Base &amp; Content Maintenance</span> — With guidance, write and update help articles, how-to guides, FAQs, and troubleshooting documentation; gradually contribute to optimizing content for discoverability by AI-powered search engines and support tools.</li>\n<li><span style=\"font-weight: bold\">Help Content Quality</span> — Regularly review existing help center content for accuracy and relevance, ensuring resources remain current and comprehensive.</li>\n<li><span style=\"font-weight: bold\">Platform Expertise</span> — Develop and maintain strong working knowledge of Infogram's features, plans, and common workflows to deliver accurate and efficient assistance.</li>\n</ul>\n<p><span style=\"font-size: 14pt; font-weight: bold\">Requirements</span></p>",
+          "compensation": null,
+          "datePosted": "2026-03-25",
+          "minimumExperience": "Entry-level",
+          "locationType": "1",
+          "seekPromoted": false,
+          "aiProcessingDisclosureEnabled": false
+        }
+      }
+    },
+    "124": {
+      "meta": {},
+      "result": {
+        "jobOpening": {
+          "jobOpeningShareUrl": "https://prezi.bamboohr.com/careers/124",
+          "jobOpeningName": "Intern position",
+          "jobOpeningStatus": "Open",
+          "jobCategoryId": null,
+          "departmentId": "20535",
+          "departmentLabel": "People & Productivity",
+          "employmentStatusLabel": "Intern",
+          "employmentType": null,
+          "location": {
+            "city": null,
+            "state": null,
+            "postalCode": null,
+            "addressCountry": null
+          },
+          "atsLocation": {
+            "country": "Hungary",
+            "countryId": "98",
+            "state": null,
+            "city": null
+          },
+          "description": "<p><span style=\"color: rgb(0, 0, 0); font-family: Inter, sans-serif; font-size: 12pt; text-decoration: none\"><span style=\"font-family: Inter, sans-serif; font-weight: bold\">Intern - Remote in Hungary</span></span></p>\n<p><span style=\"color: rgb(0, 0, 0); font-family: Inter, sans-serif; font-size: 12pt; text-decoration: none\"><span style=\"font-family: Inter, sans-serif\">Student with active student status in Hungary</span></span></p>\n<p><br><br></p>\n<p><span style=\"color: #000000; font-family: Inter,sans-serif; font-size: 11pt; text-decoration: none\">At </span><span style=\"color: #000000; font-family: Inter,sans-serif; font-size: 11pt; font-weight: bold; text-decoration: none\">Prezi</span><span style=\"color: #000000; font-family: Inter,sans-serif; font-size: 11pt; text-decoration: none\">, we make ideas shine with unforgettable presentations, whether virtual or in-person. We're a remote-first company that thrives on collaboration, innovation, and meaningful work. Now’s your chance to become part of our global team!</span></p>",
+          "compensation": null,
+          "datePosted": "2026-04-20",
+          "minimumExperience": "Entry-level",
+          "locationType": "1",
+          "seekPromoted": false,
+          "aiProcessingDisclosureEnabled": false
+        }
+      }
+    }
+  }
+}

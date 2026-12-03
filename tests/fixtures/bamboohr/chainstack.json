@@ -1,0 +1,227 @@
+{
+  "list": {
+    "meta": {
+      "totalCount": 4
+    },
+    "result": [
+      {
+        "id": "128",
+        "jobOpeningName": "Expression of Interest - Account Executive",
+        "departmentId": "18602",
+        "departmentLabel": "Sales Team",
+        "employmentStatusLabel": "Full-Time Remote",
+        "employmentType": null,
+        "location": {
+          "city": null,
+          "state": null
+        },
+        "atsLocation": {
+          "country": null,
+          "state": null,
+          "province": null,
+          "city": null
+        },
+        "isRemote": null,
+        "locationType": "1"
+      },
+      {
+        "id": "133",
+        "jobOpeningName": "Account Manager",
+        "departmentId": "18727",
+        "departmentLabel": "Accounts Team",
+        "employmentStatusLabel": "Full-Time Remote",
+        "employmentType": null,
+        "location": {
+          "city": null,
+          "state": null
+        },
+        "atsLocation": {
+          "country": null,
+          "state": null,
+          "province": null,
+          "city": null
+        },
+        "isRemote": null,
+        "locationType": "1"
+      },
+      {
+        "id": "143",
+        "jobOpeningName": "Senior Software Engineer (Golang)",
+        "departmentId": "18603",
+        "departmentLabel": "Software Engineering Team",
+        "employmentStatusLabel": "Full-Time Remote",
+        "employmentType": null,
+        "location": {
+          "city": null,
+          "state": null
+        },
+        "atsLocation": {
+          "country": null,
+          "state": null,
+          "province": null,
+          "city": null
+        },
+        "isRemote": null,
+        "locationType": "1"
+      },
+      {
+        "id": "148",
+        "jobOpeningName": "Product Engineer (Data Indexing)",
+        "departmentId": "18603",
+        "departmentLabel": "Software Engineering Team",
+        "employmentStatusLabel": "Full-Time Remote",
+        "employmentType": null,
+        "location": {
+          "city": null,
+          "state": null
+        },
+        "atsLocation": {
+          "country": null,
+          "state": null,
+          "province": null,
+          "city": null
+        },
+        "isRemote": null,
+        "locationType": "1"
+      }
+    ]
+  },
+  "details": {
+    "128": {
+      "meta": {},
+      "result": {
+        "jobOpening": {
+          "jobOpeningShareUrl": "https://chainstack.bamboohr.com/careers/128",
+          "jobOpeningName": "Expression of Interest - Account Executive",
+          "jobOpeningStatus": "Open",
+          "jobCategoryId": null,
+          "departmentId": "18602",
+          "departmentLabel": "Sales Team",
+          "employmentStatusLabel": "Full-Time Remote",
+          "employmentType": null,
+          "location": {
+            "city": null,
+            "state": null,
+            "postalCode": null,
+            "addressCountry": null
+          },
+          "atsLocation": {
+            "country": null,
+            "countryId": null,
+            "state": null,
+            "city": null
+          },
+          "description": "<p>This is an expression of interest for future Account Executive opportunities, not a live vacancy. We review submissions as relevant openings become available.</p>\n<p><br></p>\n<p><span style=\"font-weight: bold\">About us</span></p>\n<p>Chainstack powers global blockchain applications across fintech, DeFi, wallets, custodians, analytics, and everything in between. Teams cut time-to-market, cost, and risk with one platform for nodes in the cloud, offered through preferred service providers, or self-hosted. Standardized node management puts reliability on autopilot and keeps performance predictable, giving operators control and transparency while developers get a consistent way to build and scale.</p>\n<p><br></p>\n<p><span style=\"font-weight: bold\">About the role</span></p>\n<p><span style=\"font-weight: bold\">Account Executive</span> is responsible for generating new revenue in target accounts from sales across Chainstack's product suite.</p>\n<p><br></p>\n<p><span style=\"font-weight: bold\">Responsibilities</span></p>",
+          "compensation": null,
+          "datePosted": "2025-06-27",
+          "minimumExperience": "Mid-level",
+          "locationType": "1",
+          "seekPromoted": false,
+          "aiProcessingDisclosureEnabled": false
+        }
+      }
+    },
+    "133": {
+      "meta": {},
+      "result": {
+        "jobOpening": {
+          "jobOpeningShareUrl": "https://chainstack.bamboohr.com/careers/133",
+          "jobOpeningName": "Account Manager",
+          "jobOpeningStatus": "Open",
+          "jobCategoryId": null,
+          "departmentId": "18727",
+          "departmentLabel": "Accounts Team",
+          "employmentStatusLabel": "Full-Time Remote",
+          "employmentType": null,
+          "location": {
+            "city": null,
+            "state": null,
+            "postalCode": null,
+            "addressCountry": null
+          },
+          "atsLocation": {
+            "country": null,
+            "countryId": null,
+            "state": null,
+            "city": null
+          },
+          "description": "<p><span><span style=\"font-weight: bold\">About us</span></span><br></p>\n<p>Chainstack powers global blockchain applications across fintech, DeFi, wallets, custodians, analytics, and everything in between. Teams cut time-to-market, cost, and risk with one platform for nodes in the cloud, offered through preferred service providers, or self-hosted. Standardized node management puts reliability on autopilot and keeps performance predictable, giving operators control and transparency while developers get a consistent way to build and scale.</p>\n<p><span><br></span></p>\n<p><span><span style=\"font-weight: bold\">About the role</span></span><br></p>\n<p><span>We are looking for an enthusiastic <span style=\"font-weight: bold\">Account Manager</span> to foster long-term relationships with Chainstack's customers. You'll guide them through onboarding, drive adoption, ensure renewals, and identify growth opportunities across our product suite.</span><br></p>\n<p><span><br></span></p>\n<p><span><span style=\"font-weight: bold\">Responsibilities</span></span><br></p>",
+          "compensation": null,
+          "datePosted": "2025-09-25",
+          "minimumExperience": "Mid-level",
+          "locationType": "1",
+          "seekPromoted": false,
+          "aiProcessingDisclosureEnabled": false
+        }
+      }
+    },
+    "143": {
+      "meta": {},
+      "result": {
+        "jobOpening": {
+          "jobOpeningShareUrl": "https://chainstack.bamboohr.com/careers/143",
+          "jobOpeningName": "Senior Software Engineer (Golang)",
+          "jobOpeningStatus": "Open",
+          "jobCategoryId": null,
+          "departmentId": "18603",
+          "departmentLabel": "Software Engineering Team",
+          "employmentStatusLabel": "Full-Time Remote",
+          "employmentType": null,
+          "location": {
+            "city": null,
+            "state": null,
+            "postalCode": null,
+            "addressCountry": null
+          },
+          "atsLocation": {
+            "country": null,
+            "countryId": null,
+            "state": null,
+            "city": null
+          },
+          "description": "<p>Are you a senior Go engineer who enjoys building reliable distributed systems and owning production software end to end? Join Chainstack and help build the platform that powers blockchain infrastructure at scale.</p>\n<p><br></p>\n<p><span style=\"font-weight: bold\">About us</span></p>\n<p>Chainstack powers global blockchain applications across fintech, DeFi, wallets, custodians, analytics, and everything in between. Teams cut time-to-market, cost, and risk with one platform for nodes in the cloud, offered through preferred service providers, or self-hosted. Standardized node management puts reliability on autopilot and keeps performance predictable, giving operators control and transparency while developers get a consistent way to build and scale.</p>\n<p><br></p>\n<p><span style=\"font-weight: bold\">About the role</span></p>\n<p>We are looking for a <span style=\"font-weight: bold\">Senior Software Engineer</span> to join our platform team and build the systems that power the management and operation of blockchain infrastructure at scale. In this role, you will own problems end to end, from understanding user and operational needs to designing, building, shipping, and improving production systems.</p>",
+          "compensation": null,
+          "datePosted": "2026-06-03",
+          "minimumExperience": "Experienced",
+          "locationType": "1",
+          "seekPromoted": false,
+          "aiProcessingDisclosureEnabled": false
+        }
+      }
+    },
+    "148": {
+      "meta": {},
+      "result": {
+        "jobOpening": {
+          "jobOpeningShareUrl": "https://chainstack.bamboohr.com/careers/148",
+          "jobOpeningName": "Product Engineer (Data Indexing)",
+          "jobOpeningStatus": "Open",
+          "jobCategoryId": null,
+          "departmentId": "18603",
+          "departmentLabel": "Software Engineering Team",
+          "employmentStatusLabel": "Full-Time Remote",
+          "employmentType": null,
+          "location": {
+            "city": null,
+            "state": null,
+            "postalCode": null,
+            "addressCountry": null
+          },
+          "atsLocation": {
+            "country": null,
+            "countryId": null,
+            "state": null,
+            "city": null
+          },
+          "description": "<p>Are you a strong backend engineer who enjoys building high-performance systems and owning products end to end? Join Chainstack and help power the next generation of blockchain data infrastructure.</p>\n<p><br></p>\n<p><span style=\"font-weight: bold\">About us</span><br></p>\n<p>Chainstack powers global blockchain applications across fintech, DeFi, wallets, custodians, analytics, and everything in between. Teams cut time-to-market, cost, and risk with one platform for nodes in the cloud, offered through preferred service providers, or self-hosted. Standardized node management puts reliability on autopilot and keeps performance predictable, giving operators control and transparency while developers get a consistent way to build and scale.</p>\n<p><br></p>\n<p><span style=\"font-weight: bold\">About the role</span></p>\n<p>We are looking for a <span style=\"font-weight: bold\">Product Engineer</span> to join our data team and build systems for high-scale blockchain data access, indexing, and performance. In this role, you will own problems end to end, from understanding user needs to building, shipping, and improving production systems. You will work on performance-sensitive APIs, large datasets, and distributed systems, while applying AI-first development workflows.</p>",
+          "compensation": null,
+          "datePosted": "2026-11-13",
+          "minimumExperience": "Experienced",
+          "locationType": "1",
+          "seekPromoted": false,
+          "aiProcessingDisclosureEnabled": false
+        }
+      }
+    }
+  }
+}
