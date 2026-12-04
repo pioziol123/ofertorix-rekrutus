@@ -4,13 +4,14 @@ import type {
   CompanySource,
   GreenhouseCompanySource,
   LeverCompanySource,
+  RecruiteeCompanySource,
   TeamtailorCompanySource,
   WorkableCompanySource,
 } from './company-sources.ts'
 
 /**
  * The entries of the list of company sources (CL-R01, L1-R01, AS-R01,
- * GH-R01, BH-R01, TT-R01, WK-R01). Adding a company on a service with a connector is a new entry here and needs no
+ * GH-R01, BH-R01, TT-R01, WK-R01, RC-R01). Adding a company on a service with a connector is a new entry here and needs no
  * other change; a withdrawn company is disabled, not removed (CL-R12).
  */
 const lever = (
@@ -71,6 +72,18 @@ const workable = (
   service: 'workable',
   company: board,
   companyName,
+  enabled: true,
+})
+
+const recruitee = (
+  company: string,
+  companyName: string,
+  host: string,
+): RecruiteeCompanySource => ({
+  service: 'recruitee',
+  company,
+  companyName,
+  host,
   enabled: true,
 })
 
@@ -236,4 +249,8 @@ export const companySources: readonly CompanySource[] = [
   workable('huggingface', 'Hugging Face'),
   workable('doist', 'Doist'),
   workable('usemate', 'Checkmate'),
+  recruitee('hostaway', 'Hostaway', 'careers.hostaway.com'),
+  recruitee('novakidteachers', 'Novakid', 'novakidteachers.recruitee.com'),
+  recruitee('redsky', 'Red Sky', 'redsky.recruitee.com'),
+  recruitee('wallarm', 'Wallarm', 'wallarm.recruitee.com'),
 ]

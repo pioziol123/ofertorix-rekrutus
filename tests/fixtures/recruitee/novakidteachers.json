@@ -1,0 +1,82 @@
+{
+  "offers": [
+    {
+      "city": "San Francisco",
+      "position": 27,
+      "sharing_description": "Teach with Novakid - flexible, rewarding, and global!Teach from anywhereCompensation based on completed lessonsReady-made lessons, no prep neededConnect with students worldwide and enjoy cultural exch",
+      "max_hours_per_week": "56",
+      "published_at": "2026-09-02 13:56:35 UTC",
+      "locations": [
+        {
+          "id": 88778,
+          "name": "San Francisco, 94104-5401",
+          "state": "California",
+          "country": "United States",
+          "city": "San Francisco",
+          "translations": {
+            "en": {
+              "name": "San Francisco, 94104-5401",
+              "city": "San Francisco",
+              "postal_code": "94104-5401",
+              "street": null,
+              "note": null
+            }
+          },
+          "country_code": "US",
+          "state_code": "CA",
+          "postal_code": "94104-5401",
+          "street": null,
+          "note": null
+        }
+      ],
+      "close_at": null,
+      "location": "Remote job",
+      "sharing_title": "Online English Teacher",
+      "highlight": null,
+      "company_name": "Novakid Teachers",
+      "min_hours": 20,
+      "hybrid": false,
+      "options_photo": "off",
+      "on_site": false,
+      "min_hours_per_week": "20",
+      "created_at": "2026-09-02 12:24:54 UTC",
+      "options_phone": "required",
+      "country_code": "US",
+      "location_question_visible": false,
+      "locations_question_required": true,
+      "country": "United States",
+      "options_cv": "off",
+      "postal_code": "94104-5401",
+      "options_title": "off",
+      "category_code": "education",
+      "employment_type_code": "contract",
+      "locations_question_type": "multiple_choice",
+      "max_hours": 56,
+      "experience_code": "mid_level",
+      "education_code": "bachelor_degree",
+      "description": "<p class=\"my-2 [&+p]:mt-4 [&_strong:has(+br)]:inline-block [&_strong:has(+br)]:pb-2\" style=\"text-align:start;\"><strong>Teach with Novakid - flexible, rewarding, and global!</strong></p><p style=\"min-height: 1.7em;\"></p><ul class=\"marker:text-quiet list-disc\"><li><p class=\"my-2 [&+p]:mt-4 [&_strong:has(+br)]:inline-block [&_strong:has(+br)]:pb-2\">Teach from anywhere</p></li><li><p class=\"p1\">Compensation based on completed lessons</p></li><li><p class=\"my-2 [&+p]:mt-4 [&_strong:has(+br)]:inline-block [&_strong:has(+br)]:pb-2\">Ready-made lessons, no prep needed</p></li><li><p class=\"my-2 [&+p]:mt-4 [&_strong:has(+br)]:inline-block [&_strong:has(+br)]:pb-2\">Connect with students worldwide and enjoy cultural exchange</p></li><li><p class=\"my-2 [&+p]:mt-4 [&_strong:has(+br)]:inline-block [&_strong:has(+br)]:pb-2\">Free ongoing training and a supportive community</p></li><li><p class=\"my-2 [&+p]:mt-4 [&_strong:has(+br)]:inline-block [&_strong:has(+br)]:pb-2\">Make a real impact on children’s lives</p></li><li><p class=\"my-2 [&+p]:mt-4 [&_strong:has(+br)]:inline-block [&_strong:has(+br)]:pb-2\">Reliable support and cutting-edge online teaching tools</p></li></ul><p class=\"my-2 [&+p]:mt-4 [&_strong:has(+br)]:inline-block [&_strong:has(+br)]:pb-2\" style=\"text-align:start;min-height: 1.7em;\"></p><p class=\"my-2 [&+p]:mt-4 [&_strong:has(+br)]:inline-block [&_strong:has(+br)]:pb-2\" style=\"text-align:start;\"><strong>Join Novakid and grow your teaching career your way!</strong></p>",
+      "requirements": "<ul><li><p><strong>English proficiency:</strong> C1 level</p></li></ul><ul><li><p><strong>Education:</strong> a high school diploma (or higher education)</p></li><li><p><strong>Teaching certification:</strong> International certificate (TESOL, TEFL, TEYL, DELTA, CELTA, or similar)</p></li><li><p><strong>Experience:</strong> At least 6 months teaching English to children</p></li><li><p><strong>Online teaching skills:</strong> Confident with platforms and a stable internet connection</p></li><li><p><strong>Experience with online classroom tools:</strong> Preferred but not mandatory</p></li></ul><p>Your next adventure in teaching awaits - teach with our global team now! </p>",
+      "careers_url": "https://novakidteachers.recruitee.com/o/online-english-teacher-1",
+      "department": "ESL teachers",
+      "salary": {
+        "max": null,
+        "min": null,
+        "period": null,
+        "currency": null
+      },
+      "updated_at": "2026-09-17 23:34:20 UTC",
+      "options_salutation": "off",
+      "remote": true,
+      "tags": [],
+      "guid": "w1bdl",
+      "id": 2731192,
+      "options_cover_letter": "off",
+      "careers_apply_url": "https://novakidteachers.recruitee.com/o/online-english-teacher-1/c/new",
+      "status": "published",
+      "title": "Online English Teacher",
+      "state_code": "CA",
+      "state_name": "California",
+      "slug": "online-english-teacher-1"
+    }
+  ]
+}

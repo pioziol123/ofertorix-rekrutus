@@ -24,6 +24,7 @@ export const companyListServices = {
   bamboohr: { name: 'BambooHR' },
   teamtailor: { name: 'Teamtailor' },
   workable: { name: 'Workable' },
+  recruitee: { name: 'Recruitee' },
 } as const
 
 export type CompanyListService = keyof typeof companyListServices
@@ -80,6 +81,18 @@ export type TeamtailorCompanySource = Entry & {
  */
 export type WorkableCompanySource = Entry & { service: 'workable' }
 
+/**
+ * A company list on Recruitee (RC-R01). Each list is read on the company's
+ * careers host, `<company>.recruitee.com` or a domain of the company's own,
+ * so the entry names it; `company` is the company's identifier on
+ * Recruitee, used only in the source id.
+ */
+export type RecruiteeCompanySource = Entry & {
+  service: 'recruitee'
+  /** The careers host the list is read from, e.g. `careers.hostaway.com`. */
+  host: string
+}
+
 export type CompanySource =
   | LeverCompanySource
   | AshbyCompanySource
@@ -87,6 +100,7 @@ export type CompanySource =
   | BambooHrCompanySource
   | TeamtailorCompanySource
   | WorkableCompanySource
+  | RecruiteeCompanySource
 
 /**
  * The source id `<service>-<company identifier>`, e.g. `lever-1inch`. Ashby

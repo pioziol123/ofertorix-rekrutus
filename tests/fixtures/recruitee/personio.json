@@ -1,0 +1,82 @@
+{
+  "offers": [
+    {
+      "position": 2,
+      "experience_code": "experienced",
+      "options_photo": "off",
+      "created_at": "2025-01-02 14:19:26 UTC",
+      "hybrid": false,
+      "state_name": "Berlin",
+      "options_cover_letter": "optional",
+      "locations_question_required": true,
+      "max_hours": 35,
+      "slug": "api-job-berlin-musterstr-1-10111",
+      "close_at": null,
+      "sharing_description": "Test",
+      "location_question_visible": false,
+      "employment_type_code": "fulltime_permanent",
+      "salary": {
+        "max": null,
+        "min": null,
+        "period": null,
+        "currency": null
+      },
+      "postal_code": null,
+      "options_title": "off",
+      "education_code": "high_school_coursework",
+      "department": "Produkt",
+      "guid": "c5tkw",
+      "locations_question_type": "multiple_choice",
+      "country": "Deutschland",
+      "city": "Berlin",
+      "country_code": "DE",
+      "sharing_title": "API Job",
+      "options_cv": "required",
+      "description": "<h3>Stellenangebot: API Job bei FD Sandbox in Berlin</h3><p>Wir suchen eine engagierte Person für die Position des API Jobs bei FD Sandbox in unserer Produktabteilung. Die Stelle befindet sich in Berlin, in der Musterstr 1, 10111.</p><ul><li><p><strong>Standort:</strong> Berlin, Musterstr 1, 10111</p></li><li><p><strong>Abteilung:</strong> Produkt</p></li><li><p><strong>Art der Anstellung:</strong> Vollzeit</p></li></ul><p>Als Teil unseres Teams wirst du an der Entwicklung und Implementierung von APIs arbeiten, um die Interaktion mit unseren Produkten zu verbessern. Du wirst eng mit unserem Entwicklerteam zusammenarbeiten und innovative Lösungen für unsere Kunden schaffen.</p><p>Wir suchen nach jemandem, der eine Leidenschaft für APIs und eine kreative Denkweise hat. Wenn du gerne in einem dynamischen Umfeld arbeitest und die Zukunft der Technologie mitgestalten möchtest, dann bist du bei uns genau richtig!</p>",
+      "careers_url": "https://personio.recruitee.com/o/api-job-berlin-musterstr-1-10111",
+      "careers_apply_url": "https://personio.recruitee.com/o/api-job-berlin-musterstr-1-10111/c/new",
+      "updated_at": "2025-01-02 18:53:43 UTC",
+      "options_phone": "required",
+      "company_name": "FD Sandbox",
+      "state_code": "BE",
+      "highlight": null,
+      "max_hours_per_week": "35",
+      "remote": false,
+      "tags": [],
+      "title": "API Job - Berlin - Musterstr 1, 10111",
+      "on_site": true,
+      "category_code": "accountancy",
+      "min_hours_per_week": "32",
+      "id": 1968676,
+      "published_at": "2025-01-02 14:22:42 UTC",
+      "locations": [
+        {
+          "id": 185790,
+          "name": "Berlin",
+          "state": "Berlin",
+          "country": "Deutschland",
+          "city": "Berlin",
+          "translations": {
+            "de": {
+              "name": "Berlin",
+              "city": "Berlin",
+              "postal_code": null,
+              "street": null,
+              "note": null
+            }
+          },
+          "country_code": "DE",
+          "postal_code": null,
+          "state_code": "BE",
+          "street": null,
+          "note": null
+        }
+      ],
+      "location": "Berlin, Berlin, Deutschland",
+      "min_hours": 32,
+      "status": "published",
+      "options_salutation": "off",
+      "requirements": null
+    }
+  ]
+}

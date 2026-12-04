@@ -7,6 +7,7 @@ import { createBambooHrConnector } from '../bamboohr/connector.ts'
 import type { SourceConnector } from '../connector.ts'
 import { createGreenhouseConnector } from '../greenhouse/connector.ts'
 import { createLeverConnector } from '../lever/connector.ts'
+import { createRecruiteeConnector } from '../recruitee/connector.ts'
 import { createTeamtailorConnector } from '../teamtailor/connector.ts'
 import { createWorkableConnector } from '../workable/connector.ts'
 import { createWorkablePacing } from '../workable/pacing.ts'
@@ -38,6 +39,8 @@ export function createCompanyListConnectors(
         return createTeamtailorConnector(entry, transport)
       case 'workable':
         return createWorkableConnector(entry, transport, workablePacing)
+      case 'recruitee':
+        return createRecruiteeConnector(entry, transport)
     }
   })
 }
