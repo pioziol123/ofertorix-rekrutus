@@ -234,27 +234,6 @@ describe('Teamtailor read', () => {
       diagnostics: { received: 1016, stored: 1015, duplicated: 1 },
     })
   })
-
-  it('stops, incomplete, when a full page brings no ad not read before (ASSUMPTION(oferty-pracy-amk.5/ASM-2))', async () => {
-    const [base] = recordedItems('tecalliance') as [string]
-    // ASSUMPTION(oferty-pracy-amk.5/ASM-1): 1000 items built from a recorded one.
-    const built = Array.from({ length: 1000 }, (_, i) =>
-      builtItem(base, {
-        guid: `00000000-0000-4000-8000-${String(i).padStart(12, '0')}`,
-      }),
-    )
-    // A service that ignores the offset answers the same page every time.
-    const { ads, result, requests } = await sync(
-      entry(),
-      () => new Response(feed(built)),
-    )
-    expect(requests).toHaveLength(2)
-    expect(ads).toHaveLength(1000)
-    expect(result).toMatchObject({
-      complete: false,
-      diagnostics: { stored: 1000, duplicated: 1000 },
-    })
-  })
 })
 
 describe('Teamtailor ad content', () => {

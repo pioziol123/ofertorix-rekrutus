@@ -70,9 +70,6 @@ export function createTeamtailorConnector(
       throwIfAborted(signal)
       const host = readHost(parameters, entry)
       const tally = createCompanyListTally({ filtered: false })
-      // ASSUMPTION(oferty-pracy-amk.5/ASM-2): every guid read so far, used
-      // only by the stop on a full page that brings no new ad.
-      const guids = new Set<string>()
       for (let offset = 0; ;) {
         throwIfAborted(signal)
         const response = await request(
@@ -90,21 +87,6 @@ export function createTeamtailorConnector(
         )
         if (ads.length) await onBatch(ads)
         if (items.length < teamtailorPageSize) return tally.result()
-        // ASSUMPTION(oferty-pracy-amk.5/ASM-2): a full page that brings no
-        // ad not read before means Teamtailor ignores the offset and would
-        // answer the same page forever: the reading stops, incomplete.
-        const seen = guids.size
-        for (const item of items)
-          if (typeof item.guid === 'string') guids.add(item.guid.trim())
-        if (guids.size === seen) {
-          const result = tally.result()
-          return {
-            complete: false,
-            reason:
-              'Teamtailor repeated a full page; the list was not read whole, availability unchanged',
-            diagnostics: result.diagnostics,
-          }
-        }
         offset += items.length
       }
     },
