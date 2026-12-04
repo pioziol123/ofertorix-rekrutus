@@ -29,6 +29,7 @@ export const companyListServices = {
   rippling: { name: 'Rippling' },
   jazzhr: { name: 'JazzHR' },
   breezyhr: { name: 'Breezy HR' },
+  personio: { name: 'Personio' },
 } as const
 
 export type CompanyListService = keyof typeof companyListServices
@@ -138,6 +139,14 @@ export type JazzHrCompanySource = Entry & { service: 'jazzhr' }
  */
 export type BreezyHrCompanySource = Entry & { service: 'breezyhr' }
 
+/**
+ * A company list on Personio (PS-R01). `company` is the company's
+ * identifier, the first label of its own Personio address
+ * `<company>.jobs.personio.de`, on which its list is read and its ads'
+ * pages are found.
+ */
+export type PersonioCompanySource = Entry & { service: 'personio' }
+
 export type CompanySource =
   | LeverCompanySource
   | AshbyCompanySource
@@ -150,6 +159,7 @@ export type CompanySource =
   | RipplingCompanySource
   | JazzHrCompanySource
   | BreezyHrCompanySource
+  | PersonioCompanySource
 
 /**
  * The source id `<service>-<company identifier>`, e.g. `lever-1inch`. Ashby

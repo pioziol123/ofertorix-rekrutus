@@ -9,6 +9,7 @@ import type { SourceConnector } from '../connector.ts'
 import { createGreenhouseConnector } from '../greenhouse/connector.ts'
 import { createJazzHrConnector } from '../jazzhr/connector.ts'
 import { createLeverConnector } from '../lever/connector.ts'
+import { createPersonioConnector } from '../personio/connector.ts'
 import { createRecruiteeConnector } from '../recruitee/connector.ts'
 import { createRipplingConnector } from '../rippling/connector.ts'
 import { createTeamtailorConnector } from '../teamtailor/connector.ts'
@@ -53,6 +54,8 @@ export function createCompanyListConnectors(
         return createJazzHrConnector(entry, transport)
       case 'breezyhr':
         return createBreezyHrConnector(entry, transport)
+      case 'personio':
+        return createPersonioConnector(entry, transport)
     }
   })
 }
