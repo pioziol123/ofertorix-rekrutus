@@ -93,6 +93,10 @@ export function createRipplingConnector(
       const listing = await readPages(
         parseFirstPage(first.body),
         async (page) => {
+          // ASSUMPTION(oferty-pracy-amk.9/ASM-4): a later page fails when it
+          // is answered with an error status after the retries or with an
+          // unexpected shape; no answer after the retries, a body over the
+          // limit or a deferral beyond the limit ends the fetch (CL-R11).
           const answer = await request(
             ripplingListUrl(board, page),
             { headers },

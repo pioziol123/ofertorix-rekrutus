@@ -340,7 +340,7 @@ describe('Rippling pages (RP-AC04)', () => {
     })
   })
 
-  it('RP-R05: a later page with an unexpected shape also ends the reading, incomplete', async () => {
+  it('RP-R05: a later page with an unexpected shape also ends the reading, incomplete (ASSUMPTION(oferty-pracy-amk.9/ASM-4))', async () => {
     const { ads, result } = await sync(entry('chess'), {
       pages: { 0: pages[0]!, 1: () => Response.json({ jobs: [] }) },
       reads: chess.reads,
@@ -350,6 +350,37 @@ describe('Rippling pages (RP-AC04)', () => {
       complete: false,
       reason: expect.stringContaining('failed with an unexpected shape'),
     })
+  })
+
+  it('CL-R11: a later page without an answer after its retries ends the fetch, storing nothing (ASSUMPTION(oferty-pracy-amk.9/ASM-4))', async () => {
+    const service = ripplingService({
+      chess: { pages: { 0: pages[0]! }, reads: chess.reads },
+    })
+    const requests: string[] = []
+    const connector = createRipplingConnector(entry('chess'), {
+      fetch: (input, init) => {
+        requests.push(String(input))
+        return String(input) === listRequest('chess', 1)
+          ? Promise.reject(new TypeError('fetch failed'))
+          : service.fetch(input, init)
+      },
+      sleep: async () => {},
+    })
+    const onBatch = vi.fn()
+    await expect(
+      connector.fetch(
+        connector.scopeParameters(),
+        onBatch,
+        new AbortController().signal,
+      ),
+    ).rejects.toThrow(
+      new ConnectorError('Rippling network error or timeout after retry'),
+    )
+    expect(requests).toEqual([
+      listRequest('chess'),
+      ...Array(3).fill(listRequest('chess', 1)),
+    ])
+    expect(onBatch).not.toHaveBeenCalled()
   })
 
   it('RP-R05: pages holding fewer entries than the first page reported give an incomplete sync that stores what was read', async () => {
@@ -875,7 +906,7 @@ describe('Rippling failures (CL-AC11)', () => {
     expect(onBatch).not.toHaveBeenCalled()
   })
 
-  it('fails on a response larger than 20 MB, also on a later page', async () => {
+  it('fails on a response larger than 20 MB, also on a later page (ASSUMPTION(oferty-pracy-amk.9/ASM-4))', async () => {
     const oversized = () => {
       const chunk = new Uint8Array(1024 * 1024).fill(32)
       let sent = 0
