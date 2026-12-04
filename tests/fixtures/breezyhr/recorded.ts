@@ -95,13 +95,15 @@ export function builtEntry(
   base: Entry,
   changes: Record<string, unknown>,
 ): Record<string, unknown> {
-  const entry: Record<string, unknown> = { ...base }
-  if (typeof changes.id === 'string')
-    entry.url = base.url.replace(/\/p\/[0-9a-f]+-/, `/p/${changes.id}-`)
-  for (const [key, value] of Object.entries(changes))
-    if (value === undefined) delete entry[key]
-    else entry[key] = value
-  return entry
+  const url =
+    typeof changes.id === 'string'
+      ? base.url.replace(/\/p\/[0-9a-f]+-/, `/p/${changes.id}-`)
+      : base.url
+  return Object.fromEntries(
+    Object.entries({ ...base, url, ...changes }).filter(
+      ([, value]) => value !== undefined,
+    ),
+  )
 }
 
 /**
