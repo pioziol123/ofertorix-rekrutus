@@ -1,9 +1,10 @@
 /**
- * A small reader of the public JazzHR job pages (JZ): it finds elements by
+ * A small reader of the public job pages of the services whose ads are read
+ * from HTML (JazzHR, JZ; Breezy HR's ad pages, BZ): it finds elements by
  * their name and attributes and gives their inner HTML or their text. It is
  * no general HTML parser: comments, scripts and styles are left out first,
  * and an element's end is the closing tag that balances the tags of the same
- * name opened inside it, which the pages JazzHR writes always close.
+ * name opened inside it, which the pages these services write always close.
  */
 export type HtmlElement = {
   name: string

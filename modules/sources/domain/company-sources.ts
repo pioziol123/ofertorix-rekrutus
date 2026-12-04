@@ -28,6 +28,7 @@ export const companyListServices = {
   workday: { name: 'Workday' },
   rippling: { name: 'Rippling' },
   jazzhr: { name: 'JazzHR' },
+  breezyhr: { name: 'Breezy HR' },
 } as const
 
 export type CompanyListService = keyof typeof companyListServices
@@ -130,6 +131,13 @@ export type RipplingCompanySource = Entry & { service: 'rippling' }
  */
 export type JazzHrCompanySource = Entry & { service: 'jazzhr' }
 
+/**
+ * A company list on Breezy HR (BZ-R01). `company` is the company's
+ * identifier, the first label of its own Breezy HR address
+ * `<company>.breezy.hr`, on which its list and its ads are read.
+ */
+export type BreezyHrCompanySource = Entry & { service: 'breezyhr' }
+
 export type CompanySource =
   | LeverCompanySource
   | AshbyCompanySource
@@ -141,6 +149,7 @@ export type CompanySource =
   | WorkdayCompanySource
   | RipplingCompanySource
   | JazzHrCompanySource
+  | BreezyHrCompanySource
 
 /**
  * The source id `<service>-<company identifier>`, e.g. `lever-1inch`. Ashby

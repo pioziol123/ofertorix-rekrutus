@@ -1,6 +1,7 @@
 import type {
   AshbyCompanySource,
   BambooHrCompanySource,
+  BreezyHrCompanySource,
   CompanySource,
   GreenhouseCompanySource,
   JazzHrCompanySource,
@@ -15,7 +16,7 @@ import type {
 /**
  * The entries of the list of company sources (CL-R01, L1-R01, AS-R01,
  * GH-R01, BH-R01, TT-R01, WK-R01, RC-R01, WD-R01,
- * RP-R01, JZ-R01). Adding a company on a service with a connector is a new entry here and needs no
+ * RP-R01, JZ-R01, BZ-R01). Adding a company on a service with a connector is a new entry here and needs no
  * other change; a withdrawn company is disabled, not removed (CL-R12).
  */
 const lever = (
@@ -119,6 +120,16 @@ const rippling = (
 
 const jazzhr = (company: string, companyName: string): JazzHrCompanySource => ({
   service: 'jazzhr',
+  company,
+  companyName,
+  enabled: true,
+})
+
+const breezyhr = (
+  company: string,
+  companyName: string,
+): BreezyHrCompanySource => ({
+  service: 'breezyhr',
   company,
   companyName,
   enabled: true,
@@ -310,4 +321,6 @@ export const companySources: readonly CompanySource[] = [
   rippling('highlight-careers', 'Highlight'),
   jazzhr('digitalalchemylimited', 'Digital Alchemy'),
   jazzhr('codekeeper', 'Codekeeper'),
+  breezyhr('social-discovery-ventures', 'Social Discovery Group'),
+  breezyhr('alliance', 'Alliance'),
 ]

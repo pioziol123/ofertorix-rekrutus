@@ -5,7 +5,7 @@ import {
   hasClass,
   readablePage,
   textOf,
-} from './page.ts'
+} from '../company-list/page.ts'
 
 export const unexpectedShape = 'JazzHR response has an unexpected shape'
 

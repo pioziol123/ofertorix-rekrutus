@@ -4,6 +4,7 @@ import {
 } from '../../../domain/company-sources.ts'
 import { createAshbyConnector } from '../ashby/connector.ts'
 import { createBambooHrConnector } from '../bamboohr/connector.ts'
+import { createBreezyHrConnector } from '../breezyhr/connector.ts'
 import type { SourceConnector } from '../connector.ts'
 import { createGreenhouseConnector } from '../greenhouse/connector.ts'
 import { createJazzHrConnector } from '../jazzhr/connector.ts'
@@ -50,6 +51,8 @@ export function createCompanyListConnectors(
         return createRipplingConnector(entry, transport)
       case 'jazzhr':
         return createJazzHrConnector(entry, transport)
+      case 'breezyhr':
+        return createBreezyHrConnector(entry, transport)
     }
   })
 }

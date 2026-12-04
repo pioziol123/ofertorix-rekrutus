@@ -1,0 +1,491 @@
+{
+  "list": [
+    {
+      "id": "f5a49934b06701",
+      "friendly_id": "f5a49934b06701-cloudtech-client-1-senior-devops-engineer-msp",
+      "name": "CloudTech Client #1 | Senior DevOps Engineer - MSP",
+      "url": "https://sd-solutions.breezy.hr/p/f5a49934b06701-cloudtech-client-1-senior-devops-engineer-msp",
+      "published_date": "2026-11-13T07:19:09.826Z",
+      "type": {
+        "id": "fullTime",
+        "name": "Full-Time"
+      },
+      "location": {
+        "id": "20b4624944e3",
+        "country": {
+          "name": "Poland",
+          "id": "PL"
+        },
+        "primary": true,
+        "is_remote": true,
+        "remote_details": {
+          "value": "remote",
+          "label": "Fully remote, no location restrictions"
+        },
+        "name": "Poland"
+      },
+      "department": "",
+      "salary": "",
+      "company": {
+        "name": "SD Solutions",
+        "logo_url": null,
+        "friendly_id": "sd-solutions",
+        "isMultipleLocationsEnabled": true
+      },
+      "locations": [
+        {
+          "id": "20b4624944e3",
+          "country": {
+            "name": "Poland",
+            "id": "PL"
+          },
+          "primary": true,
+          "is_remote": true,
+          "remote_details": {
+            "value": "remote",
+            "label": "Fully remote, no location restrictions"
+          },
+          "name": "Poland"
+        },
+        {
+          "id": "3171ce109583",
+          "country": {
+            "id": "PL",
+            "name": "Польща"
+          },
+          "state": {
+            "id": "Województwo mazowieckie",
+            "name": "Województwo mazowieckie"
+          },
+          "city": "Warszawa",
+          "primary": false,
+          "is_remote": true,
+          "remote_details": {
+            "value": "remote",
+            "label": "Fully remote, no location restrictions"
+          },
+          "streetAddress": {
+            "location": "Chłodna 51, 00-867 Warszawa, Польща",
+            "components": [
+              {
+                "long_name": "51",
+                "short_name": "51",
+                "types": [
+                  "street_number"
+                ]
+              },
+              {
+                "long_name": "Chłodna",
+                "short_name": "Chłodna",
+                "types": [
+                  "route"
+                ]
+              },
+              {
+                "long_name": "Wola",
+                "short_name": "Wola",
+                "types": [
+                  "political",
+                  "sublocality",
+                  "sublocality_level_1"
+                ]
+              },
+              {
+                "long_name": "Warszawa",
+                "short_name": "Warszawa",
+                "types": [
+                  "locality",
+                  "political"
+                ]
+              },
+              {
+                "long_name": "Powiat Warszawa",
+                "short_name": "Powiat Warszawa",
+                "types": [
+                  "administrative_area_level_2",
+                  "political"
+                ]
+              },
+              {
+                "long_name": "Województwo mazowieckie",
+                "short_name": "Województwo mazowieckie",
+                "types": [
+                  "administrative_area_level_1",
+                  "political"
+                ]
+              },
+              {
+                "long_name": "Польща",
+                "short_name": "PL",
+                "types": [
+                  "country",
+                  "political"
+                ]
+              },
+              {
+                "long_name": "00-867",
+                "short_name": "00-867",
+                "types": [
+                  "postal_code"
+                ]
+              }
+            ]
+          },
+          "name": "Warszawa, Województwo mazowieckie"
+        }
+      ]
+    },
+    {
+      "id": "91a29738f15501",
+      "friendly_id": "91a29738f15501-behavioral-ai-solutions-client-1-senior-data-ai-scientist",
+      "name": "Behavioral AI Solutions Client #1 | Senior Data & AI Scientist",
+      "url": "https://sd-solutions.breezy.hr/p/91a29738f15501-behavioral-ai-solutions-client-1-senior-data-ai-scientist",
+      "published_date": "2026-11-13T12:05:19.144Z",
+      "type": {
+        "id": "fullTime",
+        "name": "Full-Time"
+      },
+      "location": {
+        "country": {
+          "name": "Georgia",
+          "id": "GE"
+        },
+        "primary": true,
+        "is_remote": true,
+        "remote_details": {
+          "value": "remote-location",
+          "label": "Fully remote, within chosen location(s)"
+        },
+        "name": "Georgia"
+      },
+      "department": "Software Development",
+      "salary": "",
+      "company": {
+        "name": "SD Solutions",
+        "logo_url": null,
+        "friendly_id": "sd-solutions",
+        "isMultipleLocationsEnabled": true
+      },
+      "locations": [
+        {
+          "country": {
+            "name": "Georgia",
+            "id": "GE"
+          },
+          "primary": true,
+          "is_remote": true,
+          "remote_details": {
+            "value": "remote-location",
+            "label": "Fully remote, within chosen location(s)"
+          },
+          "name": "Georgia",
+          "id": "a9b195d61d96"
+        },
+        {
+          "country": {
+            "name": "Poland",
+            "id": "PL"
+          },
+          "primary": false,
+          "is_remote": true,
+          "remote_details": {
+            "value": "remote-location",
+            "label": "Fully remote, within chosen location(s)"
+          },
+          "name": "Poland",
+          "id": "7978e05d3893"
+        }
+      ]
+    },
+    {
+      "id": "c5dc555a1a4901",
+      "friendly_id": "c5dc555a1a4901-cloudsec-client-1-backend-team-lead",
+      "name": "CloudSec Client #1 | Backend Team Lead",
+      "url": "https://sd-solutions.breezy.hr/p/c5dc555a1a4901-cloudsec-client-1-backend-team-lead",
+      "published_date": "2026-11-04T10:36:52.331Z",
+      "type": {
+        "id": "fullTime",
+        "name": "Full-Time"
+      },
+      "location": {
+        "country": {
+          "name": "Poland",
+          "id": "PL"
+        },
+        "city": "Warsaw",
+        "primary": true,
+        "is_remote": true,
+        "remote_details": {
+          "value": "hybrid",
+          "label": "Hybrid (Some remote, some in person)"
+        },
+        "name": "Warsaw, PL",
+        "id": "dc9649797dfe"
+      },
+      "department": "Development",
+      "salary": "",
+      "company": {
+        "name": "SD Solutions",
+        "logo_url": null,
+        "friendly_id": "sd-solutions",
+        "isMultipleLocationsEnabled": true
+      },
+      "locations": [
+        {
+          "country": {
+            "name": "Poland",
+            "id": "PL"
+          },
+          "city": "Warsaw",
+          "primary": true,
+          "is_remote": true,
+          "remote_details": {
+            "value": "hybrid",
+            "label": "Hybrid (Some remote, some in person)"
+          },
+          "name": "Warsaw, PL",
+          "id": "dc9649797dfe"
+        },
+        {
+          "country": {
+            "name": "Poland",
+            "id": "PL"
+          },
+          "city": "Wroclaw",
+          "primary": false,
+          "is_remote": true,
+          "remote_details": {
+            "value": "hybrid",
+            "label": "Hybrid (Some remote, some in person)"
+          },
+          "name": "Wroclaw, PL",
+          "id": "02f1c5531256"
+        }
+      ]
+    },
+    {
+      "id": "324481e2ec8601",
+      "friendly_id": "324481e2ec8601-fintech-client-4-senior-java-developer",
+      "name": "FinTech Client #4 | Senior Java Developer",
+      "url": "https://sd-solutions.breezy.hr/p/324481e2ec8601-fintech-client-4-senior-java-developer",
+      "published_date": "2026-12-03T08:00:24.618Z",
+      "type": {
+        "id": "fullTime",
+        "name": "Full-Time"
+      },
+      "location": {
+        "country": {
+          "name": "Poland",
+          "id": "PL"
+        },
+        "city": "Warsaw",
+        "primary": true,
+        "is_remote": false,
+        "name": "Warsaw, PL",
+        "id": "071cb71142eb"
+      },
+      "department": "Software Development",
+      "salary": "",
+      "company": {
+        "name": "SD Solutions",
+        "logo_url": null,
+        "friendly_id": "sd-solutions",
+        "isMultipleLocationsEnabled": true
+      },
+      "locations": [
+        {
+          "country": {
+            "name": "Poland",
+            "id": "PL"
+          },
+          "city": "Warsaw",
+          "primary": true,
+          "is_remote": false,
+          "name": "Warsaw, PL",
+          "id": "071cb71142eb"
+        },
+        {
+          "country": {
+            "name": "Poland",
+            "id": "PL"
+          },
+          "primary": false,
+          "is_remote": false,
+          "name": "Poland",
+          "id": "f9772627bcc3"
+        }
+      ]
+    },
+    {
+      "id": "23ca9d95d05c01",
+      "friendly_id": "23ca9d95d05c01-healthtech-client-1-junior-patient-advocate-co",
+      "name": "HealthTech Client #1 | Junior Patient Advocate (CO)",
+      "url": "https://sd-solutions.breezy.hr/p/23ca9d95d05c01-healthtech-client-1-junior-patient-advocate-co",
+      "published_date": "2026-12-02T20:49:51.568Z",
+      "type": {
+        "id": "fullTime",
+        "name": "Full-Time"
+      },
+      "location": {
+        "id": "13f06bd463e4",
+        "country": {
+          "name": "Argentina",
+          "id": "AR"
+        },
+        "primary": true,
+        "is_remote": false,
+        "name": "Argentina"
+      },
+      "department": "Operations",
+      "salary": "",
+      "company": {
+        "name": "SD Solutions",
+        "logo_url": null,
+        "friendly_id": "sd-solutions",
+        "isMultipleLocationsEnabled": true
+      },
+      "locations": [
+        {
+          "id": "e69ecdb9439f",
+          "country": {
+            "name": "Colombia",
+            "id": "CO"
+          },
+          "city": "Medellin",
+          "primary": false,
+          "is_remote": false,
+          "name": "Medellin, CO"
+        },
+        {
+          "id": "06ba1ff3f6ce",
+          "country": {
+            "name": "Peru",
+            "id": "PE"
+          },
+          "city": "Lima",
+          "primary": false,
+          "is_remote": false,
+          "name": "Lima, PE"
+        },
+        {
+          "id": "104f5b280735",
+          "country": {
+            "name": "Mexico",
+            "id": "MX"
+          },
+          "primary": false,
+          "is_remote": false,
+          "name": "Mexico"
+        },
+        {
+          "id": "13f06bd463e4",
+          "country": {
+            "name": "Argentina",
+            "id": "AR"
+          },
+          "primary": true,
+          "is_remote": false,
+          "name": "Argentina"
+        },
+        {
+          "id": "9c1bbb9aebc3",
+          "country": {
+            "name": "Ecuador",
+            "id": "EC"
+          },
+          "primary": false,
+          "is_remote": false,
+          "name": "Ecuador"
+        }
+      ]
+    },
+    {
+      "id": "53e05054815c01",
+      "friendly_id": "53e05054815c01-workforcetech-client-1-professional-services-manager-offline-online",
+      "name": "WorkforceTech Client #1 | Professional Services Manager (Offline & Online)",
+      "url": "https://sd-solutions.breezy.hr/p/53e05054815c01-workforcetech-client-1-professional-services-manager-offline-online",
+      "published_date": "2026-12-03T08:01:48.564Z",
+      "type": {
+        "id": "fullTime",
+        "name": "Full-Time"
+      },
+      "location": {
+        "country": {
+          "name": "Argentina",
+          "id": "AR"
+        },
+        "primary": true,
+        "is_remote": true,
+        "name": "Argentina",
+        "id": "270f24f8fa46",
+        "remote_details": {
+          "value": "remote-location",
+          "label": "Fully remote, within chosen location(s)"
+        }
+      },
+      "department": "Operations",
+      "salary": "",
+      "company": {
+        "name": "SD Solutions",
+        "logo_url": null,
+        "friendly_id": "sd-solutions",
+        "isMultipleLocationsEnabled": true
+      },
+      "locations": [
+        {
+          "country": {
+            "name": "Colombia",
+            "id": "CO"
+          },
+          "primary": false,
+          "is_remote": true,
+          "name": "Colombia",
+          "id": "b07750ad64f3",
+          "remote_details": {
+            "value": "remote-location",
+            "label": "Fully remote, within chosen location(s)"
+          },
+          "job_id": "53e05054815c01-b07750ad64f3-1794495553355"
+        },
+        {
+          "country": {
+            "name": "Argentina",
+            "id": "AR"
+          },
+          "primary": true,
+          "is_remote": true,
+          "name": "Argentina",
+          "id": "270f24f8fa46",
+          "remote_details": {
+            "value": "remote-location",
+            "label": "Fully remote, within chosen location(s)"
+          },
+          "job_id": "53e05054815c01-270f24f8fa46-1794495553355"
+        },
+        {
+          "country": {
+            "name": "Brazil",
+            "id": "BR"
+          },
+          "primary": false,
+          "is_remote": true,
+          "remote_details": {
+            "value": "remote-location",
+            "label": "Fully remote, within chosen location(s)"
+          },
+          "name": "Brazil",
+          "id": "eb7483cf01af",
+          "job_id": "53e05054815c01-eb7483cf01af-1794495553355"
+        }
+      ]
+    }
+  ],
+  "ads": {
+    "f5a49934b06701": "<!DOCTYPE html><html lang=\"en\"><head><title>CloudTech Client #1 | Senior DevOps Engineer - MSP at SD Solutions</title></head><body class=\"breezy-portal undefined breezy-portal-bold\"><div class=\"banner\"><h1>CloudTech Client #1 | Senior DevOps Engineer - MSP</h1><ul class=\"meta\"><li class=\"type\"><i class=\"fa fa-building\"></i><span class=\"polygot\">%LABEL_POSITION_TYPE_FULL_TIME%</span></li></ul><br><ul class=\"meta\"><li class=\"location\"><i class=\"fa fa-map-marker\"></i><span>Poland / Warszawa, Województwo mazowieckie</span><span class=\"spacer\"> - </span><i class=\"fa fa-wifi\"></i><span class=\"polygot\">%LABEL_POSITION_TYPE_REMOTE_ANY%</span></li></ul></div><div class=\"description\"><p><span style=\"\">On behalf of </span><b><strong>CloudTech Client #1</strong></b><span style=\"\">, SD Solutions is looking for a talented </span><b><strong>Senior DevOps Engineer - MSP </strong></b><span style=\"\">to design, build, deploy, and maintain complex cloud environments for our customers using innovative automation tools and cutting-edge technologies.</span></p><p><span style=\"\">As a Senior DevOps Engineer, you will be responsible for architecting, maintaining, and evolving AWS cloud infrastructures, implementing and optimizing monitoring and alerting, troubleshooting issues, and developing automation to improve efficiency and reliability across environments.</span></p><p><span style=\"\">At AllCloud, our DevOps Engineers work with the latest and most advanced technologies. Some of the stacks we master daily for our customers include AWS, Docker, Kubernetes, Jenkins, CI/CD, Terraform, Ansible, Lambda, Python, Go, AI/ML, Big Data, IoT, and more - all while occasionally enjoying a game of 8-Ball or Nintendo Switch to keep things fun and collaborative.</span></p><p><i><em>SD Solutions is a staffing company operating globally. Contact us to get more details about the benefits we offer.</em></i></p><p><b><strong>Responsibilities:</strong></b></p><ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Design and implement tailor-made cloud architectures based on customer needs.</span></li><li value=\"2\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Manage multiple customer environments while adhering to industry best practices.</span></li><li value=\"3\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Act as a trusted technical advisor to customers, ensuring alignment with business goals.</span></li><li value=\"4\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Deploy advanced cloud services and automation solutions.</span></li><li value=\"5\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Implement and maintain infrastructure automation and configuration management tools.</span></li><li value=\"6\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Maintain a continuous feedback loop with customers to ensure deliveries meet expectations.</span></li><li value=\"7\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Debug, troubleshoot, and resolve complex technical issues.</span></li><li value=\"8\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Design, set up, and maintain large-scale monitoring and logging solutions.</span></li></ul><p><b><strong>Requirements:</strong></b></p><ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">3+ years of hands-on experience with cloud providers (e.g., AWS, GCP).</span></li><li value=\"2\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">3+ years of professional IT experience, with a strong Linux and networking background.</span></li><li value=\"3\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Proven experience in a customer-facing role.</span></li><li value=\"4\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Experience with security products (e.g., Firewalls, Web Gateways, Proxies).</span></li><li value=\"5\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Strong experience with container technologies (Kubernetes, EKS, ECS, Swarm, Docker, etc.).</span></li><li value=\"6\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Familiarity with Agile methodology.</span></li><li value=\"7\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Proficiency in scripting with at least two languages: Python, Java, Bash, or PowerShell.</span></li><li value=\"8\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Demonstrated creative troubleshooting and problem-solving skills.</span></li><li value=\"9\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Fast learner with the ability to adapt to new technologies and domains.</span></li><li value=\"10\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Strong foundations in Git and GitFlow methodologies.</span></li><li value=\"11\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Experience with CI/CD platforms (Jenkins, CircleCI, CodePipeline, etc.).</span></li><li value=\"12\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Hands-on experience with Infrastructure as Code (IaC) tools (Terraform, CloudFormation, CDK, Serverless</span></li><li value=\"13\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Framework).</span></li><li value=\"14\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Knowledge of serverless architectures</span><b><strong>.</strong></b></li></ul><p><b><strong>Advantages:</strong></b></p><ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Experience with system monitoring platforms (Datadog, Prometheus).</span></li><li value=\"2\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Experience with centralized logging platforms (ELK / OpenSearch).</span></li><li value=\"3\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Familiarity with GitOps methodologies (ArgoCD, Flux).</span></li><li value=\"4\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Strong information security orientation.</span></li><li value=\"5\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">AWS certifications (Associate, Professional, or Specialty).</span></li><li value=\"6\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Experience managing production-grade environments.</span></li><li value=\"7\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Knowledge of AWS security tools and best practices (Security Hub, AWS Config, WAF, Shield, etc.).</span></li><li value=\"8\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Familiarity with AWS Landing Zone and multi-account strategy.</span></li><li value=\"9\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">CKA / CKAD certifications.</span></li><li value=\"10\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Eligible for or holding a security clearance.</span></li></ul><p><b><strong>About the company:</strong></b></p><p><span style=\"\">A global professional services company specializing in cloud enablement and digital transformation. An accredited partner at the highest tier with leading cloud, CRM, and data platform providers, the company helps organizations connect front and back offices through cloud adoption, data strategy, and analytics — delivering end-to-end managed services and consulting.</span></p><p><span style=\"\">By applying for this position, you agree to the terms outlined in our Privacy Policy. Please take a moment to review our Privacy Policy </span><a href=\"https://sd-solutions.breezy.hr/privacy-notice\" rel=\"noopener noreferrer\" class=\"editor-link\" dir=\"ltr\"><span style=\"\">https://sd-solutions.breezy.hr/privacy-notice</span></a><span style=\"\">, and make sure you understand its contents. If you have any questions or concerns regarding our Privacy Policy, please feel free to contact us.</span><br></p></div></body></html>",
+    "91a29738f15501": "<!DOCTYPE html><html lang=\"en\"><head><title>Behavioral AI Solutions Client #1 | Senior Data &amp; AI Scientist at SD Solutions</title></head><body class=\"breezy-portal undefined breezy-portal-bold\"><div class=\"banner\"><h1>Behavioral AI Solutions Client #1 | Senior Data &amp; AI Scientist</h1><ul class=\"meta\"><li class=\"type\"><i class=\"fa fa-building\"></i><span class=\"polygot\">%LABEL_POSITION_TYPE_FULL_TIME%</span></li><li class=\"department\"><i class=\"fa fa-building\"></i><span>Software Development</span></li></ul><br><ul class=\"meta\"><li class=\"location\"><i class=\"fa fa-map-marker\"></i><span>Georgia / Poland</span><span class=\"spacer\"> - </span><i class=\"fa fa-wifi\"></i><span class=\"polygot\">%LABEL_POSITION_TYPE_REMOTE_WITHIN%</span></li></ul></div><div class=\"description\"><p><span style=\"\">On behalf of </span><b><strong>Behavioral AI Solutions Client #1 </strong></b><span style=\"\">, SD Solutions is looking for a talented </span><b><strong>Senior Data &amp; AI Scientist</strong></b><span style=\"\"> to take ownership of two of our core behavioral-modeling efforts end to end: a user-conditioned Trader World Model that learns a high-fidelity latent representation of each trader and reproduces their multi-horizon behavioral distributions, and a large-scale sequence forecaster that predicts each user's next-horizon trading activity from their intraday behavior.</span></p><p><i><em>SD Solutions is a staffing company operating globally. Contact us to get more details about the benefits we offer.</em></i></p><p><span style=\"\">This is a hands-on modeling role. You will own the full lifecycle—data, representation learning, training, large-scale experimentation, and rigorous evaluation—for transformer-based models trained on hundreds of millions of behavioral samples on GPU’s.</span></p><p><span style=\"\">We are specifically looking for candidates with practical experience training deep sequence and foundation models. This includes designing training pipelines, running large-scale experiments, modeling full behavioral distributions (not just point estimates), and understanding the real challenges of modern transformer training.</span></p><p><span style=\"\">This is not an AI integration or prompt engineering role. We are looking for engineers and scientists who have built, trained, and evaluated models themselves, and who hold their results to a high evidentiary bar.</span></p><p><b><strong>Responsibilities:</strong></b></p><ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Train, fine-tune, and evaluate transformer-based sequence models for behavioral prediction on large-scale trading data.</span></li><li value=\"2\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Design feature representations and embedding strategies for structured, event-sequence behavioral signals.</span></li><li value=\"3\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Model full multi-horizon behavioral distributions (activity, volume, PnL, exposure, hold time) rather than single point or label predictions.</span></li><li value=\"4\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Build and beat a rigorous baseline ladder; design leakage-safe, chronologically split evaluation that earns each claim of improvement.</span></li><li value=\"5\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Optimize large-scale GPU training pipelines (throughput, memory, dataloading, checkpoint/resume, cost) on Vertex AI.</span></li><li value=\"6\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Collaborate closely with psychologists, bioinformaticians, AI engineers, and researchers to translate theory into production-grade AI systems.</span></li></ul><p><b><strong>Requirements:</strong></b></p><p><i><b><strong>Experience</strong></b></i></p><ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">6+ years of experience in Data Science, Machine Learning, or AI.</span></li><li value=\"2\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Hands-on experience training deep sequence models (Transformers/attention) and/or fine-tuning foundation models.</span></li><li value=\"3\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Strong experience with PyTorch and modern deep learning workflows (Lightning a plus).</span></li><li value=\"4\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Experience with distributional and representation learning—modeling latent structure and full distributions, not just labels.</span></li><li value=\"5\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Experience designing, running, and analyzing large-scale ML experiments.</span></li><li value=\"6\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Demonstrated ownership of the complete modeling lifecycle, from data preparation through training, evaluation, and iteration.</span></li></ul><p><i><b><strong>Technical Skills</strong></b></i></p><ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Expert-level Python.</span></li><li value=\"2\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Strong understanding of deep learning, representation learning, and statistical modeling.</span></li><li value=\"3\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Experience with high-dimensional and event-sequence / temporal datasets.</span></li><li value=\"4\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Ability to design rigorous evaluation methodologies—chronological/held-out splits, leakage control, purge gaps, and honest baseline comparison.</span></li><li value=\"5\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Comfort with cloud GPU training and its real-world failure modes (throughput bottlenecks, OOM, dataloader/prefetch, checkpoint/resume, cost control).</span></li></ul><p><b><strong>Advantages:</strong></b></p><ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Zero-inflated / heavy-tailed / hurdle modeling and calibration for sparse targets.</span></li><li value=\"2\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">World-model or model-based / latent-transition (JEPA-style) modeling.</span></li><li value=\"3\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Experience with financial, trading, or high-frequency behavioral data.</span></li><li value=\"4\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Background in behavioral science, psychology, economics, or cognitive modeling.</span></li><li value=\"5\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Experience with distributed GPU training (FSDP, DeepSpeed, Accelerate, DDP, etc.) and optimizing large-scale training workloads.</span></li><li value=\"6\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Experience with LoRA, QLoRA, PEFT, RLHF, or other foundation model adaptation techniques.</span></li><li value=\"7\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Publications or open-source contributions related to sequence models or foundation models.</span></li></ul><p><b><strong>Who This Role Fits:</strong></b></p><ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Someone who genuinely enjoys training large AI models—not just integrating AI APIs.</span></li><li value=\"2\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">A researcher or engineer who likes experimenting with model architectures, training strategies, and evaluation methodologies.</span></li><li value=\"3\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Someone who thinks in terms of representations, distributions, latent structure, and generalization.</span></li><li value=\"4\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Someone who holds a high evidentiary bar—prefers a model that provably beats a strong baseline over an impressive-sounding architecture.</span></li><li value=\"5\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">A hands-on builder who enjoys working at the intersection of research and production.</span></li><li value=\"6\" class=\"editor-listitem\" dir=\"ltr\"><span style=\"\">Someone excited to own a hard, open-ended behavioral-modeling problem from the ground up.</span></li></ul><p><b><strong>About the company:</strong></b></p><p><span style=\"\">We are is an innovative Behavioral AI Solutions company building the next generation of AI systems designed to understand and predict human behavior. NDA, Behavioral AI Solutions, develops proprietary Large Behavioral Models (LBMs) that go beyond traditional language models by predicting human decisions and actions across complex real-world environments. Its technology combines behavioral science, psychology, and advanced machine learning to create sophisticated predictive models. The team works across the full AI development lifecycle, including large-scale data curation, representation learning, model training, fine-tuning, evaluation, and deployment. </span></p><p><span style=\"\">NDA, Behavioral AI Solutions focuses on building transformer-based foundation models trained on massive behavioral datasets using advanced GPU infrastructure. Its solutions are designed to support high-impact applications across finance, defense, enterprise decision support, and other industries. The company brings together interdisciplinary experts to transform cutting-edge research into scalable, production-ready AI systems.</span></p><p><i><em>By applying for this position, you agree to the terms outlined in our Privacy Policy. Please take a moment to review our Privacy Policy </em></i><a href=\"https://sd-solutions.breezy.hr/privacy-notice\" rel=\"noopener noreferrer\" class=\"editor-link\" dir=\"ltr\"><i><em>https://sd-solutions.breezy.hr/privacy-notice</em></i></a><i><em>, and make sure you understand its contents. If you have any questions or concerns regarding our Privacy Policy, please feel free to contact us.</em></i><br></p></div></body></html>",
+    "c5dc555a1a4901": "<!DOCTYPE html><html lang=\"en\"><head><title>CloudSec Client #1 | Backend Team Lead at SD Solutions</title></head><body class=\"breezy-portal undefined breezy-portal-bold\"><div class=\"banner\"><h1>CloudSec Client #1 | Backend Team Lead</h1><ul class=\"meta\"><li class=\"type\"><i class=\"fa fa-building\"></i><span class=\"polygot\">%LABEL_POSITION_TYPE_FULL_TIME%</span></li><li class=\"department\"><i class=\"fa fa-building\"></i><span>Development</span></li></ul><br><ul class=\"meta\"><li class=\"location\"><i class=\"fa fa-map-marker\"></i><span>Warsaw, PL / Wroclaw, PL</span><span class=\"spacer\"> - </span><i class=\"fa fa-wifi\"></i><span class=\"polygot\">%LABEL_POSITION_TYPE_REMOTE_HYBRID%</span></li></ul></div><div class=\"description\"><p>On behalf of <strong>CloudSec Client #1</strong>, SD Solutions is looking for a talented <strong>Backend Team Lead.</strong><br></p>\n<p><em>SD Solutions is a staffing company operating globally. Contact us to get more details about the benefits we offer.</em></p>\n<p>In this role, you will combine hands-on technical leadership with people management, while tackling complex engineering challenges on a daily basis. The team is responsible for designing, building, and continuously improving scalable backend systems in a cloud-native environment.</p><p>You will work with all major cloud providers (AWS, GCP, Azure) and lead development using cutting-edge technologies such as Kubernetes, Kafka, ElasticSearch, Redis, Azure ADX, RabbitMQ, and more. This is a key leadership role with direct impact on architecture, delivery, and team growth.<strong><br></strong></p>\n\n\n\n\n<p><strong>Responsibilities:</strong></p>\n\n\n\n\n\n<ul><li>Responsible for the entire lifecycle of the projects, from initial design and development to deployment, monitoring and maintenance in the production environment </li><li>Contributing to technological and architectural decisions</li><li>Conducting design and code reviews</li><li>Analyzing and improving efficiency, scalability, and stability of various backend system components</li><li>Interfacing with other teams (e.g. Frontend, DevOps, Research, Product) to deliver best-in-class features<strong><br></strong></li></ul>\n\n<p><strong>Requirements:<br></strong></p>\n\n\n\n\n\n\n\n\n\n\n\n<ul><li>Bachelor of Science in Computer Science/Software Engineering or related field<strong><br></strong></li><li><strong>5+ years of experience with Backend Engineering</strong><strong> in a high-level programming language</strong> (e.g. Java, C#, Python, Go)</li><li><strong>3+ years of experience as a Team Lead</strong></li><li>Experience with cloud platforms and products (e.g. AWS, GCP and Azure)</li><li>Experience implementing data-intensive systems (message queue technologies)</li><li>Experience with microservices-based architecture<strong></strong></li></ul>\n\n<p><strong><strong>Advantages:</strong></strong><br></p><ul><li>Experience in the cybersecurity industry - advantage.<br></li></ul>\n<p><strong>About the company:</strong><br></p>\n<p>A next-generation cloud security platform that leverages runtime context to identify and prioritize critical risks. Unlike conventional tools, it uses runtime data proactively for risk prioritization and posture insights, with eBPF-powered sensors. Capabilities include agentless cloud posture discovery, real-time threat protection, and integrated API security — providing end-to-end protection from misconfigurations to malware defense.</p>\n<p><em>By applying for this position, you agree to the terms outlined in our Privacy Policy. Please take a moment to review our Privacy Policy <a href=\"https://sd-solutions.breezy.hr/privacy-notice\" rel=\"noopener noreferrer\" data-token-index=\"1\" tabindex=\"0\" data-faitracker-click-bind=\"true\">https://sd-solutions.breezy.hr/privacy-notice</a>, and make sure you understand its contents. If you have any questions or concerns regarding our Privacy Policy, please feel free to contact us.</em><strong><br></strong></p></div></body></html>",
+    "324481e2ec8601": "<!DOCTYPE html><html lang=\"en\"><head><title>FinTech Client #4 | Senior Java Developer at SD Solutions</title></head><body class=\"breezy-portal undefined breezy-portal-bold\"><div class=\"banner\"><h1>FinTech Client #4 | Senior Java Developer</h1><ul class=\"meta\"><li class=\"type\"><i class=\"fa fa-building\"></i><span class=\"polygot\">%LABEL_POSITION_TYPE_FULL_TIME%</span></li><li class=\"department\"><i class=\"fa fa-building\"></i><span>Software Development</span></li></ul><br><ul class=\"meta\"><li class=\"location\"><i class=\"fa fa-map-marker\"></i><span>Warsaw, PL / Poland</span></li></ul></div><div class=\"description\"><p>On behalf of<strong> FinTech</strong><strong> Client #4</strong>, SD Solutions is looking for a talented <strong></strong><strong>Senior Java Developer</strong></p>\n<p><em>SD Solutions is a staffing company operating globally. Contact us to get more details about the benefits we offer.</em></p>\n<p><strong>Responsibilities:</strong></p>\n\n\n\n<ul><li>Work as a Senior Java Engineer for an <strong>online card payment system</strong> that processes <strong>millions of transactions a day</strong> for 1000+ merchants in 160 currencies, with <strong>99,995% uptime </strong></li><li>Work with technologies such as: <strong>Java, Kotlin, Spring, Hibernate, SQL, Selenium, Gradle, AWS </strong></li><li>Building new features and automated tests with the<strong> highest attention to code quality</strong> and Continuous Delivery rules </li><li>Finding and improving solutions for both technical and business issues </li><li>Working with highly skilled specialists with the most efficient technologies and tools <strong><br></strong></li></ul>\n<p><strong>Requirements:<br></strong></p>\n\n\n\n\n\n\n<ul><li>At least <strong>5 years</strong> of hands-on Java development experience - not only coding but also problem-solving with a medium to high level of autonomy in projects </li><li>High level of expertise in Java and a solid knowledge of the listed technologies/tools </li><li>Academic degree in IT/programming field </li><li>Proven track record of delivering <strong>high-quality code</strong> with attention to <strong>scalability</strong>\nand <strong>reliability</strong>. </li><li>Strong <strong>analytical skills</strong> and a predisposition for innovative thinking </li><li>Decision-making approach and a goal-oriented attitude </li><li>Fluency in<strong> English</strong> </li><li>An open-minded and easygoing personality is a must - we like to like each other!<strong></strong></li></ul>\n<p><strong><strong>Advantages:</strong><br></strong></p>\n\n\n\n<ul><li>Technologies: JavaScript (ES7+), React </li><li>Experience in Datadog, OpenSearch, Sentry </li><li>Experience in the payments/fintech industry </li><li>Product-based IT company experience </li><li>Fluency in <strong>Polish</strong></li></ul>\n<p><strong>About the company:</strong><br></p>\n<p>A global fintech company providing unified payment infrastructure and financial services for merchants and consumers worldwide. The platform integrates multiple payment channels into a single solution, combining in-house technology development and product innovation to streamline transactions at scale.</p>\n<p>By applying for this position, you agree to the terms outlined in our Privacy Policy. Please take a moment to review our Privacy Policy <a href=\"https://sd-solutions.breezy.hr/privacy-notice\" rel=\"noopener noreferrer\" data-token-index=\"1\" tabindex=\"0\" data-faitracker-click-bind=\"true\">https://sd-solutions.breezy.hr/privacy-notice</a>, and make sure you understand its contents. If you have any questions or concerns regarding our Privacy Policy, please feel free to contact us.<strong><br></strong></p></div></body></html>",
+    "23ca9d95d05c01": "<!DOCTYPE html><html lang=\"en\"><head><title>HealthTech Client #1 | Junior Patient Advocate (CO) at SD Solutions</title></head><body class=\"breezy-portal undefined breezy-portal-bold\"><div class=\"banner\"><h1>HealthTech Client #1 | Junior Patient Advocate (CO)</h1><ul class=\"meta\"><li class=\"type\"><i class=\"fa fa-building\"></i><span class=\"polygot\">%LABEL_POSITION_TYPE_FULL_TIME%</span></li><li class=\"department\"><i class=\"fa fa-building\"></i><span>Operations</span></li></ul><br><ul class=\"meta\"><li class=\"location\"><i class=\"fa fa-map-marker\"></i><span>Medellin, CO / Lima, PE / Mexico / Argentina / Ecuador</span></li></ul></div><div class=\"description\"><p>On behalf of <strong>NDA, HealthTech Client #1</strong>, SD Solutions is looking for a compassionate and dedicated <strong>Patient Advocate </strong>to help patients navigate the complexities of the healthcare system. </p>\n<p><em>SD Solutions is a staffing company operating globally. Contact us to get more details about the benefits we offer.</em></p>\n<p>Responsibilities include informing patients of their financial options, responding to patient and client queries, enrolling qualified patients into financial assistance programs, and coordinating the delivery of free medications and assistance payments. To be a successful Patient Advocate, you should be highly empathetic, passionate about the well-being of patients, driven to achieve set goals, and have a desire to learn more about the healthcare field.</p>\n<p><strong>Responsibilities:</strong></p>\n<ul><li>Enroll patients in philanthropic aid programs.</li><li>Effectively manage post-enrollment work such as submitting claims or ordering medications. </li><li>Reviewing patient enrollments for accuracy and completeness. </li><li>Escalate and appeal patient assistance denials. </li><li>Order, receive, and log medication orders. </li><li>Coordinate medication deliveries to the designated pharmacy timely.</li><li>Always provide exceptional customer service to both the patient and client. </li><li>Provide patients with information they need to make informed financial decisions about their healthcare. </li><li>Identify opportunities to improve Atlas products and services.<br></li></ul>\n<p><strong>Requirements:</strong></p>\n<ul><li>Proven experience in a high-performance, high-accountability environment. </li><li>Hands-on experience working in<strong> healthcare</strong> is a must.</li><li>High school diploma or equivalent.</li><li>Strong listening and communication skills. </li><li>Excellent written and verbal communication skills in English.</li><li>Proficient in computer skills.</li><li>Attention to detail.</li><li>Ability to offer emotional support and empathy. </li><li>Have a passion for the well-being of patients. </li><li>Pass a standard background check and drug screen.</li><li>Complete medical clearance per health system requirements (includes vaccination mandates). </li><li>Remote positions require a distraction-free office environment that is HIPAA-compliant, where Atlas is professionally represented. </li><li>Schedules aligned to US Monday–Friday, 8:00 AM–5:00 PM Central Time.</li></ul>\n<p><strong>Internet Service Requirements:</strong></p>\n<ul><li>Internet access provided by a cable or fiber provider</li><li>DSL, satellite, and wireless broadband are NOT permitted; however, in an emergency, if there is an internet outage, your mobile hotspot can be used.</li><li>Minimum upload speed of 2 Mbps.</li><li>Minimum download speed of 5 Mbps.</li><li>Maintaining an uninterrupted internet connection is a requirement of the Work From Home position. You may be asked to upgrade your existing service or switch providers to meet the job requirements.<br></li></ul>\n<p><strong>Modem &amp; Router Requirements: </strong></p>\n<p>Our technology department has determined that modem/router combinations (sometimes referred to as a multi-port modem or gateway) often cause connection problems with company-issued phones that can prevent connection. You may need to add a router to your network that meets the following guidelines:</p>\n<ul><li>Ethernet ports wired for gigabit speed connections</li><li>Availability of at least two (2) Ethernet connections to the internet source is required (for your PC and phone). </li><li>Your modem or router must either be in the same room as your workspace or you must have an Ethernet cord long enough to reach your workspace to meet this requirement. Working wirelessly is prohibited.</li></ul>\n<p><strong>About the company:</strong></p>\n<p>A U.S. healthcare company whose mission centers on simplifying patient access to medical care and financial aid programs. The team connects patients with manufacturers' assistance programs and coordinates medication delivery, aiming to remove financial barriers to treatment</p>\n<p><em>By applying for this position, you agree to the terms outlined in our Privacy Policy. Please take a moment to review our Privacy Policy <a data-faitracker-click-bind=\"true\" tabindex=\"0\" data-token-index=\"1\" rel=\"noopener noreferrer\" href=\"https://sd-solutions.breezy.hr/privacy-notice\">https://sd-solutions.breezy.hr/privacy-notice</a>, and make sure you understand its contents. If you have any questions or concerns regarding our Privacy Policy, please feel free to contact us.</em></p></div></body></html>",
+    "53e05054815c01": "<!DOCTYPE html><html lang=\"en\"><head><title>WorkforceTech Client #1 | Professional Services Manager (Offline &amp; Online) at SD Solutions</title></head><body class=\"breezy-portal undefined breezy-portal-bold\"><div class=\"banner\"><h1>WorkforceTech Client #1 | Professional Services Manager (Offline &amp; Online)</h1><ul class=\"meta\"><li class=\"type\"><i class=\"fa fa-building\"></i><span class=\"polygot\">%LABEL_POSITION_TYPE_FULL_TIME%</span></li><li class=\"department\"><i class=\"fa fa-building\"></i><span>Operations</span></li></ul><br><ul class=\"meta\"><li class=\"location\"><i class=\"fa fa-map-marker\"></i><span>Colombia / Argentina / Brazil</span><span class=\"spacer\"> - </span><i class=\"fa fa-wifi\"></i><span class=\"polygot\">%LABEL_POSITION_TYPE_REMOTE_WITHIN%</span></li></ul></div><div class=\"description\"><p>On behalf of <strong> <strong>WorkforceTech Client #1</strong></strong>, SD Solutions is looking for a talented <strong>Professional Services Manager</strong> (combining Online and Offline aspects) to deliver exceptional customer onboarding and configuration support.</p>\n<p>You will meet clients on video calls to understand how their business operates and configure the system together with them in real time — acting as a trusted guide who keeps things clear, simple, and practical, even for non-technical users. At the same time, you will work behind the scenes on execution: receiving clear requirements and ensuring the system is configured accurately, completely, and ready to use before the customer logs in.</p>\n<p>Your goal is straightforward: When the interaction ends (whether live call or backend task), the customer’s account is fully usable for daily operations — nothing half-done. Your work prevents rework, confusion, and customer frustration.</p>\n<p></p>\n<p><em>SD Solutions is a staffing company operating globally. Contact us to get more details about the benefits we offer.</em></p>\n<p><strong>Responsibilities:</strong></p>\n<ul><li><strong></strong>Lead live onboarding and training sessions with customers via video calls (Zoom / Google Meet), understand their business workflows, and configure the system in real time</li><li>\nConfigure Connecteam based on provided requirements (both live and offline): time clocks &amp; attendance rules, schedules &amp; shifts, PTO &amp; payroll policies, forms, checklists, permissions, groups &amp; roles</li><li>Build and set up schedules, rules, forms, templates, and policies</li><li>Upload and manage employee data accurately (via Excel/CSV imports, data migrations from other systems)</li><li>Assist customers with data transitions (e.g., importing schedules from Excel)</li><li>Perform QA and thorough review of setups before go-live; identify blockers and missing inputs early</li><li>Advise customers on best practices to ensure successful adoption</li><li>Clearly document everything configured and any remaining action items</li><li>Coordinate closely with Customer Success, Online/Offline teams, and other departments for smooth handoffs and follow-ups</li><li>Ensure the customer’s account is fully ready for daily operations immediately after onboarding <br></li></ul>\n<ul></ul>\n<p><strong>Requirements:<br></strong></p>\n<ul><li>1+ year of experience in SaaS onboarding, implementation, professional services, technical support, or back-office configuration (required)</li><li>Strong technical aptitude and exceptional attention to detail<br>\n</li><li>Native or near-native English level with excellent presentation and communication skills<br>\n</li><li>Confidence working directly with customers (often non-technical frontline managers)<br>\n</li><li>Ability to break down complex requirements into clear, actionable steps<br>\n</li><li>Highly organized, consistent, and reliable<br>\n</li><li>Fast learner, very tech-savvy, quick to master new tools and systems<br>\n</li><li>Comfortable working US hours (CST/EST time zone) – required for live calls<br>\n</li><li>Previous experience with SaaS configuration, operations, or back-office support – big plus</li></ul>\n<p><strong>Shared Tools &amp; Stack: </strong></p>\n<ul><li><strong></strong>Connecteam platform (web + mobile, online/offline capabilities)</li><li>Excel/CSV for data uploads<br>\n</li><li>Task &amp; project management: Monday.com, Trello, etc.<br>\n</li><li>CRM: HubSpot (familiarity)<br>\n</li><li>Video conferencing: Zoom / Google Meet<br>\n</li><li>Documentation: Notion, Google Docs<br>\n</li><li>AI tools are encouraged and welcomed to boost efficiency<strong></strong></li></ul>\n<p><br><strong></strong><strong>About the company:</strong><br></p>\n<p>A B2B SaaS platform that gives frontline businesses — restaurants, retail chains, cleaning companies, laundries — a single tool to manage their hourly workforce. Features span time clocks, shift scheduling, PTO policies, payroll exports, digital forms, checklists, and permission-based roles for both desktop and mobile use.<br></p>\n\n<p><em>By applying for this position, you agree to the terms outlined in our Privacy Policy. Please take a moment to review our Privacy Policy <a data-faitracker-click-bind=\"true\" tabindex=\"0\" data-token-index=\"1\" rel=\"noopener noreferrer\" href=\"https://sd-solutions.breezy.hr/privacy-notice\">https://sd-solutions.breezy.hr/privacy-notice</a>, and make sure you understand its contents. If you have any questions or concerns regarding our Privacy Policy, please feel free to contact us.</em><strong><br></strong></p></div></body></html>"
+  }
+}
