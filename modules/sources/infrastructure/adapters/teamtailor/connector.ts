@@ -70,6 +70,8 @@ export function createTeamtailorConnector(
       throwIfAborted(signal)
       const host = readHost(parameters, entry)
       const tally = createCompanyListTally({ filtered: false })
+      // ASSUMPTION(oferty-pracy-amk.5/ASM-2): every guid read so far, used
+      // only by the stop on a full page that brings no new ad.
       const guids = new Set<string>()
       for (let offset = 0; ;) {
         throwIfAborted(signal)
