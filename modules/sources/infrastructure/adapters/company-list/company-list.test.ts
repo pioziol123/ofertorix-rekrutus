@@ -78,6 +78,23 @@ describe('the completeness of a company list (CL-R08, CL-R09, CL-R13)', () => {
     })
   })
 
+  it("skips an entry the service's signal marks as not a job ad also without a title, so the list stays complete", () => {
+    const tally = createCompanyListTally({
+      filtered: false,
+      isNotJobAd: (content) => content.tag === 'talentpool',
+    })
+    const kept = tally.take([
+      { ...ad('a', null), tag: 'talentpool' },
+      { ...ad('', '  '), tag: 'talentpool' },
+      ad('c'),
+    ])
+    expect(kept.map((x) => x.externalId)).toEqual(['c'])
+    expect(tally.result()).toMatchObject({
+      complete: true,
+      diagnostics: { skipped: 2, rejected: 0, stored: 1 },
+    })
+  })
+
   it('reports an empty list complete without a filter and incomplete with one', () => {
     expect(createCompanyListTally({ filtered: false }).result().complete).toBe(
       true,

@@ -281,6 +281,8 @@ describe('Recruitee ad content', () => {
 
   it('RC-AC02: gives the location of a list in one place and the working time as the employment type', async () => {
     const ad = await readAd(hybrid, entry(hosts.redsky))
+    // ASSUMPTION(oferty-pracy-amk.7/ASM-2): the entry's name, not the summary
+    // location "Warszawa, Mazowieckie, Poland".
     expect(ad.locations).toEqual(['Warszawa'])
     expect(ad.hours).toBe('fulltime_permanent')
     expect(ad.seniority).toBe('senior_executive')
@@ -392,6 +394,7 @@ describe('Recruitee ad content', () => {
     expect(ad.mode).toBeNull()
     // ASSUMPTION(oferty-pracy-amk.7/ASM-2): without a named entry the
     // summary location stands for the offer's location.
+    // ASSUMPTION(oferty-pracy-amk.7/ASM-1): an offer built from a recorded one.
     const summary = builtOffer(office, { locations: [{ name: ' ' }] })
     expect((await readAd(summary, entry(hosts.personio))).locations).toEqual([
       'Berlin, Berlin, Deutschland',
@@ -502,6 +505,20 @@ describe('Recruitee completeness', () => {
     expect(result).toMatchObject({
       complete: true,
       diagnostics: { skipped: 1, stored: 1 },
+    })
+  })
+
+  it('RC-R03: skips an offer tagged "talentpool" without a title, and the list stays complete', async () => {
+    const { ads, result } = await sync(entry(hosts.hostaway), [
+      // ASSUMPTION(oferty-pracy-amk.7/ASM-1): offers built from a recorded one.
+      builtOffer(a, { title: undefined, tags: ['talentpool'] }),
+      builtOffer(c, { title: '  ', tags: ['Talent-Pool'] }),
+      b,
+    ])
+    expect(ads.map((ad) => ad.externalId)).toEqual([String(b.id)])
+    expect(result).toMatchObject({
+      complete: true,
+      diagnostics: { received: 3, skipped: 2, rejected: 0, stored: 1 },
     })
   })
 

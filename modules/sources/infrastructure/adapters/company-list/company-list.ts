@@ -99,13 +99,14 @@ export function createCompanyListTally(options: {
   }
   /**
    * An entry that is not a job ad is skipped before the completeness check,
-   * whatever else it lacks; then one without an identifier or a title is
-   * rejected.
+   * whatever else it lacks: by its title when it has one, or by the
+   * service's own signal also without a title (RC-R03). Then one without an
+   * identifier or a title is rejected.
    */
   const verdict = (ad: AdContent): 'skipped' | 'rejected' | 'valid' => {
     const id = ad.jobOfferKey.trim()
     const title = typeof ad.title === 'string' ? ad.title.trim() : ''
-    if (title && (isNotJobAdTitle(title) || options.isNotJobAd?.(ad)))
+    if ((title && isNotJobAdTitle(title)) || options.isNotJobAd?.(ad))
       return 'skipped'
     return id && title ? 'valid' : 'rejected'
   }
