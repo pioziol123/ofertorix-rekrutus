@@ -18,6 +18,7 @@ import {
   builtRead,
   recordedAdNotFound,
   recordedList,
+  recordedPages,
   recordedSiteNotFound,
   recordedTenantNotFound,
   workdayService,
@@ -296,9 +297,12 @@ integration('company lists on Workday on a real database', () => {
   })
 
   it('CL-AC04, WD-AC03: a sync of Zendesk requested with the panel scope and one with no scope both carry its filter and store every ad', async () => {
-    // ASSUMPTION(oferty-pracy-amk.8/ASM-1): Postman's recorded entries stand
-    // for Zendesk's filtered list.
-    workday.companies.zendesk = answer(a, b, c)
+    const zendesk = recordedList('zendesk')
+    workday.companies.zendesk = {
+      postings: [],
+      pages: recordedPages('zendesk'),
+      reads: zendesk.reads,
+    }
     const requests = captureRequests()
     const panel = await syncList('workday-zendesk', {
       technology: 'PHP',
@@ -320,8 +324,11 @@ integration('company lists on Workday on a real database', () => {
     expect(requests).toEqual(once)
     expect([panel.status, plain.status]).toEqual(['complete', 'complete'])
     expect(Object.keys(await availability('workday-zendesk')).sort()).toEqual(
-      [a, b, c].map(idOf).sort(),
+      Object.values(zendesk.reads)
+        .map((r) => r.jobPostingInfo.id as string)
+        .sort(),
     )
+    expect(await adsOf('Zendesk · Workday')).toHaveLength(13)
   })
 
   it('CL-AC05: on a schedule day the schedule requests every enabled Workday list once and no disabled one', async () => {
@@ -432,8 +439,14 @@ integration('company lists on Workday on a real database', () => {
   })
 
   it("CL-AC09: Zendesk's filtered list answered empty is an incomplete fetch after which every ad stays available (ASSUMPTION(oferty-pracy-amk.1/ASM-3))", async () => {
-    workday.companies.zendesk = answer(a, b)
+    workday.companies.zendesk = {
+      postings: [],
+      pages: recordedPages('zendesk'),
+      reads: recordedList('zendesk').reads,
+    }
     expect((await syncList('workday-zendesk')).status).toBe('complete')
+    // ASSUMPTION(oferty-pracy-amk.8/ASM-1): an empty list, as the design
+    // describes it; no recorded Workday list was empty.
     workday.companies.zendesk = answer()
     const run = await syncList('workday-zendesk')
     // ASSUMPTION(oferty-pracy-amk.1/ASM-3): nothing was stored, so the
@@ -442,10 +455,9 @@ integration('company lists on Workday on a real database', () => {
     expect(run.status).toBe('failed')
     expect(run.error).toMatch(/filter matched no ads/)
     expect(run.markedUnavailable).toBeNull()
-    expect(Object.values(await availability('workday-zendesk'))).toEqual([
-      'available',
-      'available',
-    ])
+    const states = Object.values(await availability('workday-zendesk'))
+    expect(states).toHaveLength(13)
+    expect(states.every((state) => state === 'available')).toBe(true)
   })
 
   it('CL-AC13: a list holding entries that are not job ads stores exactly the real titles and the sync is complete', async () => {

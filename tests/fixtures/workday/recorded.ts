@@ -10,16 +10,26 @@ import { readFileSync } from 'node:fs'
  * - `postman`: the whole list of `postman.wd108`, site `careers`: 49 ads
  *   at offsets 0, 20 and 40, and the page at offset 60, past the end, which
  *   answered no ads. Every page gave `total` 49. No ad read gives
- *   `remoteType`, `additionalLocations` or `endDate`.
+ *   `remoteType`; Key Account Director (`JR1000072-1`) gives one other
+ *   location in `additionalLocations`, and Engineering Manager - Fern
+ *   (`JR1000130`) and Software Engineer (`JR1000159`) give `endDate`.
+ * - `zendesk`: the whole list of `zendesk.wd1`, site `zendesk`, under its
+ *   filter of WD-R03: one page of 13 ads, `total` 13. Ad reads give
+ *   `remoteType` `Hybrid`, `Fully Flexible` or none; none gives `endDate`.
+ * - `semrush`: the whole list of `semrush.wd5`, site `semrushcareers`: one
+ *   page of four entries, `total` 4, one of them "Join Our Talent Pool"
+ *   (also read, for the record); the three ads give `remoteType` `Hybrid`.
  * - `site-not-found.json`: the 404 body of a careers site the tenant does
- *   not have (`errorCode` `S21`).
- * - `tenant-not-found.json`: the 422 body of a tenant Workday does not know.
+ *   not have (`errorCode` `S21`), answered on Postman's host.
+ * - `tenant-not-found.json`: the 422 body of a tenant Workday does not
+ *   know, answered on Postman's host.
  * - `ad-not-found.json`: the 404 body of a read of an unknown ad (`S21`).
  *
- * Zendesk's and Semrush's hosts answered every request of the sandbox with
- * a 429 challenge page, so no response of theirs is recorded.
+ * Every Workday host answered many requests of the sandbox with HTTP 429
+ * and a challenge page instead of the read, so the responses were recorded
+ * slowly, each retried until it was answered.
  */
-export type RecordedCompany = 'postman'
+export type RecordedCompany = 'postman' | 'zendesk' | 'semrush'
 
 export type Posting = Record<string, unknown> & {
   title: string

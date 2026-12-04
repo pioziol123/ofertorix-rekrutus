@@ -205,7 +205,35 @@ describe('Workday read', () => {
     )
   })
 
-  it("WD-AC03: every list request of a Zendesk sync carries the two job family groups, under the panel's scope and under none", async () => {
+  it("WD-AC03: a sync of Zendesk's recorded list, under the panel's scope and under none, sends its one list request with the two job family groups and stores its 13 ads, complete", async () => {
+    const zendesk = catalogueEntry('zendesk')
+    const recorded = recordedList('zendesk')
+    expect(recorded.total).toBe(13)
+    for (const scope of [panelScopeRequest('workday-zendesk'), undefined]) {
+      const { requests, ads, result } = await sync(
+        zendesk,
+        {
+          postings: [],
+          pages: recordedPages('zendesk'),
+          reads: recorded.reads,
+        },
+        scope,
+      )
+      expect(requests).toEqual([
+        listRequest(zendesk, 0, zendeskFilter),
+        ...recorded.postings.map((p) => adRequest(zendesk, p.externalPath)),
+      ])
+      expect(ads.map((ad) => ad.content.title)).toEqual(
+        recorded.postings.map((p) => p.title),
+      )
+      expect(result).toMatchObject({
+        complete: true,
+        diagnostics: { stored: 13, total: 13, pages: 1 },
+      })
+    }
+  })
+
+  it("WD-AC03: every list request of a Zendesk sync carries the two job family groups, also on a later page, under the panel's scope and under none", async () => {
     const zendesk = catalogueEntry('zendesk')
     // ASSUMPTION(oferty-pracy-amk.8/ASM-1): Postman's recorded entries stand
     // for a filtered list of 25 ads, read in two pages.
@@ -232,18 +260,56 @@ describe('Workday read', () => {
   })
 
   it('WD-AC03: no request of a Semrush or Postman sync carries a filter', async () => {
-    for (const company of ['semrush', 'postman']) {
+    for (const company of ['semrush', 'postman'] as const) {
       const list = catalogueEntry(company)
+      const recorded = recordedList(company)
       const { requests } = await sync(
         list,
-        { postings: postman.postings.slice(0, 25), reads: postman.reads },
+        { postings: [], pages: recordedPages(company), reads: recorded.reads },
         panelScopeRequest(`workday-${company}`),
       )
       const lists = requests.filter((r) => r.method === 'POST')
-      expect(lists).toEqual([listRequest(list, 0), listRequest(list, 20)])
+      expect(lists).toEqual(
+        company === 'semrush'
+          ? [listRequest(list, 0)]
+          : [
+              listRequest(list, 0),
+              listRequest(list, 20),
+              listRequest(list, 40),
+            ],
+      )
       for (const request of requests.filter((r) => r.method === 'GET'))
         expect(request).not.toHaveProperty('body')
     }
+  })
+
+  it("CL-R13, WD-R05: Semrush's recorded list skips its talent pool without reading it and stores its three ads, complete", async () => {
+    const list = catalogueEntry('semrush')
+    const recorded = recordedList('semrush')
+    const pool = recorded.postings.find(
+      (p) => p.title === 'Join Our Talent Pool',
+    )!
+    expect(pool).toBeDefined()
+    const { ads, result, requests } = await sync(list, {
+      postings: [],
+      pages: recordedPages('semrush'),
+      reads: recorded.reads,
+    })
+    expect(requests).toEqual([
+      listRequest(list, 0),
+      ...recorded.postings
+        .filter((p) => p !== pool)
+        .map((p) => adRequest(list, p.externalPath)),
+    ])
+    expect(ads.map((ad) => ad.content.title)).toEqual([
+      'Enterprise Solutions Consultant - French Speaking',
+      'Global Head of Product Marketing PLG (Marketing Team)',
+      'Technical Support Specialist (Technical Support Team)',
+    ])
+    expect(result).toMatchObject({
+      complete: true,
+      diagnostics: { received: 4, skipped: 1, stored: 3 },
+    })
   })
 
   it("reads Postman's recorded list in its three pages, then each of its 49 ads once, and stores them complete", async () => {
@@ -353,27 +419,6 @@ describe('Workday read', () => {
       reason: 'Workday listed 20 of 30 ads; availability unchanged',
     })
   })
-
-  it('does not read an entry whose title says it is not a job ad', async () => {
-    // ASSUMPTION(oferty-pracy-amk.8/ASM-1): an entry built from a recorded
-    // one, titled as Semrush's talent pool was on 2026-11-27.
-    const pool = builtPosting(b, {
-      title: 'Join Our Talent Pool',
-      externalPath: '/job/Remote/Join-Our-Talent-Pool_JR100199',
-    })
-    const list = entry('postman')
-    const { ads, requests, result } = await sync(list, answer(a, pool, c))
-    expect(requests).toEqual([
-      listRequest(list, 0),
-      adRequest(list, a.externalPath),
-      adRequest(list, c.externalPath),
-    ])
-    expect(ads.map((ad) => ad.externalId)).toEqual([idOf(a), idOf(c)])
-    expect(result).toMatchObject({
-      complete: true,
-      diagnostics: { received: 3, skipped: 1, stored: 2 },
-    })
-  })
 })
 
 describe('Workday ad content', () => {
@@ -416,20 +461,67 @@ describe('Workday ad content', () => {
     expect(ad.description).not.toMatch(/<[a-z/]/)
   })
 
+  const zendesk = recordedList('zendesk')
+  const zendeskAd = (title: string) =>
+    zendesk.postings.find((p) => p.title === title)!
+
+  it.each([
+    ['Hybrid', 'Principal IAM Engineer', 'hybrid'],
+    ['Fully Flexible', 'Senior Backend Engineer', 'remote'],
+    [undefined, 'Senior Software Engineer - AI Copilot (Backend)', null],
+  ])(
+    "WD-AC02: gives Zendesk's recorded work mode %s as %s",
+    async (remoteType, title, mode) => {
+      const posting = zendeskAd(title)
+      const adRead = zendesk.reads[posting.externalPath]!
+      expect(adRead.jobPostingInfo.remoteType).toBe(remoteType)
+      const ad = await readAd(
+        posting,
+        adRead,
+        entry('zendesk', { companyName: 'Zendesk' }),
+      )
+      expect(ad.mode).toBe(mode)
+    },
+  )
+
   it.each([
     ['Remote', 'remote'],
-    ['Hybrid', 'hybrid'],
     ['In Office', 'office'],
-    ['Fully Flexible', 'remote'],
     ['Flexible', null],
   ])('WD-AC02: gives the work mode %s as %s', async (remoteType, mode) => {
     // ASSUMPTION(oferty-pracy-amk.8/ASM-1): a read built from a recorded
-    // one with the labels Zendesk and Semrush gave on 2026-11-27.
+    // one with a label no recorded ad gives: Semrush's "Remote" and
+    // Zendesk's "In Office" of 2026-11-27, and one the design does not name.
     const adRead = builtRead(postman.reads[a.externalPath]!, { remoteType })
     expect((await readAd(a, adRead)).mode).toBe(mode)
   })
 
-  it('WD-AC02: gives the main location and every other one, empty and repeated ones left out, and the expiry date when given', async () => {
+  const recordedPosting = (path: string) =>
+    postman.postings.find((p) => p.externalPath === path)!
+
+  it('WD-AC02: gives the main location and every other one of a recorded ad', async () => {
+    const posting = recordedPosting(
+      '/job/Remote-DC-US/Key-Account-Director_JR1000072-1',
+    )
+    const ad = await readAd(posting)
+    expect(ad.locations).toEqual(['Remote, DC, US', 'NYC, NY, US'])
+    expect(ad.validTo).toBeNull()
+  })
+
+  it('WD-AC02: gives the expiry date of a recorded ad that has one', async () => {
+    const posting = recordedPosting(
+      '/job/NYC-NY-US/Engineering-Manager---Fern_JR1000130',
+    )
+    const ad = await readAd(posting)
+    expect(ad).toMatchObject({
+      title: 'Engineering Manager - Fern',
+      locations: ['NYC, NY, US'],
+      published: '2026-12-02T00:00:00.000Z',
+      validTo: '2027-04-30T00:00:00.000Z',
+    })
+  })
+
+  it('leaves empty and repeated locations out', async () => {
     const recorded = postman.reads[a.externalPath]!
     // ASSUMPTION(oferty-pracy-amk.8/ASM-1): a read built from a recorded one.
     const adRead = builtRead(recorded, {
@@ -590,6 +682,8 @@ describe('Workday completeness', () => {
   })
 
   it("CL-AC09: Zendesk's filtered list answered empty is incomplete, with a reason that the filter matched nothing", async () => {
+    // ASSUMPTION(oferty-pracy-amk.8/ASM-1): an empty list, as the design
+    // describes it; no recorded Workday list was empty.
     const { ads, result } = await sync(catalogueEntry('zendesk'), () =>
       Response.json({ total: 0, jobPostings: [] }),
     )

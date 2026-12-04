@@ -1,0 +1,610 @@
+{
+  "pages": {
+    "0": {
+      "total": 13,
+      "jobPostings": [
+        {
+          "title": "Senior Security GRC Engineer",
+          "externalPath": "/job/Austin-Texas-United-States-of-America/Senior-Security-GRC-Engineer_R35971",
+          "locationsText": "2 Locations",
+          "postedOn": "Posted Yesterday",
+          "remoteType": "Hybrid",
+          "bulletFields": ["R35971"]
+        },
+        {
+          "title": "Junior Software Engineer I",
+          "externalPath": "/job/Remote-Portugal/Junior-Software-Engineer-I_R35828-1",
+          "locationsText": "2 Locations",
+          "postedOn": "Posted Yesterday",
+          "remoteType": "Hybrid",
+          "bulletFields": ["R35828"]
+        },
+        {
+          "title": "Senior Backend Engineer",
+          "externalPath": "/job/Madison-Wisconsin-United-States-of-America/Senior-Backend-Engineer_R35884",
+          "locationsText": "2 Locations",
+          "postedOn": "Posted 3 Days Ago",
+          "remoteType": "Fully Flexible",
+          "bulletFields": ["R35884"]
+        },
+        {
+          "title": "Senior Security GRC Engineer",
+          "externalPath": "/job/Krakow-Poland/Senior-Security-GRC-Engineer_R35974",
+          "locationsText": "Krakow, Poland",
+          "postedOn": "Posted 3 Days Ago",
+          "remoteType": "Hybrid",
+          "bulletFields": ["R35974"]
+        },
+        {
+          "title": "Staff Software Engineer",
+          "externalPath": "/job/Remote-Maharashtra-India/Staff-Software-Engineer_R35806",
+          "locationsText": "Remote, Maharashtra, India",
+          "postedOn": "Posted 3 Days Ago",
+          "remoteType": "Hybrid",
+          "bulletFields": ["R35806"]
+        },
+        {
+          "title": "Salesforce Devops - SRE",
+          "externalPath": "/job/Mexico-City-Mexico/Site-Reliability-Engineer_R35510-1",
+          "locationsText": "Mexico City, Mexico",
+          "postedOn": "Posted 9 Days Ago",
+          "remoteType": "Fully Flexible",
+          "bulletFields": ["R35510"]
+        },
+        {
+          "title": "Senior Staff Enterprise Integration Architect",
+          "externalPath": "/job/Remote-Texas-United-States-of-America/Senior-Staff-Enterprise-Integration-Architect_R35858",
+          "locationsText": "5 Locations",
+          "postedOn": "Posted 21 Days Ago",
+          "remoteType": "Fully Flexible",
+          "bulletFields": ["R35858"]
+        },
+        {
+          "title": "Principal IAM Engineer",
+          "externalPath": "/job/Austin-Texas-United-States-of-America/Principal-IAM-Engineer_R35841",
+          "locationsText": "2 Locations",
+          "postedOn": "Posted 22 Days Ago",
+          "remoteType": "Hybrid",
+          "bulletFields": ["R35841"]
+        },
+        {
+          "title": "Senior Software Engineer - AI Copilot (Backend)",
+          "externalPath": "/job/Remote-Portugal/Senior-Software-Engineer---AI-Copilot--Backend-_R35850",
+          "locationsText": "2 Locations",
+          "postedOn": "Posted 24 Days Ago",
+          "bulletFields": ["R35850"]
+        },
+        {
+          "title": "Staff Software Engineer - AI Copilot (Backend)",
+          "externalPath": "/job/Remote-Portugal/Staff-Software-Engineer---AI-Copilot--Backend-_R35849",
+          "locationsText": "2 Locations",
+          "postedOn": "Posted 24 Days Ago",
+          "bulletFields": ["R35849"]
+        },
+        {
+          "title": "Senior Staff Software Engineer",
+          "externalPath": "/job/Pune-India/Senior-Staff-Software-Engineer_R35734",
+          "locationsText": "Pune, India",
+          "postedOn": "Posted 30+ Days Ago",
+          "remoteType": "Hybrid",
+          "bulletFields": ["R35734"]
+        },
+        {
+          "title": "Data Engineer II",
+          "externalPath": "/job/Mexico-City-Mexico/Data-Engineer-II_R35582",
+          "locationsText": "Mexico City, Mexico",
+          "postedOn": "Posted 30+ Days Ago",
+          "remoteType": "Fully Flexible",
+          "bulletFields": ["R35582"]
+        },
+        {
+          "title": "Staff Software Engineer (Fullstack Backend Focused (Ruby+React))",
+          "externalPath": "/job/Pune-India/Staff-Software-Engineer--Fullstack-_R33980-1",
+          "locationsText": "Pune, India",
+          "postedOn": "Posted 30+ Days Ago",
+          "bulletFields": ["R33980"]
+        }
+      ],
+      "userAuthenticated": false
+    }
+  },
+  "reads": {
+    "/job/Austin-Texas-United-States-of-America/Senior-Security-GRC-Engineer_R35971": {
+      "jobPostingInfo": {
+        "id": "9955961e857710015e9a23833bf60000",
+        "title": "Senior Security GRC Engineer",
+        "jobDescription": "<h2>Job Description</h2><p style=\"text-align:inherit\"></p><p><span style=\"color:#000000\"><b>About the role</b></span></p><p><span style=\"color:#000000\">Are you interested in a career-defining opportunity to transform the GRC function in a $10B company? Zendesk is looking for a hands-on GRC Engineer to build the systems, integrations and AI-assisted workflows that make governance, risk and compliance more efficient, reliable and measurable. This role will directly impact the attainment of new GRC frameworks and contribute to the success of the company as a whole.</span></p><p><span style=\"color:#000000\">You will partner with our GRC specialists to understand how work gets done, identify opportunities to simplify it, and deliver automations that teams can use every day. Your work will span control enforcement, evidence collection, control monitoring, risk and issue management, third-party risk, policy governance, and business continuity.</span></p>",
+        "location": "Austin, Texas, United States of America",
+        "additionalLocations": ["Madison, Wisconsin, United States of America"],
+        "postedOn": "Posted Yesterday",
+        "startDate": "2026-12-02",
+        "timeType": "Full time",
+        "jobReqId": "R35971",
+        "jobPostingId": "Senior-Security-GRC-Engineer_R35971",
+        "jobPostingSiteId": "zendesk",
+        "country": {
+          "descriptor": "United States of America",
+          "id": "bc33aa3152ec42d4995f4791a106ed09"
+        },
+        "canApply": true,
+        "posted": true,
+        "includeResumeParsing": true,
+        "jobRequisitionLocation": {
+          "descriptor": "US - Austin - Hybrid",
+          "country": {
+            "descriptor": "United States of America",
+            "id": "bc33aa3152ec42d4995f4791a106ed09",
+            "alpha2Code": "US"
+          }
+        },
+        "remoteType": "Hybrid",
+        "externalUrl": "https://zendesk.wd1.myworkdayjobs.com/zendesk/job/Austin-Texas-United-States-of-America/Senior-Security-GRC-Engineer_R35971",
+        "questionnaireId": "751e02c2f2681000c8084d8c77020000"
+      },
+      "hiringOrganization": {
+        "name": "Zendesk, Inc.",
+        "url": ""
+      },
+      "userAuthenticated": false
+    },
+    "/job/Remote-Portugal/Junior-Software-Engineer-I_R35828-1": {
+      "jobPostingInfo": {
+        "id": "d901cc615c2110015d0edb41953b0000",
+        "title": "Junior Software Engineer I",
+        "jobDescription": "<h2>Job Description</h2><p style=\"text-align:inherit\"></p><p><b>Job Summary</b></p><p>Zendesk&#39;s people have one goal in mind: to make Customer Experience better. Our products help more than 145,000 global brands (Airbnb, Uber, JetBrains, Slack, among others) make their billions of customers happy, every day.</p><br /><p>Our team helps Customer Experience teams do their best work by intelligently handling repetitive tasks, so they can focus on more sophisticated problems. We use the latest Machine Learning and AI techniques, including LLM-powered features, to do this, and we are passionate about empowering our customers.</p>",
+        "location": "Remote, Portugal",
+        "additionalLocations": ["Lisbon, Portugal"],
+        "postedOn": "Posted Yesterday",
+        "startDate": "2026-12-02",
+        "timeType": "Full time",
+        "jobReqId": "R35828",
+        "jobPostingId": "Junior-Software-Engineer-I_R35828-1",
+        "jobPostingSiteId": "zendesk",
+        "country": {
+          "descriptor": "Portugal",
+          "id": "2e8c5034deb045d49315417c347472ca"
+        },
+        "canApply": true,
+        "posted": true,
+        "includeResumeParsing": true,
+        "jobRequisitionLocation": {
+          "descriptor": "Portugal - All - Fully Flexible",
+          "country": {
+            "descriptor": "Portugal",
+            "id": "2e8c5034deb045d49315417c347472ca",
+            "alpha2Code": "PT"
+          }
+        },
+        "remoteType": "Hybrid",
+        "externalUrl": "https://zendesk.wd1.myworkdayjobs.com/zendesk/job/Remote-Portugal/Junior-Software-Engineer-I_R35828-1",
+        "questionnaireId": "751e02c2f2681000c8084d8c77020000",
+        "secondaryQuestionnaireId": "db9b5acbc61110110eb5145e4e090000"
+      },
+      "hiringOrganization": {
+        "name": "CLEVERLY LDA (Portugal)",
+        "url": ""
+      },
+      "userAuthenticated": false
+    },
+    "/job/Madison-Wisconsin-United-States-of-America/Senior-Backend-Engineer_R35884": {
+      "jobPostingInfo": {
+        "id": "9955961e85771000be79e4df22500000",
+        "title": "Senior Backend Engineer",
+        "jobDescription": "<h2>Job Description</h2><p style=\"text-align:inherit\"></p><p>Join us at Zendesk, where we&#39;re on a mission to power exceptional service for every person on the planet. We&#39;re accelerating that ambition by building products rooted in AI, automation, and intelligent customer experiences, because behind every interaction lies an opportunity to make a human connection.</p><br /><p>We’re seeking a Senior Backend Engineer to help build the messaging experiences that connect customers with AI agents and human support teams. You’ll design and develop reliable backend services that power conversations across channels, preserve context, and help customers get the support they need. You’ll work with engineers, product managers, and other partners to turn complex challenges into simple, dependable experiences.</p>",
+        "location": "Madison, Wisconsin, United States of America",
+        "additionalLocations": ["Austin, Texas, United States of America"],
+        "postedOn": "Posted 3 Days Ago",
+        "startDate": "2026-11-30",
+        "timeType": "Full time",
+        "jobReqId": "R35884",
+        "jobPostingId": "Senior-Backend-Engineer_R35884",
+        "jobPostingSiteId": "zendesk",
+        "country": {
+          "descriptor": "United States of America",
+          "id": "bc33aa3152ec42d4995f4791a106ed09"
+        },
+        "canApply": true,
+        "posted": true,
+        "includeResumeParsing": true,
+        "jobRequisitionLocation": {
+          "descriptor": "US - Madison - Hybrid",
+          "country": {
+            "descriptor": "United States of America",
+            "id": "bc33aa3152ec42d4995f4791a106ed09",
+            "alpha2Code": "US"
+          }
+        },
+        "remoteType": "Fully Flexible",
+        "externalUrl": "https://zendesk.wd1.myworkdayjobs.com/zendesk/job/Madison-Wisconsin-United-States-of-America/Senior-Backend-Engineer_R35884",
+        "questionnaireId": "751e02c2f2681000c8084d8c77020000",
+        "secondaryQuestionnaireId": "db9b5acbc61110110eb51e94670f0000"
+      },
+      "hiringOrganization": {
+        "name": "Zendesk, Inc.",
+        "url": ""
+      },
+      "userAuthenticated": false
+    },
+    "/job/Krakow-Poland/Senior-Security-GRC-Engineer_R35974": {
+      "jobPostingInfo": {
+        "id": "9955961e85771000a71dfe2481f90000",
+        "title": "Senior Security GRC Engineer",
+        "jobDescription": "<h2>Job Description</h2><p style=\"text-align:inherit\"></p><p><span style=\"color:#000000\"><b>About the role<br /></b></span></p><p><span style=\"color:#000000\">Are you interested in a career-defining opportunity to transform the GRC function in a $10B company? Zendesk is looking for a hands-on GRC Engineer to build the systems, integrations and AI-assisted workflows that make governance, risk and compliance more efficient, reliable and measurable. This role will directly impact the attainment of new GRC frameworks and contribute to the success of the company as a whole.</span></p><p><span style=\"color:#000000\">You will partner with our GRC specialists to understand how work gets done, identify opportunities to simplify it, and deliver automations that teams can use every day. Your work will span control enforcement, evidence collection, control monitoring, risk and issue management, third-party risk, policy governance, and business continuity.</span></p>",
+        "location": "Krakow, Poland",
+        "postedOn": "Posted 3 Days Ago",
+        "startDate": "2026-11-30",
+        "timeType": "Full time",
+        "jobReqId": "R35974",
+        "jobPostingId": "Senior-Security-GRC-Engineer_R35974",
+        "jobPostingSiteId": "zendesk",
+        "country": {
+          "descriptor": "Poland",
+          "id": "131d5ac7e3ee4d7b962bdc96e498e412"
+        },
+        "canApply": true,
+        "posted": true,
+        "includeResumeParsing": true,
+        "jobRequisitionLocation": {
+          "descriptor": "Poland - Krakow - Hybrid",
+          "country": {
+            "descriptor": "Poland",
+            "id": "131d5ac7e3ee4d7b962bdc96e498e412",
+            "alpha2Code": "PL"
+          }
+        },
+        "remoteType": "Hybrid",
+        "externalUrl": "https://zendesk.wd1.myworkdayjobs.com/zendesk/job/Krakow-Poland/Senior-Security-GRC-Engineer_R35974",
+        "questionnaireId": "751e02c2f2681000c8084d8c77020000"
+      },
+      "hiringOrganization": {
+        "name": "Base Poland (Poland)",
+        "url": ""
+      },
+      "userAuthenticated": false
+    },
+    "/job/Remote-Maharashtra-India/Staff-Software-Engineer_R35806": {
+      "jobPostingInfo": {
+        "id": "69b62d1e5ea3100091ba679371e30000",
+        "title": "Staff Software Engineer",
+        "jobDescription": "<h2>Job Description</h2><p style=\"text-align:inherit\"></p><h3>About the Role</h3><p>We are looking for a hands-on <b>Lead Salesforce Engineer (CRM Platform Tech Lead)</b> to act as the technical anchor for our CRM engineering squad within the CIO organization. While our architects focus on the multi-year, cross-platform roadmap, your focus will be on the <b>&#34;here and now&#34;</b>—turning complex business requirements into elegant, scalable solutions, aggressively resolving legacy technical debt, and getting critical initiatives across the finish line.</p><p>In this role, you will be the go-to technical authority for a squad of developers and administrators. You won&#39;t manage people in an HR capacity; instead, you will be in the trenches with the team, leading by example. You will own the technical delivery of sprint commitments, tackle the most complex coding and integration challenges, streamline our messy trigger and flow frameworks, and champion an <b>AI-first mindset</b> across the squad to fundamentally transform how we build and deliver technology.</p>",
+        "location": "Remote, Maharashtra, India",
+        "postedOn": "Posted 3 Days Ago",
+        "startDate": "2026-11-30",
+        "timeType": "Full time",
+        "jobReqId": "R35806",
+        "jobPostingId": "Staff-Software-Engineer_R35806",
+        "jobPostingSiteId": "zendesk",
+        "country": {
+          "descriptor": "India",
+          "id": "c4f78be1a8f14da0ab49ce1162348a5e"
+        },
+        "canApply": true,
+        "posted": true,
+        "includeResumeParsing": true,
+        "jobRequisitionLocation": {
+          "descriptor": "India - Maharashtra - Fully Flexible",
+          "country": {
+            "descriptor": "India",
+            "id": "c4f78be1a8f14da0ab49ce1162348a5e",
+            "alpha2Code": "IN"
+          }
+        },
+        "remoteType": "Hybrid",
+        "externalUrl": "https://zendesk.wd1.myworkdayjobs.com/zendesk/job/Remote-Maharashtra-India/Staff-Software-Engineer_R35806",
+        "questionnaireId": "a22cf173202a1001eb426133f29d0000",
+        "secondaryQuestionnaireId": "db9b5acbc61110110eb51e94670f0000"
+      },
+      "hiringOrganization": {
+        "name": "Zendesk Technologies Private Limited (India)",
+        "url": ""
+      },
+      "userAuthenticated": false
+    },
+    "/job/Mexico-City-Mexico/Site-Reliability-Engineer_R35510-1": {
+      "jobPostingInfo": {
+        "id": "4f69cf7b1744100185c63af800390001",
+        "title": "Salesforce Devops - SRE",
+        "jobDescription": "<h2>Job Description</h2><p style=\"text-align:inherit\"></p><br /><p><span style=\"color:#334155\">We are seeking an experienced<b> Salesforce Devops Engineer</b> with 4&#43; years of technical expertise to join our team within the CIO RUN function. In this role, you will bridge engineering, operations, and business systems—driving system stability, proactive detection, and rapid incident mitigation while leading administration, enhancement, and process optimization across our Salesforce and Quote to Cash (Q2C) platform ecosystems.</span></p><br /><p><span style=\"color:#334155\">You will be responsible for hands-on configuration of observability platforms, triaging system alerts and user reports, managing incident response workflows, enforcing end-to-end ITIL lifecycles (Incident, Problem, and Change Management), and configuring Salesforce applications (custom objects, validation rules, flows, profiles/permissions, and Q2C workflows) to support evolving administrative and business requirements.</span></p>",
+        "location": "Mexico City, Mexico",
+        "postedOn": "Posted 9 Days Ago",
+        "startDate": "2026-11-24",
+        "timeType": "Full time",
+        "jobReqId": "R35510",
+        "jobPostingId": "Site-Reliability-Engineer_R35510-1",
+        "jobPostingSiteId": "zendesk",
+        "country": {
+          "descriptor": "Mexico",
+          "id": "e2adff9272454660ac4fdb56fc70bb51"
+        },
+        "canApply": true,
+        "posted": true,
+        "includeResumeParsing": true,
+        "jobRequisitionLocation": {
+          "descriptor": "Mexico - Mexico City (State) - Fully Flexible",
+          "country": {
+            "descriptor": "Mexico",
+            "id": "e2adff9272454660ac4fdb56fc70bb51",
+            "alpha2Code": "MX"
+          }
+        },
+        "remoteType": "Fully Flexible",
+        "externalUrl": "https://zendesk.wd1.myworkdayjobs.com/zendesk/job/Mexico-City-Mexico/Site-Reliability-Engineer_R35510-1",
+        "questionnaireId": "a22cf173202a1001eb426133f29d0000"
+      },
+      "hiringOrganization": {
+        "name": "Zendesk, S. De R.L. DE CV (Mexico)",
+        "url": ""
+      },
+      "userAuthenticated": false
+    },
+    "/job/Remote-Texas-United-States-of-America/Senior-Staff-Enterprise-Integration-Architect_R35858": {
+      "jobPostingInfo": {
+        "id": "c24f22a175d81001b74192b294e40000",
+        "title": "Senior Staff Enterprise Integration Architect",
+        "jobDescription": "<h2>Job Description</h2><p style=\"text-align:inherit\"></p><p>Zendesk is seeking an experienced Integration Architect or experienced engineer (Senior Staff Engineer) to lead the architecture and delivery of enterprise integration solutions across our internal services, enterprise applications and third-party SaaS environments. The ideal candidate will have a broad set of engineering skills across cloud infrastructure and application development; with deep expertise using AWS-native services including AWS Lambda, AWS Step Functions, API Gateway, EventBridge, SQS, SNS, S3, DynamoDB, CloudWatch and back-end programming languages such as Java, Python, and NodeJS to build secure, scalable, and highly reliable integration services.</p>",
+        "location": "Remote, Texas, United States of America",
+        "additionalLocations": [
+          "Remote, California, United States of America",
+          "Remote, New York, United States of America",
+          "Austin, Texas, United States of America",
+          "San Francisco, California, United States of America"
+        ],
+        "postedOn": "Posted 21 Days Ago",
+        "startDate": "2026-11-12",
+        "timeType": "Full time",
+        "jobReqId": "R35858",
+        "jobPostingId": "Senior-Staff-Enterprise-Integration-Architect_R35858",
+        "jobPostingSiteId": "zendesk",
+        "country": {
+          "descriptor": "United States of America",
+          "id": "bc33aa3152ec42d4995f4791a106ed09"
+        },
+        "canApply": true,
+        "posted": true,
+        "includeResumeParsing": true,
+        "jobRequisitionLocation": {
+          "descriptor": "US - Texas - Fully Flexible",
+          "country": {
+            "descriptor": "United States of America",
+            "id": "bc33aa3152ec42d4995f4791a106ed09",
+            "alpha2Code": "US"
+          }
+        },
+        "remoteType": "Fully Flexible",
+        "externalUrl": "https://zendesk.wd1.myworkdayjobs.com/zendesk/job/Remote-Texas-United-States-of-America/Senior-Staff-Enterprise-Integration-Architect_R35858",
+        "questionnaireId": "751e02c2f2681000c8084d8c77020000"
+      },
+      "hiringOrganization": {
+        "name": "Zendesk, Inc.",
+        "url": ""
+      },
+      "userAuthenticated": false
+    },
+    "/job/Austin-Texas-United-States-of-America/Principal-IAM-Engineer_R35841": {
+      "jobPostingInfo": {
+        "id": "b5693e7f08ac1001630645ed59ac0000",
+        "title": "Principal IAM Engineer",
+        "jobDescription": "<h2>Job Description</h2><p style=\"text-align:inherit\"></p><h1><span style=\"color:#000000\"><b>About the role</b></span></h1><p><span style=\"color:#000000\">We are looking for a principal individual contributor in IT Engineering to build and advance our Identity and Access Management (IAM) function for human and agent identities. You will personally deliver complex engineering work, coach the team and align technical and business partners on a shared identity vision and roadmap.</span></p><p><span style=\"color:#000000\">This role combines engineering, architecture and business systems analysis. Strong communication and stakeholder management are essential. You will turn ambiguous business needs into clear requirements and practical designs, explain trade-offs, and help teams agree on decisions when standards or priorities conflict.</span></p>",
+        "location": "Austin, Texas, United States of America",
+        "additionalLocations": ["Remote, Texas, United States of America"],
+        "postedOn": "Posted 22 Days Ago",
+        "startDate": "2026-11-11",
+        "timeType": "Full time",
+        "jobReqId": "R35841",
+        "jobPostingId": "Principal-IAM-Engineer_R35841",
+        "jobPostingSiteId": "zendesk",
+        "country": {
+          "descriptor": "United States of America",
+          "id": "bc33aa3152ec42d4995f4791a106ed09"
+        },
+        "canApply": true,
+        "posted": true,
+        "includeResumeParsing": true,
+        "jobRequisitionLocation": {
+          "descriptor": "US - Austin - Hybrid",
+          "country": {
+            "descriptor": "United States of America",
+            "id": "bc33aa3152ec42d4995f4791a106ed09",
+            "alpha2Code": "US"
+          }
+        },
+        "remoteType": "Hybrid",
+        "externalUrl": "https://zendesk.wd1.myworkdayjobs.com/zendesk/job/Austin-Texas-United-States-of-America/Principal-IAM-Engineer_R35841",
+        "questionnaireId": "751e02c2f2681000c8084d8c77020000"
+      },
+      "hiringOrganization": {
+        "name": "Zendesk, Inc.",
+        "url": ""
+      },
+      "userAuthenticated": false
+    },
+    "/job/Remote-Portugal/Senior-Software-Engineer---AI-Copilot--Backend-_R35850": {
+      "jobPostingInfo": {
+        "id": "c24f22a175d81000ba5ebd6670060000",
+        "title": "Senior Software Engineer - AI Copilot (Backend)",
+        "jobDescription": "<h2>Job Description</h2><p style=\"text-align:inherit\"></p><p><span><b>Job Summary</b></span><span style=\"color:#293239\"><br />At Zendesk, our focus is helping our customers build great relationships with their customers. Founded by three Danish entrepreneurs, Zendesk has experienced remarkable success and growth while maintaining a fun, positive, and down-to-earth culture.<br />We are looking for a Senior Software Engineer to join our AI Copilot organisation. AI Copilot is a multi-million ARR product that puts AI directly into the hands of customer service agents and administrators. You will be a key contributor delivering AI-powered product features at Zendesk scale, taking ownership of significant pieces of work from design through to production.<br />We ship to learn: our philosophy is to deliver early, deliver often, and iterate based on real-world customer feedback.<br /><br /></span><span><b>What you&#39;ll be doing</b></span><span style=\"color:#293239\"><br /></span></p>",
+        "location": "Remote, Portugal",
+        "additionalLocations": ["Lisbon, Portugal"],
+        "postedOn": "Posted 24 Days Ago",
+        "startDate": "2026-11-09",
+        "timeType": "Full time",
+        "jobReqId": "R35850",
+        "jobPostingId": "Senior-Software-Engineer---AI-Copilot--Backend-_R35850",
+        "jobPostingSiteId": "zendesk",
+        "country": {
+          "descriptor": "Portugal",
+          "id": "2e8c5034deb045d49315417c347472ca"
+        },
+        "canApply": true,
+        "posted": true,
+        "includeResumeParsing": true,
+        "jobRequisitionLocation": {
+          "descriptor": "Portugal - All - Fully Flexible",
+          "country": {
+            "descriptor": "Portugal",
+            "id": "2e8c5034deb045d49315417c347472ca",
+            "alpha2Code": "PT"
+          }
+        },
+        "externalUrl": "https://zendesk.wd1.myworkdayjobs.com/zendesk/job/Remote-Portugal/Senior-Software-Engineer---AI-Copilot--Backend-_R35850",
+        "questionnaireId": "751e02c2f2681000c8084d8c77020000",
+        "secondaryQuestionnaireId": "db9b5acbc61110110eb51e94670f0000"
+      },
+      "hiringOrganization": {
+        "name": "CLEVERLY LDA (Portugal)",
+        "url": ""
+      },
+      "userAuthenticated": false
+    },
+    "/job/Remote-Portugal/Staff-Software-Engineer---AI-Copilot--Backend-_R35849": {
+      "jobPostingInfo": {
+        "id": "c24f22a175d81000ba44b32448bf0000",
+        "title": "Staff Software Engineer - AI Copilot (Backend)",
+        "jobDescription": "<h2>Job Description</h2><p style=\"text-align:inherit\"></p><p><span><b>Job Summary</b></span><span style=\"color:#293239\"><br />At Zendesk, our focus is helping our customers build great relationships with their customers. Founded by three Danish entrepreneurs, Zendesk has experienced remarkable success and growth while maintaining a fun, positive, and down-to-earth culture.<br />We are looking for a Staff Engineer to join our AI Copilot organisation. AI Copilot is a multi-million ARR product that puts AI directly into the hands of customer service agents and administrators. You will be a technical leader driving the architecture and delivery of our conversational AI backend — the system that enables admins to configure and optimize Zendesk through natural language.<br />We ship to learn: our philosophy is to deliver early, deliver often, and iterate based on real-world customer feedback.<br /><br /></span><span><b>What you&#39;ll be doing</b></span><span style=\"color:#293239\"><br /></span></p>",
+        "location": "Remote, Portugal",
+        "additionalLocations": ["Lisbon, Portugal"],
+        "postedOn": "Posted 24 Days Ago",
+        "startDate": "2026-11-09",
+        "timeType": "Full time",
+        "jobReqId": "R35849",
+        "jobPostingId": "Staff-Software-Engineer---AI-Copilot--Backend-_R35849",
+        "jobPostingSiteId": "zendesk",
+        "country": {
+          "descriptor": "Portugal",
+          "id": "2e8c5034deb045d49315417c347472ca"
+        },
+        "canApply": true,
+        "posted": true,
+        "includeResumeParsing": true,
+        "jobRequisitionLocation": {
+          "descriptor": "Portugal - All - Fully Flexible",
+          "country": {
+            "descriptor": "Portugal",
+            "id": "2e8c5034deb045d49315417c347472ca",
+            "alpha2Code": "PT"
+          }
+        },
+        "externalUrl": "https://zendesk.wd1.myworkdayjobs.com/zendesk/job/Remote-Portugal/Staff-Software-Engineer---AI-Copilot--Backend-_R35849",
+        "questionnaireId": "751e02c2f2681000c8084d8c77020000",
+        "secondaryQuestionnaireId": "0aefaa5a0ad2100201113f0f76aa0000"
+      },
+      "hiringOrganization": {
+        "name": "CLEVERLY LDA (Portugal)",
+        "url": ""
+      },
+      "userAuthenticated": false
+    },
+    "/job/Pune-India/Senior-Staff-Software-Engineer_R35734": {
+      "jobPostingInfo": {
+        "id": "71813c1d0c571001863f877af04d0000",
+        "title": "Senior Staff Software Engineer",
+        "jobDescription": "<h2>Job Description</h2><p style=\"text-align:inherit\"></p><h1><span style=\"color:#111827\"><span>Senior Staff Frontend Engineer, Admin Experience</span></span></h1><p><span style=\"color:#424242\"><span>Zendesk is transforming the way businesses build meaningful customer relationships. Our products help organizations deliver exceptional customer and employee experiences at scale, and our Admin Experience is central to how customers configure, manage, and get value from the Zendesk platform.</span></span></p><p><span style=\"color:#424242\"><span>We are looking for a </span></span><span style=\"color:#111827\"><span>Senior Staff Frontend Engineer</span></span><span style=\"color:#424242\"><span> to help bring Zendesk’s Admin Experience vision to life for an AI-first future. This is a high-impact technical leadership role for someone who combines deep frontend expertise with product thinking, system design, and strong cross-functional leadership.</span></span></p>",
+        "location": "Pune, India",
+        "postedOn": "Posted 30+ Days Ago",
+        "startDate": "2026-10-29",
+        "timeType": "Full time",
+        "jobReqId": "R35734",
+        "jobPostingId": "Senior-Staff-Software-Engineer_R35734",
+        "jobPostingSiteId": "zendesk",
+        "country": {
+          "descriptor": "India",
+          "id": "c4f78be1a8f14da0ab49ce1162348a5e"
+        },
+        "canApply": true,
+        "posted": true,
+        "includeResumeParsing": true,
+        "jobRequisitionLocation": {
+          "descriptor": "India - Pune - Office",
+          "country": {
+            "descriptor": "India",
+            "id": "c4f78be1a8f14da0ab49ce1162348a5e",
+            "alpha2Code": "IN"
+          }
+        },
+        "remoteType": "Hybrid",
+        "externalUrl": "https://zendesk.wd1.myworkdayjobs.com/zendesk/job/Pune-India/Senior-Staff-Software-Engineer_R35734",
+        "questionnaireId": "a22cf173202a1001eb426133f29d0000",
+        "secondaryQuestionnaireId": "db9b5acbc61110110eb51e94670f0000"
+      },
+      "hiringOrganization": {
+        "name": "Zendesk Technologies Private Limited (India)",
+        "url": ""
+      },
+      "userAuthenticated": false
+    },
+    "/job/Mexico-City-Mexico/Data-Engineer-II_R35582": {
+      "jobPostingInfo": {
+        "id": "f2b5ca20672a1001a9ccd30e20900000",
+        "title": "Data Engineer II",
+        "jobDescription": "<h2>Job Description</h2><p style=\"text-align:inherit\"></p><h1></h1><p>Zendesk is looking for a customer-focused Data Migration Engineer II to help enterprise customers successfully migrate their business-critical data into and out of Zendesk. This role combines software engineering, data engineering, customer consulting, and AI-assisted development to design scalable migration solutions that enable successful customer implementations.</p><p>As a Data Migration Engineer II, you will partner directly with customers, Project Managers, Technical Architects, and Product teams to understand complex business requirements and translate them into secure, reliable, and efficient migration solutions. You will build reusable migration tooling, automate repetitive processes, leverage AI-assisted development to improve engineering productivity, and continuously improve the migration experience for both customers and internal teams.</p>",
+        "location": "Mexico City, Mexico",
+        "postedOn": "Posted 30+ Days Ago",
+        "startDate": "2026-10-08",
+        "timeType": "Full time",
+        "jobReqId": "R35582",
+        "jobPostingId": "Data-Engineer-II_R35582",
+        "jobPostingSiteId": "zendesk",
+        "country": {
+          "descriptor": "Mexico",
+          "id": "e2adff9272454660ac4fdb56fc70bb51"
+        },
+        "canApply": true,
+        "posted": true,
+        "includeResumeParsing": true,
+        "jobRequisitionLocation": {
+          "descriptor": "Mexico - Mexico City - Hybrid",
+          "country": {
+            "descriptor": "Mexico",
+            "id": "e2adff9272454660ac4fdb56fc70bb51",
+            "alpha2Code": "MX"
+          }
+        },
+        "remoteType": "Fully Flexible",
+        "externalUrl": "https://zendesk.wd1.myworkdayjobs.com/zendesk/job/Mexico-City-Mexico/Data-Engineer-II_R35582",
+        "questionnaireId": "751e02c2f2681000bb9033f4aad10000"
+      },
+      "hiringOrganization": {
+        "name": "Zendesk, S. De R.L. DE CV (Mexico)",
+        "url": ""
+      },
+      "userAuthenticated": false
+    },
+    "/job/Pune-India/Staff-Software-Engineer--Fullstack-_R33980-1": {
+      "jobPostingInfo": {
+        "id": "22dc80b33887100095c712b0731f0000",
+        "title": "Staff Software Engineer (Fullstack Backend Focused (Ruby+React))",
+        "jobDescription": "<h2>Job Description</h2><p style=\"text-align:inherit\"></p><p><span>We’re looking for a Staff Software Engineer to be the technical leader for this team. In this role, you’ll define and drive the architecture, execution strategy, and long-term technical roadmap. You’ll lead the development of a feature-rich system that helps company admins onboard, adopt, and manage Zendesk products with ease, while also empowering internal teams to integrate their solutions efficiently. </span></p><p></p><p><span>If you’re passionate about building meaningful experiences, driving platform excellence, and creating extensible systems that serve both customers and internal teams, we’d love to have you on this journey.</span></p>",
+        "location": "Pune, India",
+        "postedOn": "Posted 30+ Days Ago",
+        "startDate": "2026-03-26",
+        "timeType": "Full time",
+        "jobReqId": "R33980",
+        "jobPostingId": "Staff-Software-Engineer--Fullstack-_R33980-1",
+        "jobPostingSiteId": "zendesk",
+        "country": {
+          "descriptor": "India",
+          "id": "c4f78be1a8f14da0ab49ce1162348a5e"
+        },
+        "canApply": true,
+        "posted": true,
+        "includeResumeParsing": true,
+        "jobRequisitionLocation": {
+          "descriptor": "India - Pune - Office",
+          "country": {
+            "descriptor": "India",
+            "id": "c4f78be1a8f14da0ab49ce1162348a5e",
+            "alpha2Code": "IN"
+          }
+        },
+        "externalUrl": "https://zendesk.wd1.myworkdayjobs.com/zendesk/job/Pune-India/Staff-Software-Engineer--Fullstack-_R33980-1",
+        "questionnaireId": "a22cf173202a1001eb426133f29d0000",
+        "secondaryQuestionnaireId": "0aefaa5a0ad2100201113f0f76aa0000"
+      },
+      "hiringOrganization": {
+        "name": "Zendesk Technologies Private Limited (India)",
+        "url": ""
+      },
+      "userAuthenticated": false
+    }
+  }
+}
