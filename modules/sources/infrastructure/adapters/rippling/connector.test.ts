@@ -666,6 +666,7 @@ describe('Rippling ad content', () => {
       content: {
         jobOfferKey: id,
         // ASSUMPTION(oferty-pracy-amk.9/ASM-5): every entry of the job and its read.
+        // ASSUMPTION(oferty-pracy-amk.6/ASM-2): every entry of a merged job.
         sourceRecord: { listing: ownJob(id), job: own.reads[id] },
         experienceLevel: null,
         validTo: null,

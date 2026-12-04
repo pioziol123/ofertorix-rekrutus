@@ -60,6 +60,8 @@ export function translateRipplingListing(
     // ASSUMPTION(oferty-pracy-amk.9/ASM-5): the original record holds every
     // list entry Rippling gave for the job, a job of one entry as one; the
     // read of the job is added to it.
+    // ASSUMPTION(oferty-pracy-amk.6/ASM-2): every entry of a job merged from
+    // several, the reading of Workable's original record this follows.
     sourceRecord: { listing: [...items] },
   }
 }

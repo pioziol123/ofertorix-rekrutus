@@ -183,6 +183,8 @@ function withListing(result: ConnectorResult, listing: Listing) {
   }
   const issues = [
     !result.complete && result.reason,
+    // ASSUMPTION(oferty-pracy-amk.9/ASM-3): pages are numbered from 0, so the
+    // page shown to the owner counts from 1.
     listing.failed &&
       `Rippling page ${listing.failed.page + 1} of ${listing.totalPages} failed with ${listing.failed.reason}; availability unchanged`,
     listing.items.length !== listing.totalItems &&
