@@ -346,7 +346,7 @@ integration('company lists on Comeet on a real database', () => {
     expect(run.status).toBe('complete')
     expect(run.diagnostics).toMatchObject({ skipped: 1, stored: 5 })
     const ad = (await adsOf('Muse Group · Comeet')).find(
-      (item) => item.id === 'DC.177',
+      (item) => item.title === 'Information Security Specialist',
     )
     expect(ad).toMatchObject({
       title: 'Information Security Specialist',

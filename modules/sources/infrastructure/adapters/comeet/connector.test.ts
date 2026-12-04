@@ -45,6 +45,8 @@ const listOf = (company: RecordedCompany): ComeetCompanySource =>
 const muse = listOf('musegroup')
 const chaos = listOf('chaoslabs')
 
+// ASSUMPTION(oferty-pracy-amk.13/ASM-3): the list is asked with `details=true`,
+// which gives the description sections as `details`.
 const listUrl = (uid: string, key: string) =>
   `https://www.comeet.co/careers-api/2.0/company/${uid}/positions?token=${key}&details=true`
 
@@ -457,6 +459,10 @@ describe('Comeet ad content (CM-AC02)', () => {
   it('gives a description of every section under its heading, in order, without empty ones', async () => {
     const ad = await readAd(remote)
     const headings = ['Description', 'Key responsibilities', 'Requirements']
+    // ASSUMPTION(oferty-pracy-amk.13/ASM-3): the recorded keyed list gives the
+    // sections as `details`, and no `custom_fields`.
+    expect(remote).not.toHaveProperty('custom_fields')
+    expect(remote.details).toHaveLength(4)
     let at = -1
     for (const heading of headings) {
       const next = ad.description.indexOf(`${heading}\n`, at + 1)
