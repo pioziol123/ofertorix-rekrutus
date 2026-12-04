@@ -41,6 +41,10 @@ export type JazzHrAdPage = {
  */
 export function readJazzHrList(html: string, origin: URL): JazzHrListing[] {
   const page = readablePage(html)
+  // ASSUMPTION(oferty-pracy-amk.10/ASM-2): the job list is the `jobs-list`
+  // element, present on the recorded page of a company without ads and
+  // missing from that of an account no longer active; without entries
+  // (with or without their `ul.list-group`) it is the empty list.
   const list = findElement(page, (e) => hasClass(e, 'jobs-list'))
   if (!list) throw new ConnectorError(unexpectedShape)
   return findElements(

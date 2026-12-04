@@ -498,7 +498,7 @@ describe('JazzHR completeness', () => {
       ).rejects.toThrow(new ConnectorError('JazzHR HTTP 301'))
   })
 
-  it('a page without the job list, as JazzHR answers an account no longer active, is an unexpected shape', async () => {
+  it('a page without the job list, as JazzHR answers an account no longer active, is an unexpected shape (ASSUMPTION(oferty-pracy-amk.10/ASM-2))', async () => {
     for (const page of [recordedInactiveAccount(), '<html></html>', ''])
       await expect(
         sync(entry('codekeeper'), () => new Response(page)),
