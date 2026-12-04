@@ -7,11 +7,12 @@ import type {
   RecruiteeCompanySource,
   TeamtailorCompanySource,
   WorkableCompanySource,
+  WorkdayCompanySource,
 } from './company-sources.ts'
 
 /**
  * The entries of the list of company sources (CL-R01, L1-R01, AS-R01,
- * GH-R01, BH-R01, TT-R01, WK-R01, RC-R01). Adding a company on a service with a connector is a new entry here and needs no
+ * GH-R01, BH-R01, TT-R01, WK-R01, RC-R01, WD-R01). Adding a company on a service with a connector is a new entry here and needs no
  * other change; a withdrawn company is disabled, not removed (CL-R12).
  */
 const lever = (
@@ -86,6 +87,33 @@ const recruitee = (
   host,
   enabled: true,
 })
+
+const workday = (
+  tenant: string,
+  companyName: string,
+  host: string,
+  site: string,
+  filter?: WorkdayCompanySource['filter'],
+): WorkdayCompanySource => ({
+  service: 'workday',
+  company: tenant,
+  companyName,
+  host,
+  site,
+  ...(filter ? { filter } : {}),
+  enabled: true,
+})
+
+/**
+ * Zendesk's filter (WD-R03): the job family groups Engineering and
+ * Information Technology Group.
+ */
+const zendeskEngineering = {
+  jobFamilyGroup: [
+    '5c7e2781e58b013cfae0600047618a63',
+    '1815d3ad6904104bcf0cc0ab3f006a3b',
+  ],
+}
 
 export const companySources: readonly CompanySource[] = [
   lever('1inch', '1inch', 'us'),
@@ -253,4 +281,7 @@ export const companySources: readonly CompanySource[] = [
   recruitee('novakidteachers', 'Novakid', 'novakidteachers.recruitee.com'),
   recruitee('redsky', 'Red Sky', 'redsky.recruitee.com'),
   recruitee('wallarm', 'Wallarm', 'wallarm.recruitee.com'),
+  workday('zendesk', 'Zendesk', 'zendesk.wd1', 'zendesk', zendeskEngineering),
+  workday('semrush', 'Semrush', 'semrush.wd5', 'semrushcareers'),
+  workday('postman', 'Postman', 'postman.wd108', 'careers'),
 ]

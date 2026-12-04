@@ -1,0 +1,8 @@
+{
+  "errorCode": "S21",
+  "errorCaseId": "8BBC2AMX8HSREO",
+  "httpStatus": 404,
+  "locale": "en-US",
+  "message": "not found: Job_Posting_Site_ID=nosuchsite",
+  "messageParams": {}
+}

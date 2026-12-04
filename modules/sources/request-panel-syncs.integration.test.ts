@@ -176,7 +176,7 @@ integration('requesting syncs from the panel (T3)', () => {
       else if (run.source === 'himalayas')
         expect(parameters).toMatchObject({ q: 'PHP', seniority: 'Senior' })
       else if (
-        /^(lever|ashby|greenhouse|bamboohr|teamtailor|workable|recruitee)-/.test(
+        /^(lever|ashby|greenhouse|bamboohr|teamtailor|workable|recruitee|workday)-/.test(
           run.source,
         )
       )

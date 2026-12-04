@@ -11,6 +11,7 @@ import { createRecruiteeConnector } from '../recruitee/connector.ts'
 import { createTeamtailorConnector } from '../teamtailor/connector.ts'
 import { createWorkableConnector } from '../workable/connector.ts'
 import { createWorkablePacing } from '../workable/pacing.ts'
+import { createWorkdayConnector } from '../workday/connector.ts'
 import type { CompanyListTransport } from './company-list.ts'
 
 /**
@@ -41,6 +42,8 @@ export function createCompanyListConnectors(
         return createWorkableConnector(entry, transport, workablePacing)
       case 'recruitee':
         return createRecruiteeConnector(entry, transport)
+      case 'workday':
+        return createWorkdayConnector(entry, transport)
     }
   })
 }

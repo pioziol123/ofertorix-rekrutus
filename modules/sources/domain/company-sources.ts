@@ -25,6 +25,7 @@ export const companyListServices = {
   teamtailor: { name: 'Teamtailor' },
   workable: { name: 'Workable' },
   recruitee: { name: 'Recruitee' },
+  workday: { name: 'Workday' },
 } as const
 
 export type CompanyListService = keyof typeof companyListServices
@@ -93,6 +94,26 @@ export type RecruiteeCompanySource = Entry & {
   host: string
 }
 
+/**
+ * A company list on Workday (WD-R01). `company` is the Workday tenant, e.g.
+ * `zendesk`; the list is read on the tenant's Workday host and from its
+ * careers site there. A list with a filter names the facets Workday applies
+ * itself (WD-R03); every other list is read whole.
+ */
+export type WorkdayCompanySource = Entry & {
+  service: 'workday'
+  /** The host label before `.myworkdayjobs.com`, e.g. `zendesk.wd1`. */
+  host: string
+  /** The careers site of the tenant, e.g. `zendesk`. */
+  site: string
+  /**
+   * The facets Workday applies to the list, each a facet name with the ids
+   * of its values, e.g. `{ jobFamilyGroup: ['5c7e…'] }`; absent for a list
+   * without a filter.
+   */
+  filter?: Readonly<Record<string, readonly string[]>>
+}
+
 export type CompanySource =
   | LeverCompanySource
   | AshbyCompanySource
@@ -101,6 +122,7 @@ export type CompanySource =
   | TeamtailorCompanySource
   | WorkableCompanySource
   | RecruiteeCompanySource
+  | WorkdayCompanySource
 
 /**
  * The source id `<service>-<company identifier>`, e.g. `lever-1inch`. Ashby
