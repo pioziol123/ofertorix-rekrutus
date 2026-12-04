@@ -420,9 +420,9 @@ describe('Personio completeness', () => {
   })
 
   it('CL-AC10: a missing list fails with a message that the list was not found', async () => {
-    await expect(sync(entry('nosuchcompany'), recordedNotFound)).rejects.toThrow(
-      new ConnectorError(personioListNotFound),
-    )
+    await expect(
+      sync(entry('nosuchcompany'), recordedNotFound),
+    ).rejects.toThrow(new ConnectorError(personioListNotFound))
     expect(personioListNotFound).toMatch(/not found/)
   })
 

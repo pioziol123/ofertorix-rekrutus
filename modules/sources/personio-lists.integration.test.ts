@@ -406,10 +406,9 @@ integration('company lists on Personio on a real database', () => {
         'Top talent wanted',
       ],
     }
-    personio.lists[acme] = [...titles.skipped, ...titles.kept].map(
-      (title, i) =>
-        // ASSUMPTION(oferty-pracy-amk.12/ASM-1): a position built from a recorded one.
-        builtPosition(a, { id: String(9_000_000 + i), name: title }),
+    personio.lists[acme] = [...titles.skipped, ...titles.kept].map((title, i) =>
+      // ASSUMPTION(oferty-pracy-amk.12/ASM-1): a position built from a recorded one.
+      builtPosition(a, { id: String(9_000_000 + i), name: title }),
     )
     const run = await syncList('personio-acmelabs')
     expect(run.status).toBe('complete')
