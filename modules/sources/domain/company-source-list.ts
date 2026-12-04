@@ -2,6 +2,7 @@ import type {
   AshbyCompanySource,
   BambooHrCompanySource,
   BreezyHrCompanySource,
+  ComeetCompanySource,
   CompanySource,
   GreenhouseCompanySource,
   JazzHrCompanySource,
@@ -17,7 +18,7 @@ import type {
 /**
  * The entries of the list of company sources (CL-R01, L1-R01, AS-R01,
  * GH-R01, BH-R01, TT-R01, WK-R01, RC-R01, WD-R01,
- * RP-R01, JZ-R01, BZ-R01, PS-R01). Adding a company on a service with a connector is a new entry here and needs no
+ * RP-R01, JZ-R01, BZ-R01, PS-R01, CM-R01). Adding a company on a service with a connector is a new entry here and needs no
  * other change; a withdrawn company is disabled, not removed (CL-R12).
  */
 const lever = (
@@ -143,6 +144,24 @@ const personio = (
   service: 'personio',
   company,
   companyName,
+  enabled: true,
+})
+
+/**
+ * A Comeet list holds no key: each sync reads it from `careersPage`
+ * (CM-R03).
+ */
+const comeet = (
+  company: string,
+  companyName: string,
+  uid: string,
+  careersPage: string,
+): ComeetCompanySource => ({
+  service: 'comeet',
+  company,
+  companyName,
+  uid,
+  careersPage,
   enabled: true,
 })
 
@@ -335,4 +354,7 @@ export const companySources: readonly CompanySource[] = [
   breezyhr('social-discovery-ventures', 'Social Discovery Group'),
   breezyhr('alliance', 'Alliance'),
   personio('vivid', 'Vivid Money'),
+  comeet('musegroup', 'Muse Group', 'FA.001', 'https://www.mu.se/vacancies'),
+  comeet('superplay', 'SuperPlay', '28.003', 'https://superplay.co/careers/'),
+  comeet('chaoslabs', 'Chaos Labs', 'E8.007', 'https://chaoslabs.xyz/careers'),
 ]

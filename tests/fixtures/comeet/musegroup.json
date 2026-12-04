@@ -1,0 +1,374 @@
+[
+  {
+    "name": "Account & Territory Manager",
+    "department": "Sales",
+    "email": "musegroup.14.F62@comeetapply.com",
+    "email_alias": null,
+    "url_comeet_hosted_page": "https://www.comeet.com/jobs/musegroup/FA.001/account--territory-manager/14.F62",
+    "url_recruit_hosted_page": "https://www.comeet.com/jobs/musegroup/FA.001/account--territory-manager/14.F62",
+    "url_active_page": "https://www.mu.se/positions/position-14_f62",
+    "employment_type": "Full-time",
+    "experience_level": null,
+    "uid": "14.F62",
+    "location": {
+      "name": "US, Remote",
+      "country": "US",
+      "city": "Milwaukee",
+      "state": null,
+      "postal_code": null,
+      "street_name": null,
+      "arrival_instructions": null,
+      "street_number": null,
+      "timezone": "Europe/Lisbon",
+      "location_uid": "25.602",
+      "is_remote": true
+    },
+    "internal_use_custom_id": null,
+    "is_consent_needed": false,
+    "is_sms_consent_needed": false,
+    "referrals_reward": null,
+    "is_reward": false,
+    "company_referrals_reward": null,
+    "is_company_reward": false,
+    "url_detected_page": "https://www.mu.se/positions/position-14_f62",
+    "picture_url": null,
+    "time_updated": "2026-11-20T17:55:16Z",
+    "company_name": "Muse Group",
+    "is_internal": false,
+    "linkedin_job_posting_id": null,
+    "workplace_type": "Remote",
+    "position_url": "https://www.comeet.co/careers-api/2.0/company/FA.001/positions/14.F62?token=FAKEMUSEGROUPKEY0000000000000001",
+    "details": [
+      {
+        "name": "Description",
+        "value": "<p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">We are looking for a </span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Account &amp; Territory Manager</strong></b><span style=\"white-space: pre-wrap;\"> to own and grow revenue across assigned territories. You’ll look after our existing customers, find ways to grow those accounts, and bring new customers on board. You’ll be the main point of contact for your territory, working closely with our sales support, marketing, product, and operations teams.</span></p><p class=\"editor-paragraph\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">What’s in it for you?</strong></b></p><ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Own a whole territory and see your impact directly in the results.</span></li><li value=\"2\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Sell products from the world leader in sheet music publishing and music education.</span></li><li value=\"3\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Join a company where everyone is a music lover. You won’t hear water cooler chat about the weather here at Muse; here we are rating our favorite Prince albums and discussing Japanese punk.</span></li></ul><p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">We are actively integrating AI and automation into all areas of the business and expect candidates with a mindset focused on improving efficiency and delivering a better user experience.</span></p>",
+        "order": 1
+      },
+      {
+        "name": "Key responsibilities",
+        "value": "<ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Territory ownership:</strong></b><span style=\"white-space: pre-wrap;\"> Manage and grow revenue in your territory, and track performance to hit or exceed your targets.</span></li><li value=\"2\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Customer relationships:</strong></b><span style=\"white-space: pre-wrap;\"> Build long-term partnerships with existing customers through regular meetings and business reviews, keeping retention high.</span></li><li value=\"3\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Account growth:</strong></b><span style=\"white-space: pre-wrap;\"> Spot and develop upsell and cross-sell opportunities, guided by account plans for your key customers.</span></li><li value=\"4\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">New business:</strong></b><span style=\"white-space: pre-wrap;\"> Prospect and win new customers in the territory.</span></li><li value=\"5\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Pipeline and forecasting:</strong></b><span style=\"white-space: pre-wrap;\"> Keep a healthy pipeline, keep the CRM accurate and up to date, and give reliable revenue forecasts.</span></li><li value=\"6\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Commercial discipline:</strong></b><span style=\"white-space: pre-wrap;\"> Run pricing, proposals, and negotiations in a way that protects margins.</span></li><li value=\"7\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Market insight:</strong></b><span style=\"white-space: pre-wrap;\"> Follow customer activity, competitors, and market trends in your territory.</span></li><li value=\"8\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Collaboration:</strong></b><span style=\"white-space: pre-wrap;\"> Work with internal teams to deliver the right solutions for customers, and help shape territory planning and our sales processes.</span></li></ul>",
+        "order": 2
+      },
+      {
+        "name": "Requirements",
+        "value": "<ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Proven experience in sales, account management, or territory management, ideally in B2B.</span></li><li value=\"2\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">A track record of meeting or exceeding sales targets.</span></li><li value=\"3\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Experience managing existing accounts while also winning new business.</span></li><li value=\"4\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Confident pipeline management and revenue forecasting.</span></li><li value=\"5\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Hands-on CRM experience.</span></li><li value=\"6\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Strong negotiation skills and commercial awareness, including pricing discussions.</span></li><li value=\"7\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Excellent communication and presentation skills.</span></li><li value=\"8\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Well organised and able to juggle multiple accounts and priorities.</span></li><li value=\"9\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Comfortable working independently, with strong ownership of your results.</span></li></ul>",
+        "order": 3
+      },
+      {
+        "name": "Benefits",
+        "value": null,
+        "order": 4
+      }
+    ]
+  },
+  {
+    "name": "Backend Developer",
+    "department": "Engineering",
+    "email": "musegroup.D5.47E@comeetapply.com",
+    "email_alias": null,
+    "url_comeet_hosted_page": "https://www.comeet.com/jobs/musegroup/FA.001/backend-developer/D5.47E",
+    "url_recruit_hosted_page": "https://www.comeet.com/jobs/musegroup/FA.001/backend-developer/D5.47E",
+    "url_active_page": "https://www.mu.se/positions/position-d5_47e?click_id=365810b5d21a434bb06eefde863790a4outc1",
+    "employment_type": "Full-time",
+    "experience_level": "Senior",
+    "uid": "D5.47E",
+    "location": {
+      "name": "Cyprus or Remote",
+      "country": "",
+      "city": null,
+      "state": null,
+      "postal_code": null,
+      "street_name": null,
+      "arrival_instructions": null,
+      "street_number": null,
+      "timezone": "Asia/Nicosia",
+      "location_uid": "CA.607",
+      "is_remote": true
+    },
+    "internal_use_custom_id": null,
+    "is_consent_needed": false,
+    "is_sms_consent_needed": false,
+    "referrals_reward": null,
+    "is_reward": false,
+    "company_referrals_reward": null,
+    "is_company_reward": false,
+    "url_detected_page": "https://www.mu.se/positions/position-d5_47e?click_id=365810b5d21a434bb06eefde863790a4outc1",
+    "picture_url": null,
+    "time_updated": "2026-12-04T12:11:12Z",
+    "company_name": "Muse Group",
+    "is_internal": false,
+    "linkedin_job_posting_id": null,
+    "workplace_type": "Remote",
+    "position_url": "https://www.comeet.co/careers-api/2.0/company/FA.001/positions/D5.47E?token=FAKEMUSEGROUPKEY0000000000000001",
+    "details": [
+      {
+        "name": "Description",
+        "value": "<p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">Hal Leonard is the world’s largest print music publisher. Hal Leonard Connect is the platform that lets music retailers and partners worldwide sell Hal Leonard’s digital sheet music, audio and media directly in their own stores. Behind it sits our billing system, which finance and analytics teams across Muse Group rely on as the source of truth.</span></p><p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">We’re looking for a senior backend engineer to take full ownership of both. You’ll run a live B2B product with real external customers: you’ll build it, keep it healthy, talk to the partners who use it, and shape where it goes next.</span></p><p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">AI and automation are already part of how we work. We’re looking for someone who uses them to work smarter, and who builds tools that let teammates help themselves.</span><br><br><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">What’s in it for you?</strong></b></p><ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">A product that’s truly yours.</strong></b><span style=\"white-space: pre-wrap;\"> Two business-critical systems, direct contact with partners, and a say in the roadmap</span></li><li value=\"2\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Real-world impact.</strong></b><span style=\"white-space: pre-wrap;\"> Your work powers how millions of musicians get sheet music and audio from their favorite stores</span></li><li value=\"3\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">AI-first engineering.</strong></b><span style=\"white-space: pre-wrap;\"> Tools, skills and automation are part of the job.</span></li><li value=\"4\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Work from anywhere</strong></b><span style=\"white-space: pre-wrap;\"> or join us in Cyprus</span></li></ul><p class=\"editor-paragraph\"><br></p>",
+        "order": 1
+      },
+      {
+        "name": "Key responsibilities",
+        "value": "<ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Own the Hal Leonard Connect backend (PHP / Yii2, MySQL): Catalog and Purchase API, vendor dashboard and admin, SDKs, rate limits, monitoring and alerts (Grafana, #hl-connect-allert), releases and crons</span></li><li value=\"2\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Own Hal Leonard Connect integrations: Hal Leonard AS400 (vendor registration, transactions, invoices), Perfion (HLE catalog), DAM, Keycloak / auth, Stripe</span></li><li value=\"3\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Vendor asset access rules, multi-currency, order processing, data quality (Oracle ↔ HL Connect vendor discrepancies)</span></li><li value=\"4\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Own the Stripe-based billing system: new Stripe accounts and products (MuseHub, EEMC, HL Permissions), alerts, finance and analyst data requests, Metabase dashboards</span></li><li value=\"5\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Be the technical contact for Hal Leonard staff and external vendors: onboarding, instructions, FAQ and docs, hlconnect.slack.com, Jira BS tickets, review of partner-facing emails</span></li><li value=\"6\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Represent engineering in HL Connect Sync, Sales HL Connect Europe / US and Sublicensing meetings; turn sales requests (e.g. Shopify) into scoped roadmap items</span></li><li value=\"7\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Build tooling and Claude skills that let HL editors, sales and finance self-serve instead of going through an engineer</span></li><li value=\"8\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Code review and knowledge sharing in the backend horizontal (SMP, UG, sub-licensing)</span></li></ul>",
+        "order": 2
+      },
+      {
+        "name": "Requirements",
+        "value": "<p class=\"editor-paragraph\" style=\"text-align: left;\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Must have</strong></b></p><ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">5+ years of backend development in PHP (Yii2) with MySQL in production</span></li><li value=\"2\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Designed and operated a public REST API for external developers: versioning, SDKs, rate limits, documentation, backward compatibility</span></li><li value=\"3\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Integrations with third-party and legacy systems: ERP / PIM, SOAP / XML, file-based imports, data reconciliation;&nbsp;</span></li><li value=\"4\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Payments: Stripe (webhooks, invoices, payouts, multiple accounts), reconciliation, writing money-safe code</span></li><li value=\"5\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Operating your own service end-to-end: Docker / Kubernetes, crons, Grafana / Prometheus, Sentry, incident ownership for your service</span></li><li value=\"6\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">SQL and analytics: builds Metabase dashboards and answers finance / analyst questions with data</span></li><li value=\"7\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">AI-native engineering: daily use of Claude Code, Cursor or similar for development, tests and documentation; has built tooling or skills for non-engineers</span></li><li value=\"8\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Written English B2+: daily correspondence with Hal Leonard staff and external vendors, explaining a REST API to non-technical people, writing docs and FAQ</span></li><li value=\"9\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Self-directed: comfortable being the single owner of a product with external customers</span></li></ul><p class=\"editor-paragraph\" style=\"text-align: left;\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Nice to have</strong></b></p><ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Keycloak / OAuth, ClickHouse, Zendesk apps, Shopify apps</span></li><li value=\"2\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Music publishing / sheet music domain, royalties, sub-licensing</span></li></ul>",
+        "order": 3
+      },
+      {
+        "name": "Benefits",
+        "value": null,
+        "order": 4
+      }
+    ]
+  },
+  {
+    "name": "Information Security Specialist",
+    "department": "IT Operations",
+    "email": "musegroup.DC.177@comeetapply.com",
+    "email_alias": null,
+    "url_comeet_hosted_page": "https://www.comeet.com/jobs/musegroup/FA.001/information-security-specialist/DC.177",
+    "url_recruit_hosted_page": "https://www.comeet.com/jobs/musegroup/FA.001/information-security-specialist/DC.177",
+    "url_active_page": "https://www.mu.se/positions/position-dc_177",
+    "employment_type": null,
+    "experience_level": null,
+    "uid": "DC.177",
+    "location": {
+      "name": "Sofia, Bulgaria",
+      "country": "BG",
+      "city": "Sofia",
+      "state": "Bulgaria",
+      "postal_code": null,
+      "street_name": null,
+      "arrival_instructions": null,
+      "street_number": null,
+      "timezone": "America/Los_Angeles",
+      "location_uid": "7E.60E",
+      "is_remote": true
+    },
+    "internal_use_custom_id": null,
+    "is_consent_needed": false,
+    "is_sms_consent_needed": false,
+    "referrals_reward": null,
+    "is_reward": false,
+    "company_referrals_reward": null,
+    "is_company_reward": false,
+    "url_detected_page": "https://www.mu.se/positions/position-dc_177",
+    "picture_url": null,
+    "time_updated": "2026-11-12T15:04:59Z",
+    "company_name": "Muse Group",
+    "is_internal": false,
+    "linkedin_job_posting_id": null,
+    "workplace_type": "Hybrid",
+    "position_url": "https://www.comeet.co/careers-api/2.0/company/FA.001/positions/DC.177?token=FAKEMUSEGROUPKEY0000000000000001",
+    "details": [
+      {
+        "name": "Description",
+        "value": "<p>We are looking for an Information Security Specialist to strengthen our approach to cyber and business security. We need an expert who can embed security by default into our IT services, working closely with our IT Operations and Application Management teams.</p><p>We are actively integrating AI automation into relevant areas of the business and expect candidates with mindset focused on improving efficiency and deliver a better user experience.</p><p>Work format is hybrid: 3 days on-site, 2 days remote.</p>",
+        "order": 1
+      },
+      {
+        "name": "Key responsibilities",
+        "value": "<p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">Secure Software Development Lifecycle (S-SDLC)</span></p><ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Build S-SDLC mostly from scratch. Then own and continuously improve the company's secure SDLC framework: requirements, design and architecture review gates, secure coding standards, and the role of SAST/DAST and dependency scanning within the pipeline. Work with product and engineering teams on adoption, and track compliance against the framework.</span></li></ul><p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">SIEM implementation and management</span></p><ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Define the SIEM architecture, log source inventory, retention requirements, correlation rules and alerting logic, building on the company's existing log-management approach. Partner with IT Operations and Enterprise IT, who own the underlying platform build and day-to-day maintenance.</span></li></ul><p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">Monitoring of information security systems</span></p><ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Regularly review output from the company's security monitoring stack (endpoint detection and response, vulnerability scanning, SIEM, threat intelligence and etc.) and translate findings into prioritised, risk-based recommendations and escalations.</span></li></ul><p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">Information security audits</span></p><ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Plan and run internal audits against ISO 27001 and the CIS Critical Security Controls (CIS18) or similar frameworks, maintain the related compliance trackers, and coordinate external audits, and penetration tests and remediation follow-up.</span></li><li value=\"2\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Security architecture, configuration and “secure by default” analysis</span></li><li value=\"3\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Prepare and analyse proposals for security architecture and secure configuration of infrastructure and products. Review new initiatives against “secure by default” and “secure by design” principles, and provide written recommendations to the owning teams.</span></li></ul><p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">Information security incident handling</span></p><ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Participate in incident response as a governance and coordination function: support the incident team, review evidence and logs, coordinate the data-protection breach assessment, and own post-incident root-cause and lessons-learned documentation.&nbsp;</span></li></ul><p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">Zero Trust concept</span></p><ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Design the company's Zero Trust roadmap — identity-centric access, least privilege, network micro-segmentation, Zero Trust network access — and drive its adoption across corporate and product infrastructure, in partnership with the teams that implement it.</span></li></ul><p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">Important, what this role is and is not:</span></p><ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Is: governance, architecture and configuration review, audit planning and execution, monitoring oversight, and coordination during incident response.</span></li><li value=\"2\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Is not: hands-on implementation of infrastructure changes, production system administration, or a place on an on-call / out-of-hours rotation.</span></li><li value=\"3\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Hands-on access is expected for read purposes only — reviewing configurations, logs, dashboards and alerts to produce well-founded recommendations.</span></li></ul>",
+        "order": 2
+      },
+      {
+        "name": "Requirements",
+        "value": "<ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">More than 6 years of hands-on experience in information security or IT infrastructure, with a strong technical background — this is what allows the Specialist to review configurations and logs credibly, even though the role itself is not hands-on.</span></li><li value=\"2\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Solid understanding of web and mobile application vulnerabilities and secure coding practices (e.g., OWASP Top 10), Ability to identify, explain, and mitigate risks based on the OWASP framework, familiarity with OWASP ASVS (Application Security Verification Standard) for security requirements and testing.</span></li><li value=\"3\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Practical knowledge of ISO 27001 and the CIS Critical Security Controls (CIS18) or similar frameworks; experience running or supporting internal or external security audits.</span></li><li value=\"4\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Working knowledge of SIEM concepts and tools (e.g., Graylog, Splunk, Elastic, Microsoft Sentinel), secure SDLC / DevSecOps practices, vulnerability management, EDR, and identity and access management.</span></li><li value=\"5\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Understanding of Zero Trust architecture principles and how to sequence their adoption.</span></li><li value=\"6\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Strong written English and the ability to produce clear, business-facing documentation and recommendations.</span></li></ul><p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">&nbsp;Beneficial:</span></p><ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Experience in multi-product SaaS or consumer software company.</span></li><li value=\"2\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Prior exposure to GDPR or data-privacy work is an advantage.</span></li><li value=\"3\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Familiarity with CrowdStrike Falcon, Invicti, or comparable EDR / vulnerability-scanning tools.</span></li><li value=\"4\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Relevant certifications (e.g., CompTIA Security+, CSSLP, CISM, ISO 27001 Lead Auditor/Implementer, CISA or analogs).</span></li></ul>",
+        "order": 3
+      },
+      {
+        "name": "Benefits",
+        "value": "<p><strong>Creativity every day</strong>: Make inspiring products for musicians, artists and creators – no day is the same.</p><p><strong>Impactful work</strong>&nbsp;Influence the future of the music industry and change the lives of millions worldwide.</p><p><strong>Work set up</strong>: We’ll make sure you’re set up for success with the right work equipment, whether that’s company-provided hardware or an equipment allowance.</p><p><strong>Growth and development</strong>: Receive specialized training, language lessons, conferences and learning materials.</p><p><strong>Team well-being</strong>: Support for your mental health and wellbeing, including confidential help during life’s tougher moments.</p>",
+        "order": 4
+      }
+    ]
+  },
+  {
+    "name": "Global Finance Lead",
+    "department": "Finance",
+    "email": "musegroup.8C.C69@comeetapply.com",
+    "email_alias": null,
+    "url_comeet_hosted_page": "https://www.comeet.com/jobs/musegroup/FA.001/global-finance-lead/8C.C69",
+    "url_recruit_hosted_page": "https://www.comeet.com/jobs/musegroup/FA.001/global-finance-lead/8C.C69",
+    "url_active_page": "https://www.mu.se/positions/position-8c_c69",
+    "employment_type": "Full-time",
+    "experience_level": "Management",
+    "uid": "8C.C69",
+    "location": {
+      "name": "Cyprus",
+      "country": "CY",
+      "city": "Lemesos",
+      "state": "Lemesos",
+      "postal_code": "3036",
+      "street_name": "24 Ellados",
+      "arrival_instructions": "<p><br/></p>",
+      "street_number": "24",
+      "timezone": "Asia/Nicosia",
+      "location_uid": "05.60B",
+      "is_remote": false
+    },
+    "internal_use_custom_id": null,
+    "is_consent_needed": false,
+    "is_sms_consent_needed": false,
+    "referrals_reward": null,
+    "is_reward": false,
+    "company_referrals_reward": null,
+    "is_company_reward": false,
+    "url_detected_page": "https://www.mu.se/positions/position-8c_c69",
+    "picture_url": null,
+    "time_updated": "2026-11-30T14:57:17Z",
+    "company_name": "Muse Group",
+    "is_internal": false,
+    "linkedin_job_posting_id": null,
+    "workplace_type": "On-site",
+    "position_url": "https://www.comeet.co/careers-api/2.0/company/FA.001/positions/8C.C69?token=FAKEMUSEGROUPKEY0000000000000001",
+    "details": [
+      {
+        "name": "Description",
+        "value": "<p>Muse Group is hiring a <strong>Group Finance Director </strong>to build and scale the next generation of its global Finance organization. This is a hands-on builder and operator role. The mandate is to create a Finance function that delivers reliable execution, practical insight, strong controls, clear cash visibility, and greater operating leverage across the company.</p><p>This role sits at the intersection of Finance, systems, AI, and business execution. You will own the execution and delivery of the Finance work required to support Muse’s commercial ambition and enterprise governance. You will build the Finance domain within Muse Operating System, strengthen the function from the bottom up, and make the company easier to run as it scales.</p><p>This role is open for candidates from UK or Cyprus. </p>",
+        "order": 1
+      },
+      {
+        "name": "Key responsibilities",
+        "value": "<ul><li>Lead global Finance execution across accounting, controllership, treasury, tax, reporting, Finance operations, Finance systems, and business support.</li><li>Build the Finance domain within MuseOS using AI agents, automation, workflow redesign, source-of-truth discipline, and scalable decision-support systems.</li><li>Own the delivery of accurate and timely accounting, close, reconciliations, statutory reporting, management reporting, tax, audit support, lender reporting, and Finance operations.</li><li>Build reliable cash visibility, treasury execution, working-capital reporting, and capital-allocation analysis.</li><li>Translate commercial plans into statutory P&amp;L, cash, working-capital, capital, and execution implications.</li><li>Provide independent analysis that surfaces risks, tests assumptions, identifies trade-offs, and ensures executive decisions are grounded in financial reality.</li><li>Anticipate business needs and remove friction across reporting, approvals, financial visibility, process design, controls, and decision support.</li><li>Improve Finance systems, data quality, reporting consistency, and process scalability across Muse’s digital subscriptions, print and distribution, licensing, royalties, and MI businesses.</li><li>Build, develop, and support a high-performing global Finance team with clear ownership, strong execution discipline, business acumen, and AI fluency.</li></ul>",
+        "order": 2
+      },
+      {
+        "name": "Requirements",
+        "value": "<ul><li>Strong understanding of AI-enabled workflows, automation, modern operating systems, and how technology increases organizational leverage.</li><li>Track record building scalable operating models, simplifying complexity, reducing manual work, and improving business performance.</li><li>Strong business judgment and ability to translate financial information into clear operating decisions.</li><li>Senior Finance leadership experience in a complex, multi-entity, international business.</li><li>Strong foundation across accounting, controllership, financial reporting, controls, FP&amp;A, treasury, tax, and Finance operations.</li><li>Experience improving Finance processes, systems, reporting cadence, controls, business support, and execution discipline.</li><li>Experience partnering effectively with executive teams and business leaders.</li><li>Track record building teams, developing strong leaders, and increasing output without simply adding headcount.</li></ul><p><strong>Preferred Experience:</strong></p><ul><li>Experience in high-growth technology, software, subscription, publishing, licensing, royalties, inventory, distribution, or similarly complex business models.</li><li>Experience in a private equity-backed, founder-led, or similarly demanding ownership environment.</li><li>Experience with Finance transformation, ERP modernization, data foundations, automation, AI-enabled workflows, or operating model redesign.</li><li>Experience supporting M&amp;A modeling, diligence, integration, or post-close tracking.</li><li>Experience with NetSuite, Coupa, HighRadius, Workday Adaptive Planning, or comparable systems.</li><li>CPA, ACA, ACCA, MBA, or equivalent qualification.</li><li>Experience working in a remote-first or internationally distributed company.</li></ul>",
+        "order": 3
+      },
+      {
+        "name": "Benefits",
+        "value": null,
+        "order": 4
+      }
+    ]
+  },
+  {
+    "name": "Project Manager (Production & Warehouse Operations)",
+    "department": "Production",
+    "email": "musegroup.24.277@comeetapply.com",
+    "email_alias": null,
+    "url_comeet_hosted_page": "https://www.comeet.com/jobs/musegroup/FA.001/project-manager-production--warehouse-operations/24.277",
+    "url_recruit_hosted_page": "https://www.comeet.com/jobs/musegroup/FA.001/project-manager-production--warehouse-operations/24.277",
+    "url_active_page": "https://www.mu.se/positions/position-24_277",
+    "employment_type": "Full-time",
+    "experience_level": "Senior",
+    "uid": "24.277",
+    "location": {
+      "name": "Europe",
+      "country": "",
+      "city": null,
+      "state": null,
+      "postal_code": null,
+      "street_name": null,
+      "arrival_instructions": null,
+      "street_number": null,
+      "timezone": "America/Los_Angeles",
+      "location_uid": "EA.60A",
+      "is_remote": true
+    },
+    "internal_use_custom_id": null,
+    "is_consent_needed": false,
+    "is_sms_consent_needed": false,
+    "referrals_reward": null,
+    "is_reward": false,
+    "company_referrals_reward": null,
+    "is_company_reward": false,
+    "url_detected_page": "https://www.mu.se/positions/position-24_277",
+    "picture_url": null,
+    "time_updated": "2026-12-02T16:21:51Z",
+    "company_name": "Muse Group",
+    "is_internal": false,
+    "linkedin_job_posting_id": null,
+    "workplace_type": "Hybrid",
+    "position_url": "https://www.comeet.co/careers-api/2.0/company/FA.001/positions/24.277?token=FAKEMUSEGROUPKEY0000000000000001",
+    "details": [
+      {
+        "name": "Description",
+        "value": "<p>Hal Leonard is going through a major operational transformation across production and fulfilment, and we're looking for a <strong>Project Manager</strong> who can bring structure to a complex, fast-moving change agenda. This person will run rigorous research and business case work, turn strategic intent into decisions leadership can act on, and be just as comfortable on the shop floor as in a boardroom. It's a high-visibility role with real ownership.</p><p>We are actively integrating AI and automation into all areas of the business and expect candidates with a mindset focused on improving efficiency and delivering a better user experience.</p>",
+        "order": 1
+      },
+      {
+        "name": "Key responsibilities",
+        "value": "<ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Own the end-to-end transformation programme for Production &amp; Fulfilment: programme plan, milestone tracker, decision log</span></li><li value=\"2\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Lead research workstreams on warehouse systems selection (ERP/WMS), print-on-demand models, and stock management strategy</span></li><li value=\"3\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Build business cases per workstream — cost-benefit analysis, vendor comparisons, implementation roadmaps</span></li><li value=\"4\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Manage relationships with external consultants, vendors and suppliers on the programme</span></li><li value=\"5\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Act as the coordination point between Operations, Finance, IT and commercial teams on all transformation activity</span></li><li value=\"6\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Prepare briefings, recommendations and options papers to drive executive decision-making</span></li><li value=\"7\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Identify and manage programme risks and dependencies; escalate blockers early</span></li><li value=\"8\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Report to stakeholders regularly and maintain documentation in Confluence</span></li></ul>",
+        "order": 2
+      },
+      {
+        "name": "Requirements",
+        "value": "<ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">5+ years of experience leading projects end to end</span></li><li value=\"2\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Proven track record of delivering at least one multi-site relocation, consolidation or footprint project (warehouse, distribution or production)</span></li><li value=\"3\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Experience running outsourcing, 3PL or contract manufacturing tenders, including RFQs, NDAs, quote comparison and business case development</span></li><li value=\"4\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Skilled in building business cases that cover capex, lease and people impact, with a good grasp of cost per order and landed cost</span></li><li value=\"5\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Experience managing change across multiple countries and sites (we operate in the US, UK, the Netherlands and Italy), including working with site teams and HR on employee consultation</span></li><li value=\"6\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Ability to work independently, report directly to senior management and handle confidential information with discretion</span></li></ul><p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">Nice to have:</span></p><ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Background in print, publishing or e-commerce fulfilment</span></li><li value=\"2\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Experience with lease negotiations</span></li><li value=\"3\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Familiarity with Lean methodologies</span></li><li value=\"4\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Confidence working with data (Excel, BI tools)</span></li></ul>",
+        "order": 3
+      },
+      {
+        "name": "Benefits",
+        "value": null,
+        "order": 4
+      }
+    ]
+  },
+  {
+    "name": "Talent Pool",
+    "department": "Content",
+    "email": "musegroup.AE.C6C@comeetapply.com",
+    "email_alias": null,
+    "url_comeet_hosted_page": "https://www.comeet.com/jobs/musegroup/FA.001/talent-pool/AE.C6C",
+    "url_recruit_hosted_page": "https://www.comeet.com/jobs/musegroup/FA.001/talent-pool/AE.C6C",
+    "url_active_page": "https://www.mu.se/vacancies",
+    "employment_type": null,
+    "experience_level": null,
+    "uid": "AE.C6C",
+    "location": {
+      "name": "Cyprus",
+      "country": "CY",
+      "city": "Lemesos",
+      "state": "Lemesos",
+      "postal_code": "3036",
+      "street_name": "24 Ellados",
+      "arrival_instructions": "<p><br/></p>",
+      "street_number": "24",
+      "timezone": "Asia/Nicosia",
+      "location_uid": "05.60B",
+      "is_remote": false
+    },
+    "internal_use_custom_id": null,
+    "is_consent_needed": false,
+    "is_sms_consent_needed": false,
+    "referrals_reward": null,
+    "is_reward": false,
+    "company_referrals_reward": null,
+    "is_company_reward": false,
+    "url_detected_page": "https://www.mu.se/vacancies",
+    "picture_url": null,
+    "time_updated": "2026-12-04T12:35:48Z",
+    "company_name": "Muse Group",
+    "is_internal": false,
+    "linkedin_job_posting_id": null,
+    "workplace_type": "On-site",
+    "position_url": "https://www.comeet.co/careers-api/2.0/company/FA.001/positions/AE.C6C?token=FAKEMUSEGROUPKEY0000000000000001",
+    "details": [
+      {
+        "name": "Description",
+        "value": "<p>Didn’t find a suitable role?</p><p>Muse Group is an equal opportunity employer where every individual is valued. We strive to create a workplace where everyone feels respected, valued, and empowered to contribute their best. We welcome applicants from all backgrounds, cultures, and experiences.</p><p>If you don’t see a role on our website that matches your profile but believe your skills could make an impact at Muse, we encourage you to submit an open application through the form on our site.</p>",
+        "order": 1
+      },
+      {
+        "name": "Key responsibilities",
+        "value": null,
+        "order": 2
+      },
+      {
+        "name": "Requirements",
+        "value": null,
+        "order": 3
+      },
+      {
+        "name": "Benefits",
+        "value": null,
+        "order": 4
+      }
+    ]
+  }
+]

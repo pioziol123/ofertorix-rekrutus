@@ -5,6 +5,7 @@ import {
 import { createAshbyConnector } from '../ashby/connector.ts'
 import { createBambooHrConnector } from '../bamboohr/connector.ts'
 import { createBreezyHrConnector } from '../breezyhr/connector.ts'
+import { createComeetConnector } from '../comeet/connector.ts'
 import type { SourceConnector } from '../connector.ts'
 import { createGreenhouseConnector } from '../greenhouse/connector.ts'
 import { createJazzHrConnector } from '../jazzhr/connector.ts'
@@ -56,6 +57,8 @@ export function createCompanyListConnectors(
         return createBreezyHrConnector(entry, transport)
       case 'personio':
         return createPersonioConnector(entry, transport)
+      case 'comeet':
+        return createComeetConnector(entry, transport)
     }
   })
 }

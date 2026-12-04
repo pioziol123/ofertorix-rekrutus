@@ -1,0 +1,356 @@
+[
+  {
+    "name": "Senior AI Data Scientist",
+    "department": "Data Science",
+    "email": "chaoslabs.FB.F63@comeetapply.com",
+    "email_alias": null,
+    "url_comeet_hosted_page": "https://www.comeet.com/jobs/chaoslabs/E8.007/senior-ai-data-scientist/FB.F63",
+    "url_recruit_hosted_page": "https://www.comeet.com/jobs/chaoslabs/E8.007/senior-ai-data-scientist/FB.F63",
+    "url_active_page": "https://www.comeet.com/jobs/chaoslabs/E8.007/senior-ai-data-scientist/FB.F63",
+    "employment_type": "Full-time",
+    "experience_level": "Senior",
+    "uid": "FB.F63",
+    "location": {
+      "name": "United States",
+      "country": "US",
+      "city": null,
+      "state": null,
+      "postal_code": null,
+      "street_name": null,
+      "arrival_instructions": null,
+      "street_number": null,
+      "timezone": "Asia/Jerusalem",
+      "location_uid": "8E.50E",
+      "is_remote": true
+    },
+    "internal_use_custom_id": null,
+    "is_consent_needed": false,
+    "is_sms_consent_needed": false,
+    "referrals_reward": null,
+    "is_reward": false,
+    "company_referrals_reward": null,
+    "is_company_reward": false,
+    "url_detected_page": null,
+    "picture_url": null,
+    "time_updated": "2026-08-17T20:25:48Z",
+    "company_name": "Chaos Labs",
+    "is_internal": false,
+    "linkedin_job_posting_id": null,
+    "workplace_type": "Hybrid",
+    "position_url": "https://www.comeet.co/careers-api/2.0/company/E8.007/positions/FB.F63?token=FAKECHAOSLABSKEY0000000000000003",
+    "details": [
+      {
+        "name": "Description",
+        "value": "<p>Chaos Labs is building a new AI platform for the enterprise, focused on how organizations operate and create value in an AI-native world. We’re bringing years of experience building applied AI and mission-critical infrastructure to a new category of enterprise software. Previously, Chaos Labs built the leading risk management platform for on-chain finance, processing more than $5 trillion in financial volume and managing tens of billions of dollars in assets. We’ve raised $65 million from Haun Ventures, Lightspeed, Galaxy, General Catalyst, Bessemer, F-Prime, PayPal, and others. We’re currently operating in stealth and building with a small team around a technically ambitious problem we believe will become increasingly important as AI reshapes how companies work.</p><p><br></p><p><strong>How We Work</strong></p><p>Chaos is built around <strong>high-agency, high-talent individual contributors</strong>. We keep teams small, give people meaningful ownership, and expect them to operate with autonomy, strong judgment, and a high bar for their craft. We hire people who can take an ambiguous, important problem and drive it forward — not just execute against a predefined roadmap. Titles matter less than impact, and the people closest to a problem are trusted to make decisions and own outcomes.We move fast, stay close to the work, and care deeply about building things exceptionally well. <strong>Ownership over instruction. Impact over hierarchy.</strong></p><p><br></p><p><strong>The Role</strong></p><p>We’re hiring a Senior Data Scientist, Applied AI to own the development and evaluation of machine learning systems that power our enterprise AI platform. This is a high-impact role with significant ownership from day one. You’ll work closely with the Chief Science Officer, and Engineering to build and deploy production ML and LLM-powered capabilities while using rigorous experimentation, evaluation, and product analytics to continuously improve their quality, user impact, and business outcomes., taking problems from ambiguity through execution and measurable impact.</p><p><br></p><p><strong>What You'll Do</strong></p><ul><li>Design and build machine learning systems that power <strong>enterprise search, retrieval, recommendations, and AI agents</strong>.</li><li>Develop evaluation frameworks and metrics to measure the <strong>quality, performance, and business impact of LLM-powered applications</strong>.</li><li>Build scalable data and ML pipelines that process and analyze <strong>large-scale AI interaction data</strong>.</li><li>Apply <strong>statistical modeling, experimentation, and causal inference</strong> to guide product development and strategic decision-making.</li><li>Collaborate closely with <strong>Product, Engineering, and Design</strong> to translate research and insights into production features.</li><li>Analyze product usage and customer behavior to identify opportunities for improving <strong>AI adoption, productivity, and user experience</strong>.</li><li>Prototype, evaluate, and deploy new AI capabilities using <strong>foundation models, embeddings, and retrieval-augmented generation (RAG)</strong> techniques.</li><li>Define key performance indicators and build analytical frameworks that inform <strong>product strategy and company-wide decisions</strong>.</li><li>Contribute to the technical direction of our AI platform by identifying new opportunities to leverage <strong>machine learning and generative AI</strong>.</li><li>Identify opportunities, form strong points of view, and turn them into action.</li></ul>",
+        "order": 1
+      },
+      {
+        "name": "Requirements",
+        "value": "<ul><li><strong>5+ years</strong> of experience in Data Science, Applied Machine Learning, or a quantitative research role.</li><li>A degree in <strong>Computer Science, Statistics, Mathematics, Machine Learning, Economics, Physics</strong>, or another highly quantitative field.</li><li>A track record of developing and deploying <strong>machine learning models in production</strong> and turning ambiguous problems into measurable solutions.</li><li>Strong proficiency in <strong>Python and SQL</strong>, with experience building scalable data and ML pipelines.</li><li>Deep understanding of <strong>statistics, experimentation, causal inference, and predictive modeling</strong>.</li><li>Experience working with <strong>large-scale datasets and modern data infrastructure</strong>.</li><li>Familiarity with <strong>LLMs, embeddings, retrieval systems, RAG, or AI agents</strong>.</li><li>Strong analytical and technical judgment, with the ability to translate ambiguous product and business questions into rigorous analytical or machine learning approaches.</li><li>Excellent communication skills and the ability to work cross-functionally with <strong>Engineering, Product, Design, and Leadership</strong>.</li><li>Comfort operating in ambiguity and taking ownership without waiting for direction.</li><li>Exceptional standards for your own work and the ability to move quickly without sacrificing quality.</li></ul><p><br></p><p><strong>Preferred Qualifications</strong></p><ul><li>Experience building or evaluating <strong>LLM-powered products or AI applications</strong>.</li><li>Background in <strong>search, recommendation systems, information retrieval, or knowledge graphs</strong>.</li><li>Experience designing <strong>A/B tests, offline evaluations, and ML benchmarking frameworks</strong>.</li><li>Familiarity with <strong>vector databases, embedding models, and agent orchestration frameworks</strong>.</li><li>Contributions to <strong>open-source ML projects</strong> or publications in machine learning, NLP, or related fields.</li><li>Experience in <strong>B2B SaaS, developer tools, or enterprise AI products</strong>.</li><li>Based in <strong>NYC</strong> and able to work from our Brooklyn office, <strong>or remote within the U.S. with the ability to travel up to 30% of the year</strong> for in-person team collaboration.</li></ul><p><br></p><p><strong>Benefits</strong></p><ul><li><strong>Paid Time Off</strong> – 21 vacation days + 7 sick days + 8 observed U.S. company holidays</li><li><strong>Health Coverage</strong> – 100% employer-paid options (medical, dental &amp; vision) for you and your dependents</li><li><strong>FSA / HSA Options</strong> – depending on selected health insurance plan</li><li><strong>Wellness Programs</strong> – OneMedical, Teladoc, Talkspace, and EAP</li><li><strong>401(k)</strong> - with a 100% company match on the first 6% contributed</li><li><strong>Career Growth</strong> – opportunities in a rapidly expanding, global technology company with personalized professional development</li><li><strong>Pre-tax Commuter Benefits</strong></li><li><strong>Compensation &amp; Equity</strong> – competitive package aligned with growth and merit</li><li>Salary and Seniority level commensurate with experience (range: $ 179K - 217K)</li></ul>",
+        "order": 2
+      }
+    ],
+    "categories": [
+      {
+        "name": "Salary",
+        "value": null,
+        "order": 1
+      }
+    ]
+  },
+  {
+    "name": "Senior AI Data Scientist",
+    "department": "Data Science",
+    "email": "chaoslabs.FB.F6E@comeetapply.com",
+    "email_alias": null,
+    "url_comeet_hosted_page": "https://www.comeet.com/jobs/chaoslabs/E8.007/senior-ai-data-scientist/FB.F6E",
+    "url_recruit_hosted_page": "https://www.comeet.com/jobs/chaoslabs/E8.007/senior-ai-data-scientist/FB.F6E",
+    "url_active_page": "https://www.comeet.com/jobs/chaoslabs/E8.007/senior-ai-data-scientist/FB.F6E",
+    "employment_type": "Full-time",
+    "experience_level": "Senior",
+    "uid": "FB.F6E",
+    "location": {
+      "name": "Remote",
+      "country": "GB",
+      "city": "Europe",
+      "state": null,
+      "postal_code": null,
+      "street_name": null,
+      "arrival_instructions": null,
+      "street_number": null,
+      "timezone": "Asia/Jerusalem",
+      "location_uid": "BD.505",
+      "is_remote": true
+    },
+    "internal_use_custom_id": null,
+    "is_consent_needed": false,
+    "is_sms_consent_needed": false,
+    "referrals_reward": null,
+    "is_reward": false,
+    "company_referrals_reward": null,
+    "is_company_reward": false,
+    "url_detected_page": null,
+    "picture_url": null,
+    "time_updated": "2026-08-17T20:25:54Z",
+    "company_name": "Chaos Labs",
+    "is_internal": false,
+    "linkedin_job_posting_id": null,
+    "workplace_type": "Hybrid",
+    "position_url": "https://www.comeet.co/careers-api/2.0/company/E8.007/positions/FB.F6E?token=FAKECHAOSLABSKEY0000000000000003",
+    "details": [
+      {
+        "name": "Description",
+        "value": "<p>Chaos Labs is building a new AI platform for the enterprise, focused on how organizations operate and create value in an AI-native world. We’re bringing years of experience building applied AI and mission-critical infrastructure to a new category of enterprise software. Previously, Chaos Labs built the leading risk management platform for on-chain finance, processing more than $5 trillion in financial volume and managing tens of billions of dollars in assets. We’ve raised $65 million from Haun Ventures, Lightspeed, Galaxy, General Catalyst, Bessemer, F-Prime, PayPal, and others. We’re currently operating in stealth and building with a small team around a technically ambitious problem we believe will become increasingly important as AI reshapes how companies work.</p><p><br></p><p><strong>How We Work</strong></p><p>Chaos is built around <strong>high-agency, high-talent individual contributors</strong>. We keep teams small, give people meaningful ownership, and expect them to operate with autonomy, strong judgment, and a high bar for their craft. We hire people who can take an ambiguous, important problem and drive it forward — not just execute against a predefined roadmap. Titles matter less than impact, and the people closest to a problem are trusted to make decisions and own outcomes.We move fast, stay close to the work, and care deeply about building things exceptionally well. <strong>Ownership over instruction. Impact over hierarchy.</strong></p><p><br></p><p><strong>The Role</strong></p><p>We’re hiring a Senior Data Scientist, Applied AI to own the development and evaluation of machine learning systems that power our enterprise AI platform. This is a high-impact role with significant ownership from day one. You’ll work closely with the Chief Science Officer, and Engineering to build and deploy production ML and LLM-powered capabilities while using rigorous experimentation, evaluation, and product analytics to continuously improve their quality, user impact, and business outcomes., taking problems from ambiguity through execution and measurable impact.</p><p><br></p><p><strong>What You'll Do</strong></p><ul><li>Design and build machine learning systems that power <strong>enterprise search, retrieval, recommendations, and AI agents</strong>.</li><li>Develop evaluation frameworks and metrics to measure the <strong>quality, performance, and business impact of LLM-powered applications</strong>.</li><li>Build scalable data and ML pipelines that process and analyze <strong>large-scale AI interaction data</strong>.</li><li>Apply <strong>statistical modeling, experimentation, and causal inference</strong> to guide product development and strategic decision-making.</li><li>Collaborate closely with <strong>Product, Engineering, and Design</strong> to translate research and insights into production features.</li><li>Analyze product usage and customer behavior to identify opportunities for improving <strong>AI adoption, productivity, and user experience</strong>.</li><li>Prototype, evaluate, and deploy new AI capabilities using <strong>foundation models, embeddings, and retrieval-augmented generation (RAG)</strong> techniques.</li><li>Define key performance indicators and build analytical frameworks that inform <strong>product strategy and company-wide decisions</strong>.</li><li>Contribute to the technical direction of our AI platform by identifying new opportunities to leverage <strong>machine learning and generative AI</strong>.</li><li>Identify opportunities, form strong points of view, and turn them into action.</li></ul>",
+        "order": 1
+      },
+      {
+        "name": "Requirements",
+        "value": "<ul><li><strong>5+ years</strong> of experience in Data Science, Applied Machine Learning, or a quantitative research role.</li><li>A degree in <strong>Computer Science, Statistics, Mathematics, Machine Learning, Economics, Physics</strong>, or another highly quantitative field.</li><li>A track record of developing and deploying <strong>machine learning models in production</strong> and turning ambiguous problems into measurable solutions.</li><li>Strong proficiency in <strong>Python and SQL</strong>, with experience building scalable data and ML pipelines.</li><li>Deep understanding of <strong>statistics, experimentation, causal inference, and predictive modeling</strong>.</li><li>Experience working with <strong>large-scale datasets and modern data infrastructure</strong>.</li><li>Familiarity with <strong>LLMs, embeddings, retrieval systems, RAG, or AI agents</strong>.</li><li>Strong analytical and technical judgment, with the ability to translate ambiguous product and business questions into rigorous analytical or machine learning approaches.</li><li>Excellent communication skills and the ability to work cross-functionally with <strong>Engineering, Product, Design, and Leadership</strong>.</li><li>Comfort operating in ambiguity and taking ownership without waiting for direction.</li><li>Exceptional standards for your own work and the ability to move quickly without sacrificing quality.</li></ul><p><br></p><p><strong>Preferred Qualifications</strong></p><ul><li>Experience building or evaluating <strong>LLM-powered products or AI applications</strong>.</li><li>Background in <strong>search, recommendation systems, information retrieval, or knowledge graphs</strong>.</li><li>Experience designing <strong>A/B tests, offline evaluations, and ML benchmarking frameworks</strong>.</li><li>Familiarity with <strong>vector databases, embedding models, and agent orchestration frameworks</strong>.</li><li>Contributions to <strong>open-source ML projects</strong> or publications in machine learning, NLP, or related fields.</li><li>Experience in <strong>B2B SaaS, developer tools, or enterprise AI products</strong>.</li><li>Flexibility to work remotely. Ability to travel up to 30% of the year to collaborate in person with the team.</li></ul><p><br></p><p><strong>Benefits</strong></p><ul><li><strong>Compensation &amp; Equity</strong> – competitive package aligned with growth, performance, and merit</li><li><strong>Career Growth Opportunities</strong> – be part of a rapidly expanding, global technology company with room to grow professionally</li></ul>",
+        "order": 2
+      }
+    ],
+    "categories": [
+      {
+        "name": "Salary",
+        "value": null,
+        "order": 1
+      }
+    ]
+  },
+  {
+    "name": "Senior Full Stack AI Engineer",
+    "department": "Engineering",
+    "email": "chaoslabs.AB.F68@comeetapply.com",
+    "email_alias": null,
+    "url_comeet_hosted_page": "https://www.comeet.com/jobs/chaoslabs/E8.007/senior-full-stack-ai-engineer/AB.F68",
+    "url_recruit_hosted_page": "https://www.comeet.com/jobs/chaoslabs/E8.007/senior-full-stack-ai-engineer/AB.F68",
+    "url_active_page": "https://www.comeet.com/jobs/chaoslabs/E8.007/senior-full-stack-ai-engineer/AB.F68",
+    "employment_type": "Full-time",
+    "experience_level": "Senior",
+    "uid": "AB.F68",
+    "location": {
+      "name": "United States",
+      "country": "US",
+      "city": null,
+      "state": null,
+      "postal_code": null,
+      "street_name": null,
+      "arrival_instructions": null,
+      "street_number": null,
+      "timezone": "Asia/Jerusalem",
+      "location_uid": "8E.50E",
+      "is_remote": true
+    },
+    "internal_use_custom_id": null,
+    "is_consent_needed": false,
+    "is_sms_consent_needed": false,
+    "referrals_reward": null,
+    "is_reward": false,
+    "company_referrals_reward": null,
+    "is_company_reward": false,
+    "url_detected_page": null,
+    "picture_url": null,
+    "time_updated": "2026-08-17T20:26:05Z",
+    "company_name": "Chaos Labs",
+    "is_internal": false,
+    "linkedin_job_posting_id": null,
+    "workplace_type": "Hybrid",
+    "position_url": "https://www.comeet.co/careers-api/2.0/company/E8.007/positions/AB.F68?token=FAKECHAOSLABSKEY0000000000000003",
+    "details": [
+      {
+        "name": "Description",
+        "value": "<p>Chaos Labs is building a new <strong>AI platform for the enterprise</strong>, focused on how organizations operate and create value in an AI-native world. We’re bringing years of experience building applied AI and mission-critical infrastructure to a new category of enterprise software. Previously, Chaos Labs built the leading risk management platform for on-chain finance, processing more than <strong>$5 trillion in financial volume</strong> and managing <strong>tens of billions of dollars in assets</strong>.</p><p>We’ve raised <strong>$65 million</strong> from Haun Ventures, Lightspeed, Galaxy, General Catalyst, Bessemer, F-Prime, PayPal, and others. We’re currently operating in <strong>stealth</strong> and building with a small team around a technically ambitious problem we believe will become increasingly important as AI reshapes how companies work.</p><p><br></p><p><strong>How We Work</strong></p><p>Chaos is built around <strong>high-agency, high-talent individual contributors</strong>. We keep teams small, give people meaningful ownership, and expect them to operate with autonomy, strong judgment, and a high bar for their craft. We hire people who can take an ambiguous, important problem and drive it forward — not just execute against a predefined roadmap. Titles matter less than impact, and the people closest to a problem are trusted to make decisions and own outcomes.</p><p>We move fast, stay close to the work, and care deeply about building things exceptionally well. <strong>Ownership over instruction. Impact over hierarchy.</strong></p><p><br></p><p><strong>The Role</strong></p><p>We’re hiring a <strong>Senior</strong> <strong>Full-Stack AI Software Engineer</strong> to own the <strong>design, development, and operation of full-stack applications and infrastructure that power our enterprise AI platform</strong>.</p><p>This is a high-impact role with significant ownership from day one. You’ll work closely with <strong>Product, Engineering, and other cross-functional partners</strong> to <strong>build reliable, scalable, and high-performance products across the frontend and backend</strong>, taking problems from ambiguity through execution and measurable impact.</p><p>You’ll work across the stack — from responsive React applications and backend APIs to cloud infrastructure, databases, integrations, and deployment pipelines — with opportunities to build AI-powered product capabilities using modern LLM technologies.</p><p><br></p><p><strong>What You’ll Do</strong></p><ul><li>Own the <strong>design and development of full-stack product experiences</strong> end to end, building responsive frontend applications exclusively with <strong>React and TypeScript</strong> and scalable backend services and APIs using <strong>Python and Rust</strong>.</li><li>Drive the development of <strong>reliable, scalable, secure, and high-performance applications</strong>, continuously improving application performance, reliability, security, and cost.</li><li>Partner with <strong>Product, Engineering, and cross-functional teams</strong> to translate ambiguous product and technical problems into production-ready solutions.</li><li>Build and improve the underlying <strong>cloud infrastructure, databases, integrations, automated tests, and CI/CD pipelines</strong>, integrating applications with <strong>AWS</strong> infrastructure.</li><li>Develop AI-powered product capabilities, where relevant, using <strong>LLMs, RAG, embeddings, vector databases, and AI agents</strong>.</li><li>Identify technical and product opportunities, form strong points of view, and turn them into action.</li></ul><p><br></p><p><strong>What We’re Looking For</strong></p><ul><li><strong>5+ years of professional software engineering experience</strong>.</li><li>Strong proficiency in <strong>Python and JavaScript/TypeScript</strong>.</li><li>Expertise with RAG, embeddings, vector databases, AI agents, and prompt evaluation techniques.</li><li>Production experience building applications with <strong>React</strong>.</li><li>Experience building <strong>backend APIs and distributed systems</strong>.</li><li>Expertise with <strong>AWS</strong>.</li><li>Familiarity with <strong>Kubernetes</strong>.</li><li>Experience working with <strong>SQL and NoSQL databases</strong>.</li><li>Strong <strong>communication, product thinking, and problem-solving skills</strong>.</li><li>Comfort taking ownership of ambiguous technical problems and driving them from design through production.</li><li>Ability to operate effectively in a <strong>fast-paced, collaborative environment</strong>.</li></ul>",
+        "order": 1
+      },
+      {
+        "name": "Requirements",
+        "value": "<p><br></p><ul><li>5+ years of professional software engineering experience.</li><li>Strong Python and JavaScript/TypeScript skills.</li><li>Production experience with React.</li><li>Backend API and distributed-systems experience.</li><li>Familiarity with AWS, Azure or GCP.</li><li>Familiarity with Kubernetes</li><li>Familiarity with SQL and NoSQL databases.</li><li>Experience with Rust, Go, or another statically typed language is a plus.</li><li>Familiarity with RAG, embeddings, vector databases, AI agents, and prompt evaluation.</li><li>Strong communication, product thinking, and problem-solving skills.</li></ul><p><br></p><p><strong>Preferred Qualifications</strong></p><ul><li>Experience with <strong>Rust, or another statically typed language</strong>.</li><li>Familiarity with <strong>RAG, embeddings, vector databases, AI agents, and prompt evaluation</strong>.</li><li>Familiarity with <strong>profiling tools and performance optimization techniques</strong>.</li><li>Based in <strong>NYC</strong> with the ability to work from our Brooklyn office, <strong>or remote with the ability to travel up to 30% of the year</strong> to collaborate with the team in person.</li></ul><p><br></p><p><strong>Benefits</strong></p><ul><li><strong>Paid Time Off</strong> – 21 vacation days + 7 sick days + 8 observed U.S. company holidays</li><li><strong>Health Coverage</strong> – 100% employer-paid options (medical, dental &amp; vision) for you and your dependents</li><li><strong>FSA / HSA Options</strong> – depending on selected health insurance plan</li><li><strong>Wellness Programs</strong> – OneMedical, Teladoc, Talkspace, and EAP</li><li><strong>401(k)</strong> - with a 100% company match on the first 6% contributed</li><li><strong>Career Growth</strong> – opportunities in a rapidly expanding, global technology company with personalized professional development</li><li><strong>Pre-tax Commuter Benefits</strong></li><li><strong>Compensation &amp; Equity</strong> – competitive package aligned with growth and merit</li><li>Salary and Seniority level commensurate with experience (range: $196K- 212K)</li></ul>",
+        "order": 2
+      }
+    ],
+    "categories": [
+      {
+        "name": "Salary",
+        "value": null,
+        "order": 1
+      }
+    ]
+  },
+  {
+    "name": "Senior Full Stack AI Engineer",
+    "department": "Engineering",
+    "email": "chaoslabs.AB.F6B@comeetapply.com",
+    "email_alias": null,
+    "url_comeet_hosted_page": "https://www.comeet.com/jobs/chaoslabs/E8.007/senior-full-stack-ai-engineer/AB.F6B",
+    "url_recruit_hosted_page": "https://www.comeet.com/jobs/chaoslabs/E8.007/senior-full-stack-ai-engineer/AB.F6B",
+    "url_active_page": "https://www.comeet.com/jobs/chaoslabs/E8.007/senior-full-stack-ai-engineer/AB.F6B",
+    "employment_type": "Full-time",
+    "experience_level": "Senior",
+    "uid": "AB.F6B",
+    "location": {
+      "name": "Remote",
+      "country": "GB",
+      "city": "Europe",
+      "state": null,
+      "postal_code": null,
+      "street_name": null,
+      "arrival_instructions": null,
+      "street_number": null,
+      "timezone": "Asia/Jerusalem",
+      "location_uid": "BD.505",
+      "is_remote": true
+    },
+    "internal_use_custom_id": null,
+    "is_consent_needed": false,
+    "is_sms_consent_needed": false,
+    "referrals_reward": null,
+    "is_reward": false,
+    "company_referrals_reward": null,
+    "is_company_reward": false,
+    "url_detected_page": null,
+    "picture_url": null,
+    "time_updated": "2026-08-17T20:26:17Z",
+    "company_name": "Chaos Labs",
+    "is_internal": false,
+    "linkedin_job_posting_id": null,
+    "workplace_type": "Remote",
+    "position_url": "https://www.comeet.co/careers-api/2.0/company/E8.007/positions/AB.F6B?token=FAKECHAOSLABSKEY0000000000000003",
+    "details": [
+      {
+        "name": "Description",
+        "value": "<p>Chaos Labs is building a new <strong>AI platform for the enterprise</strong>, focused on how organizations operate and create value in an AI-native world. We’re bringing years of experience building applied AI and mission-critical infrastructure to a new category of enterprise software. Previously, Chaos Labs built the leading risk management platform for on-chain finance, processing more than <strong>$5 trillion in financial volume</strong> and managing <strong>tens of billions of dollars in assets</strong>.</p><p>We’ve raised <strong>$65 million</strong> from Haun Ventures, Lightspeed, Galaxy, General Catalyst, Bessemer, F-Prime, PayPal, and others. We’re currently operating in <strong>stealth</strong> and building with a small team around a technically ambitious problem we believe will become increasingly important as AI reshapes how companies work.</p><p><br></p><p><strong>How We Work</strong></p><p>Chaos is built around <strong>high-agency, high-talent individual contributors</strong>. We keep teams small, give people meaningful ownership, and expect them to operate with autonomy, strong judgment, and a high bar for their craft. We hire people who can take an ambiguous, important problem and drive it forward — not just execute against a predefined roadmap. Titles matter less than impact, and the people closest to a problem are trusted to make decisions and own outcomes.</p><p>We move fast, stay close to the work, and care deeply about building things exceptionally well. <strong>Ownership over instruction. Impact over hierarchy.</strong></p><p><br></p><p><strong>The Role</strong></p><p>We’re hiring a <strong>Senior Full-Stack AI Software Engineer</strong> to own the <strong>design, development, and operation of full-stack applications and infrastructure that power our enterprise AI platform</strong>.</p><p>This is a high-impact role with significant ownership from day one. You’ll work closely with <strong>Product, Engineering, and other cross-functional partners</strong> to <strong>build reliable, scalable, and high-performance products across the frontend and backend</strong>, taking problems from ambiguity through execution and measurable impact.</p><p>You’ll work across the stack — from responsive React applications and backend APIs to cloud infrastructure, databases, integrations, and deployment pipelines — with opportunities to build AI-powered product capabilities using modern LLM technologies.</p><p><br></p><p><strong>What You’ll Do</strong></p><ul><li>Own the <strong>design and development of full-stack product experiences</strong> end to end, building responsive frontend applications exclusively with <strong>React and TypeScript</strong> and scalable backend services and APIs using <strong>Python and Rust</strong>.</li><li>Drive the development of <strong>reliable, scalable, secure, and high-performance applications</strong>, continuously improving application performance, reliability, security, and cost.</li><li>Partner with <strong>Product, Engineering, and cross-functional teams</strong> to translate ambiguous product and technical problems into production-ready solutions.</li><li>Build and improve the underlying <strong>cloud infrastructure, databases, integrations, automated tests, and CI/CD pipelines</strong>, integrating applications with <strong>AWS</strong> infrastructure.</li><li>Develop AI-powered product capabilities, where relevant, using <strong>LLMs, RAG, embeddings, vector databases, and AI agents</strong>.</li><li>Identify technical and product opportunities, form strong points of view, and turn them into action.</li></ul><p><br></p><p><strong>What We’re Looking For</strong></p><ul><li><strong>5+ years of professional software engineering experience</strong>.</li><li>Strong proficiency in <strong>Python and JavaScript/TypeScript</strong>.</li><li>Expertise with RAG, embeddings, vector databases, AI agents, and prompt evaluation techniques.</li><li>Production experience building applications with <strong>React</strong>.</li><li>Experience building <strong>backend APIs and distributed systems</strong>.</li><li>Expertise with <strong>AWS</strong>.</li><li>Familiarity with <strong>Kubernetes</strong>.</li><li>Experience working with <strong>SQL and NoSQL databases</strong>.</li><li>Strong <strong>communication, product thinking, and problem-solving skills</strong>.</li><li>Comfort taking ownership of ambiguous technical problems and driving them from design through production.</li><li>Ability to operate effectively in a <strong>fast-paced, collaborative environment</strong>.</li></ul>",
+        "order": 1
+      },
+      {
+        "name": "Requirements",
+        "value": "<p><br></p><ul><li>5+ years of professional software engineering experience.</li><li>Strong Python and JavaScript/TypeScript skills.</li><li>Production experience with React.</li><li>Backend API and distributed-systems experience.</li><li>Familiarity with AWS, Azure or GCP.</li><li>Familiarity with Kubernetes</li><li>Familiarity with SQL and NoSQL databases.</li><li>Experience with Rust, Go, or another statically typed language is a plus.</li><li>Familiarity with RAG, embeddings, vector databases, AI agents, and prompt evaluation.</li><li>Strong communication, product thinking, and problem-solving skills.</li></ul><p><br></p><p><strong>Preferred Qualifications</strong></p><ul><li>Experience with <strong>Rust, or another statically typed language</strong>.</li><li>Familiarity with <strong>RAG, embeddings, vector databases, AI agents, and prompt evaluation</strong>.</li><li>Familiarity with <strong>profiling tools and performance optimization techniques</strong>.</li></ul><p><br></p><p><strong>Benefits:</strong></p><ul><li><strong>Compensation &amp; Equity</strong> – competitive package aligned with growth, performance, and merit</li><li><strong>Career Growth Opportunities</strong> – be part of a rapidly expanding, global technology company with room to grow professionally</li></ul>",
+        "order": 2
+      }
+    ],
+    "categories": [
+      {
+        "name": "Salary",
+        "value": null,
+        "order": 1
+      }
+    ]
+  },
+  {
+    "name": "Solutions Architect - AI",
+    "department": "Business",
+    "email": "chaoslabs.46.F6A@comeetapply.com",
+    "email_alias": null,
+    "url_comeet_hosted_page": "https://www.comeet.com/jobs/chaoslabs/E8.007/solutions-architect---ai/46.F6A",
+    "url_recruit_hosted_page": "https://www.comeet.com/jobs/chaoslabs/E8.007/solutions-architect---ai/46.F6A",
+    "url_active_page": "https://www.comeet.com/jobs/chaoslabs/E8.007/solutions-architect---ai/46.F6A",
+    "employment_type": "Full-time",
+    "experience_level": "Senior",
+    "uid": "46.F6A",
+    "location": {
+      "name": "United States",
+      "country": "US",
+      "city": null,
+      "state": null,
+      "postal_code": null,
+      "street_name": null,
+      "arrival_instructions": null,
+      "street_number": null,
+      "timezone": "Asia/Jerusalem",
+      "location_uid": "8E.50E",
+      "is_remote": true
+    },
+    "internal_use_custom_id": null,
+    "is_consent_needed": false,
+    "is_sms_consent_needed": false,
+    "referrals_reward": null,
+    "is_reward": false,
+    "company_referrals_reward": null,
+    "is_company_reward": false,
+    "url_detected_page": null,
+    "picture_url": null,
+    "time_updated": "2026-11-16T15:50:41Z",
+    "company_name": "Chaos Labs",
+    "is_internal": false,
+    "linkedin_job_posting_id": null,
+    "workplace_type": "Hybrid",
+    "position_url": "https://www.comeet.co/careers-api/2.0/company/E8.007/positions/46.F6A?token=FAKECHAOSLABSKEY0000000000000003",
+    "details": [
+      {
+        "name": "Description",
+        "value": "<p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">Chaos Labs is building a new </span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">AI platform for the enterprise</strong></b><span style=\"white-space: pre-wrap;\">, focused on how organizations operate and create value in an AI-native world. We’re bringing years of experience building applied AI and mission-critical infrastructure to a new category of enterprise software.</span></p><p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">Previously, Chaos Labs built the leading risk management platform for on-chain finance, processing more than </span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">$5 trillion in financial volume</strong></b><span style=\"white-space: pre-wrap;\"> and managing </span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">tens of billions of dollars in assets</strong></b><span style=\"white-space: pre-wrap;\">.</span></p><p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">We’ve raised </span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">$65 million</strong></b><span style=\"white-space: pre-wrap;\"> from Haun Ventures, Lightspeed, Galaxy, General Catalyst, Bessemer, F-Prime, PayPal, and others. We’re building with a </span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">small team around a technically ambitious problem</strong></b><span style=\"white-space: pre-wrap;\"> we believe will become increasingly important as AI reshapes how companies work.</span></p><p class=\"editor-paragraph\"><br></p><p class=\"editor-paragraph\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">How We Work</strong></b></p><p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">Chaos is built around </span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">high-agency, high-talent individual contributors</strong></b><span style=\"white-space: pre-wrap;\">. We keep teams small, give people meaningful ownership, and expect them to operate with autonomy, strong judgment, and a high bar for their craft. We hire people who can take an ambiguous, important problem and drive it forward — not just execute against a predefined roadmap. Titles matter less than impact, and the people closest to a problem are trusted to make decisions and own outcomes. We move fast, stay close to the work, and care deeply about building things exceptionally well. </span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Ownership over instruction. Impact over hierarchy.</strong></b></p><p class=\"editor-paragraph\"><br></p><p class=\"editor-paragraph\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">The Role</strong></b></p><p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">We’re hiring a Solutions Architect - AI to own the technical customer journey and turn complex customer problems into production AI solutions that deliver measurable value. This is a high-impact role with significant ownership from day one. You’ll work closely with our VP of Sales, and Engineering teams to take strategic customers from technical discovery and solution design through implementation, production deployment, adoption, and expansion, taking problems from ambiguity through execution and measurable impact.</span></p><p class=\"editor-paragraph\"><br></p><p class=\"editor-paragraph\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">What You’ll Do</strong></b></p><ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Own strategic AI deployments end to end</strong></b><span style=\"white-space: pre-wrap;\">, from discovery and scoping through architecture, implementation, evaluation, production rollout, and adoption.</span></li><li value=\"2\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Partner with our commercial team during pre-sales</strong></b><span style=\"white-space: pre-wrap;\"> to lead technical discovery, solution design, and validation for strategic customer opportunities.</span></li><li value=\"3\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Drive post-sales technical success</strong></b><span style=\"white-space: pre-wrap;\"> by leading implementation and integration work that moves customers from initial concept into production.</span></li><li value=\"4\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Build production AI systems</strong></b><span style=\"white-space: pre-wrap;\"> using LLMs and modern AI models, including model APIs, tool calling, retrieval, and context management, structured outputs, and agentic workflows.</span></li><li value=\"5\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Bring customer insight back into the product</strong></b><span style=\"white-space: pre-wrap;\">, identifying patterns across deployments and turning one-off solutions into reusable components, tooling, playbooks, and product capabilities.</span></li><li value=\"6\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Identify</strong></b><span style=\"white-space: pre-wrap;\"> opportunities, form strong points of view, and turn them into action.</span></li></ul>",
+        "order": 1
+      },
+      {
+        "name": "Requirements",
+        "value": "<ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">5+ years</strong></b><span style=\"white-space: pre-wrap;\"> of experience as a</span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\"> Solutions Engineer, Sales Engineer, Founding Engineer, or Product Engineer</strong></b><span style=\"white-space: pre-wrap;\"> with meaningful customer ownership.</span></li><li value=\"2\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">A track record of </span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">taking ambiguous customer problems from discovery through production deployment</strong></b></li><li value=\"3\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Strong </span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">technical and commercial judgment, with the ability to make effective trade-offs across customer needs, product capabilities, and engineering complexity.</strong></b></li><li value=\"4\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Proficiency with </span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">SQL, APIs, integrations, authentication, cloud infrastructure, and production observability</strong></b><span style=\"white-space: pre-wrap;\">.</span></li><li value=\"5\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Ability to write clean code in Python and/or Rust and React/Typescript.</span></li><li value=\"6\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Hands-on experience building AI-powered applications, including working with </span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">model APIs, context management, tool calling, retrieval, evaluation, and cost-quality-latency tradeoffs</strong></b><span style=\"white-space: pre-wrap;\">.</span></li><li value=\"7\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Comfort operating in ambiguity and taking ownership without waiting for direction.</span></li><li value=\"8\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Exceptional standards for your own work and the ability to move quickly without sacrificing quality.</span></li></ul><p class=\"editor-paragraph\"><br></p><p class=\"editor-paragraph\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Preferred Qualifications</strong></b></p><ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Based in NYC with the ability to work from our Brooklyn office, </span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">or</strong></b><span style=\"white-space: pre-wrap;\"> the ability to work remotely, with travel up to 30% of the year to collaborate in person with the team.</span></li><li value=\"2\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Excellent written and spoken English, with the ability to communicate complex technical decisions clearly to both engineering and business audiences.</span></li><li value=\"3\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Familiarity with </span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">profiling tools</strong></b><span style=\"white-space: pre-wrap;\"> and </span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">performance optimization</strong></b><span style=\"white-space: pre-wrap;\"> techniques.</span></li><li value=\"4\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Demonstrated ability to work in a </span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">fast-paced, collaborative environment</strong></b><span style=\"white-space: pre-wrap;\">.</span></li></ul><p class=\"editor-paragraph\"><br></p><p class=\"editor-paragraph\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Benefits</strong></b></p><ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Paid Time Off</strong></b><span style=\"white-space: pre-wrap;\"> – 21 vacation days + 7 sick days + 8 observed U.S. company holidays</span></li><li value=\"2\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Health Coverage</strong></b><span style=\"white-space: pre-wrap;\"> – 100% employer-paid options (medical, dental &amp; vision) for you and your dependents</span></li><li value=\"3\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">FSA / HSA Options</strong></b><span style=\"white-space: pre-wrap;\"> – depending on selected health insurance plan</span></li><li value=\"4\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Wellness Programs</strong></b><span style=\"white-space: pre-wrap;\"> – OneMedical, Teladoc, Talkspace, and EAP</span></li><li value=\"5\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">401(k) - </strong></b><span style=\"white-space: pre-wrap;\">with a 100% company match on the first 6% contributed</span></li><li value=\"6\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Career Growth</strong></b><span style=\"white-space: pre-wrap;\"> – opportunities in a rapidly expanding, global technology company with personalized professional development</span></li><li value=\"7\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Pre-tax Commuter Benefits</strong></b></li><li value=\"8\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Compensation &amp; Equity</strong></b><span style=\"white-space: pre-wrap;\"> – aligned with growth and merit</span></li><li value=\"9\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Salary and Seniority level commensurate with experience (range: $149K-185K)</span></li></ul>",
+        "order": 2
+      }
+    ],
+    "categories": [
+      {
+        "name": "Salary",
+        "value": null,
+        "order": 1
+      }
+    ]
+  },
+  {
+    "name": "Solutions Architect - AI",
+    "department": "Business",
+    "email": "chaoslabs.46.F6D@comeetapply.com",
+    "email_alias": null,
+    "url_comeet_hosted_page": "https://www.comeet.com/jobs/chaoslabs/E8.007/solutions-architect---ai/46.F6D",
+    "url_recruit_hosted_page": "https://www.comeet.com/jobs/chaoslabs/E8.007/solutions-architect---ai/46.F6D",
+    "url_active_page": "https://www.comeet.com/jobs/chaoslabs/E8.007/solutions-architect---ai/46.F6D",
+    "employment_type": "Full-time",
+    "experience_level": "Senior",
+    "uid": "46.F6D",
+    "location": {
+      "name": "Remote",
+      "country": "GB",
+      "city": "Europe",
+      "state": null,
+      "postal_code": null,
+      "street_name": null,
+      "arrival_instructions": null,
+      "street_number": null,
+      "timezone": "Asia/Jerusalem",
+      "location_uid": "BD.505",
+      "is_remote": true
+    },
+    "internal_use_custom_id": null,
+    "is_consent_needed": false,
+    "is_sms_consent_needed": false,
+    "referrals_reward": null,
+    "is_reward": false,
+    "company_referrals_reward": null,
+    "is_company_reward": false,
+    "url_detected_page": null,
+    "picture_url": null,
+    "time_updated": "2026-11-16T15:51:42Z",
+    "company_name": "Chaos Labs",
+    "is_internal": false,
+    "linkedin_job_posting_id": null,
+    "workplace_type": "Remote",
+    "position_url": "https://www.comeet.co/careers-api/2.0/company/E8.007/positions/46.F6D?token=FAKECHAOSLABSKEY0000000000000003",
+    "details": [
+      {
+        "name": "Description",
+        "value": "<p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">Chaos Labs is building a new </span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">AI platform for the enterprise</strong></b><span style=\"white-space: pre-wrap;\">, focused on how organizations operate and create value in an AI-native world. We’re bringing years of experience building applied AI and mission-critical infrastructure to a new category of enterprise software.</span></p><p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">Previously, Chaos Labs built the leading risk management platform for on-chain finance, processing more than </span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">$5 trillion in financial volume</strong></b><span style=\"white-space: pre-wrap;\"> and managing </span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">tens of billions of dollars in assets</strong></b><span style=\"white-space: pre-wrap;\">.</span></p><p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">We’ve raised </span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">$65 million</strong></b><span style=\"white-space: pre-wrap;\"> from Haun Ventures, Lightspeed, Galaxy, General Catalyst, Bessemer, F-Prime, PayPal, and others. We’re building with a </span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">small team around a technically ambitious problem</strong></b><span style=\"white-space: pre-wrap;\"> we believe will become increasingly important as AI reshapes how companies work.</span></p><p class=\"editor-paragraph\"><br></p><p class=\"editor-paragraph\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">How We Work</strong></b></p><p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">Chaos is built around </span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">high-agency, high-talent individual contributors</strong></b><span style=\"white-space: pre-wrap;\">. We keep teams small, give people meaningful ownership, and expect them to operate with autonomy, strong judgment, and a high bar for their craft. We hire people who can take an ambiguous, important problem and drive it forward — not just execute against a predefined roadmap. Titles matter less than impact, and the people closest to a problem are trusted to make decisions and own outcomes. We move fast, stay close to the work, and care deeply about building things exceptionally well. </span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Ownership over instruction. Impact over hierarchy.</strong></b></p><p class=\"editor-paragraph\"><br></p><p class=\"editor-paragraph\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">The Role</strong></b></p><p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">We’re hiring a Solutions Architect - AI to own the technical customer journey and turn complex customer problems into production AI solutions that deliver measurable value. This is a high-impact role with significant ownership from day one. You’ll work closely with our VP of Sales, and Engineering teams to take strategic customers from technical discovery and solution design through implementation, production deployment, adoption, and expansion, taking problems from ambiguity through execution and measurable impact.</span></p><p class=\"editor-paragraph\"><br></p><p class=\"editor-paragraph\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">What You’ll Do</strong></b></p><ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Own strategic AI deployments end to end</strong></b><span style=\"white-space: pre-wrap;\">, from discovery and scoping through architecture, implementation, evaluation, production rollout, and adoption.</span></li><li value=\"2\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Partner with our commercial team during pre-sales</strong></b><span style=\"white-space: pre-wrap;\"> to lead technical discovery, solution design, and validation for strategic customer opportunities.</span></li><li value=\"3\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Drive post-sales technical success</strong></b><span style=\"white-space: pre-wrap;\"> by leading implementation and integration work that moves customers from initial concept into production.</span></li><li value=\"4\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Build production AI systems</strong></b><span style=\"white-space: pre-wrap;\"> using LLMs and modern AI models, including model APIs, tool calling, retrieval, and context management, structured outputs, and agentic workflows.</span></li><li value=\"5\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Bring customer insight back into the product</strong></b><span style=\"white-space: pre-wrap;\">, identifying patterns across deployments and turning one-off solutions into reusable components, tooling, playbooks, and product capabilities.</span></li><li value=\"6\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Identify</strong></b><span style=\"white-space: pre-wrap;\"> opportunities, form strong points of view, and turn them into action.</span></li></ul>",
+        "order": 1
+      },
+      {
+        "name": "Requirements",
+        "value": "<ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">5+ years</strong></b><span style=\"white-space: pre-wrap;\"> of experience as a</span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\"> Solutions Engineer, Sales Engineer, Founding Engineer, or Product Engineer</strong></b><span style=\"white-space: pre-wrap;\"> with meaningful customer ownership.</span></li><li value=\"2\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">A track record of </span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">taking ambiguous customer problems from discovery through production deployment</strong></b></li><li value=\"3\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Strong </span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">technical and commercial judgment, with the ability to make effective trade-offs across customer needs, product capabilities, and engineering complexity.</strong></b></li><li value=\"4\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Proficiency with </span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">SQL, APIs, integrations, authentication, cloud infrastructure, and production observability</strong></b><span style=\"white-space: pre-wrap;\">.</span></li><li value=\"5\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Ability to write clean code in Python and/or Rust and React/Typescript.</span></li><li value=\"6\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Hands-on experience building AI-powered applications, including working with </span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">model APIs, context management, tool calling, retrieval, evaluation, and cost-quality-latency tradeoffs</strong></b><span style=\"white-space: pre-wrap;\">.</span></li><li value=\"7\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Comfort operating in ambiguity and taking ownership without waiting for direction.</span></li><li value=\"8\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Exceptional standards for your own work and the ability to move quickly without sacrificing quality.</span></li></ul><p class=\"editor-paragraph\"><br></p><p class=\"editor-paragraph\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Preferred Qualifications</strong></b></p><ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Flexibility to work remotely. Ability to travel up to 30% of the year to collaborate in person with the team.</span></li><li value=\"2\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Excellent written and spoken English, with the ability to communicate complex technical decisions clearly to both engineering and business audiences.</span></li><li value=\"3\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Familiarity with </span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">profiling tools</strong></b><span style=\"white-space: pre-wrap;\"> and </span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">performance optimization</strong></b><span style=\"white-space: pre-wrap;\"> techniques.</span></li><li value=\"4\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Demonstrated ability to work in a </span><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">fast-paced, collaborative environment</strong></b><span style=\"white-space: pre-wrap;\">.</span></li></ul><p class=\"editor-paragraph\"><br></p><p class=\"editor-paragraph\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Benefits</strong></b></p><ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">﻿Compensation &amp; Equity</strong></b><span style=\"white-space: pre-wrap;\"> – competitive package aligned with growth, performance, and merit</span></li><li value=\"2\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">Career Growth Opportunities</strong></b><span style=\"white-space: pre-wrap;\"> – be part of a rapidly expanding, global technology company with room to grow professionally</span></li></ul>",
+        "order": 2
+      }
+    ],
+    "categories": [
+      {
+        "name": "Salary",
+        "value": null,
+        "order": 1
+      }
+    ]
+  }
+]

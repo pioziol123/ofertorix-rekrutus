@@ -30,6 +30,7 @@ export const companyListServices = {
   jazzhr: { name: 'JazzHR' },
   breezyhr: { name: 'Breezy HR' },
   personio: { name: 'Personio' },
+  comeet: { name: 'Comeet' },
 } as const
 
 export type CompanyListService = keyof typeof companyListServices
@@ -147,6 +148,21 @@ export type BreezyHrCompanySource = Entry & { service: 'breezyhr' }
  */
 export type PersonioCompanySource = Entry & { service: 'personio' }
 
+/**
+ * A company list on Comeet (CM-R01). `company` is the company's Comeet
+ * slug, e.g. `musegroup`, used in the source id; the list is read with the
+ * company's Comeet UID and the key of its careers widget, which the entry
+ * does not hold: every sync reads it from the company's own careers page
+ * (CM-R03).
+ */
+export type ComeetCompanySource = Entry & {
+  service: 'comeet'
+  /** The company's UID on Comeet, e.g. `FA.001`. */
+  uid: string
+  /** The company's careers page that carries the widget key. */
+  careersPage: string
+}
+
 export type CompanySource =
   | LeverCompanySource
   | AshbyCompanySource
@@ -160,6 +176,7 @@ export type CompanySource =
   | JazzHrCompanySource
   | BreezyHrCompanySource
   | PersonioCompanySource
+  | ComeetCompanySource
 
 /**
  * The source id `<service>-<company identifier>`, e.g. `lever-1inch`. Ashby
