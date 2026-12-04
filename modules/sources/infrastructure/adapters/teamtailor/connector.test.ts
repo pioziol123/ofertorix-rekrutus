@@ -217,6 +217,7 @@ describe('Teamtailor read', () => {
       }),
     )
     const first = [base, ...built]
+    // ASSUMPTION(oferty-pracy-amk.5/ASM-1): a recorded item listed on both pages.
     const second = [base, ...rest]
     const { ads, result, requests } = await sync(entry(), (url) => {
       const offset = Number(url.searchParams.get('offset'))
@@ -234,7 +235,7 @@ describe('Teamtailor read', () => {
     })
   })
 
-  it('stops, incomplete, when a full page brings no ad not read before', async () => {
+  it('stops, incomplete, when a full page brings no ad not read before (ASSUMPTION(oferty-pracy-amk.5/ASM-2))', async () => {
     const [base] = recordedItems('tecalliance') as [string]
     // ASSUMPTION(oferty-pracy-amk.5/ASM-1): 1000 items built from a recorded one.
     const built = Array.from({ length: 1000 }, (_, i) =>

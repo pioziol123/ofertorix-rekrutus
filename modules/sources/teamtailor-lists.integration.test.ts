@@ -334,6 +334,7 @@ integration('company lists on Teamtailor on a real database', () => {
       1015,
     )
     // The second page repeats the first ad of the first page.
+    // ASSUMPTION(oferty-pracy-amk.5/ASM-1): a recorded item listed on both pages.
     teamtailor.hosts[acmeHost] = (url) =>
       new Response(
         feed(

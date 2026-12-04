@@ -88,8 +88,9 @@ export function createTeamtailorConnector(
         )
         if (ads.length) await onBatch(ads)
         if (items.length < teamtailorPageSize) return tally.result()
-        // A full page that brings no ad not read before would bring the
-        // same page again: the reading stops, and the list is not whole.
+        // ASSUMPTION(oferty-pracy-amk.5/ASM-2): a full page that brings no
+        // ad not read before means Teamtailor ignores the offset and would
+        // answer the same page forever: the reading stops, incomplete.
         const seen = guids.size
         for (const item of items)
           if (typeof item.guid === 'string') guids.add(item.guid.trim())
