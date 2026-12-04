@@ -27,6 +27,7 @@ export const companyListServices = {
   recruitee: { name: 'Recruitee' },
   workday: { name: 'Workday' },
   rippling: { name: 'Rippling' },
+  jazzhr: { name: 'JazzHR' },
 } as const
 
 export type CompanyListService = keyof typeof companyListServices
@@ -122,6 +123,13 @@ export type WorkdayCompanySource = Entry & {
  */
 export type RipplingCompanySource = Entry & { service: 'rippling' }
 
+/**
+ * A company list on JazzHR (JZ-R01). `company` is the company's identifier,
+ * the first label of its job pages' address `<company>.applytojob.com`, on
+ * which its list and its ads are read.
+ */
+export type JazzHrCompanySource = Entry & { service: 'jazzhr' }
+
 export type CompanySource =
   | LeverCompanySource
   | AshbyCompanySource
@@ -132,6 +140,7 @@ export type CompanySource =
   | RecruiteeCompanySource
   | WorkdayCompanySource
   | RipplingCompanySource
+  | JazzHrCompanySource
 
 /**
  * The source id `<service>-<company identifier>`, e.g. `lever-1inch`. Ashby

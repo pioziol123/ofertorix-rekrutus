@@ -6,6 +6,7 @@ import { createAshbyConnector } from '../ashby/connector.ts'
 import { createBambooHrConnector } from '../bamboohr/connector.ts'
 import type { SourceConnector } from '../connector.ts'
 import { createGreenhouseConnector } from '../greenhouse/connector.ts'
+import { createJazzHrConnector } from '../jazzhr/connector.ts'
 import { createLeverConnector } from '../lever/connector.ts'
 import { createRecruiteeConnector } from '../recruitee/connector.ts'
 import { createRipplingConnector } from '../rippling/connector.ts'
@@ -47,6 +48,8 @@ export function createCompanyListConnectors(
         return createWorkdayConnector(entry, transport)
       case 'rippling':
         return createRipplingConnector(entry, transport)
+      case 'jazzhr':
+        return createJazzHrConnector(entry, transport)
     }
   })
 }
