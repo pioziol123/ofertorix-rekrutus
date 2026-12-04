@@ -120,11 +120,14 @@ describe('the source catalogue of JazzHR company lists', () => {
         companyName: name,
         enabled: true,
       })
+      // ASSUMPTION(oferty-pracy-amk.10/ASM-2): the recorded page of a company
+      // without ads is the empty list, so the sync is complete.
       const { requests, result } = await sync(
         list,
         () => new Response(recordedEmptyList()),
       )
       expect(requests).toEqual([listUrl(company)])
+      // ASSUMPTION(oferty-pracy-amk.10/ASM-2)
       expect(result.complete).toBe(true)
     }
     expect(
@@ -444,6 +447,8 @@ describe('JazzHR completeness', () => {
             headers: { location: listUrl('codekeeper') },
           }),
         // The page of an ad gone, answered with 200 instead of 410.
+        // ASSUMPTION(oferty-pracy-amk.10/ASM-1): a response built from a
+        // recorded one; JazzHR answered the recorded ad-gone page with 410.
         [itemId(qa)]: async () =>
           new Response(await recordedAdGone().text(), { status: 200 }),
       },
@@ -462,18 +467,24 @@ describe('JazzHR completeness', () => {
       'There are no open positions at this time.',
     )
     expect(listItems(recordedEmptyList())).toEqual([])
+    // ASSUMPTION(oferty-pracy-amk.10/ASM-2): this page is the empty list.
     const { ads, result, requests } = await sync(
       entry('careers'),
       () => new Response(recordedEmptyList()),
     )
     expect(ads).toEqual([])
     expect(requests).toEqual([listUrl('careers')])
+    // ASSUMPTION(oferty-pracy-amk.10/ASM-2)
     expect(result.complete).toBe(true)
   })
 
   it('CL-AC09: a job list holding no entries is an empty list too (ASSUMPTION(oferty-pracy-amk.10/ASM-2))', async () => {
+    // ASSUMPTION(oferty-pracy-amk.10/ASM-1): a list page built from a recorded
+    // one with every entry left out.
     const { ads, result } = await sync(entry('codekeeper'), answer())
     expect(ads).toEqual([])
+    // ASSUMPTION(oferty-pracy-amk.10/ASM-2): a job list without entries is the
+    // empty list.
     expect(result.complete).toBe(true)
   })
 
@@ -499,6 +510,8 @@ describe('JazzHR completeness', () => {
   })
 
   it('a page without the job list, as JazzHR answers an account no longer active, is an unexpected shape (ASSUMPTION(oferty-pracy-amk.10/ASM-2))', async () => {
+    // ASSUMPTION(oferty-pracy-amk.10/ASM-2): a page without a `jobs-list`
+    // element is not a list page.
     for (const page of [recordedInactiveAccount(), '<html></html>', ''])
       await expect(
         sync(entry('codekeeper'), () => new Response(page)),

@@ -106,7 +106,8 @@ const adUrl = (item: string) => /href="([^"]+)"/.exec(item)![1]!
 
 /**
  * The answers with each list page on its company's own address: the tests
- * give a company they add the recorded pages of Codekeeper.
+ * give a company they add the recorded pages of Codekeeper, moved to its
+ * address (ASSUMPTION(oferty-pracy-amk.10/ASM-1)).
  */
 const onTheirAddresses = (companies: Record<string, CompanyAnswer>) =>
   Object.fromEntries(
@@ -371,8 +372,11 @@ integration('company lists on JazzHR on a real database', () => {
   it('CL-AC09: an empty list without a filter, as JazzHR writes a company without ads, is a complete sync that marks every ad unavailable (ASSUMPTION(oferty-pracy-amk.10/ASM-2))', async () => {
     jazzhr.companies.acmelabs = answer(a, b)
     await syncList('jazzhr-acmelabs')
+    // ASSUMPTION(oferty-pracy-amk.10/ASM-2): the recorded page of a company
+    // without ads is the empty list.
     jazzhr.companies.acmelabs = () => new Response(recordedEmptyList())
     const run = await syncList('jazzhr-acmelabs')
+    // ASSUMPTION(oferty-pracy-amk.10/ASM-2)
     expect(run.status).toBe('complete')
     expect(run.markedUnavailable).toBe(2)
     expect(await availability('jazzhr-acmelabs')).toEqual({

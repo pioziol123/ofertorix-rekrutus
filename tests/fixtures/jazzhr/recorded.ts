@@ -119,7 +119,7 @@ export function listPage(page: string, items: readonly string[]): string {
 /**
  * A recorded page with its links moved to another company's address, so a
  * recorded list can stand for a company the test adds. Only the address
- * changes, which the links name.
+ * changes, which the links name (ASSUMPTION(oferty-pracy-amk.10/ASM-1)).
  */
 export const onCompanyAddress = (page: string, company: string): string =>
   page.replace(
