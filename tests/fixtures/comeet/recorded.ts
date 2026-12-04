@@ -99,13 +99,13 @@ export function builtPosition(
   base: Position,
   changes: Record<string, unknown>,
 ): Position {
-  const position: Record<string, unknown> = structuredClone(base)
-  for (const [name, value] of Object.entries(changes)) {
-    if (!(name in position)) throw new Error(`No ${name} in the position`)
-    if (value === undefined) delete position[name]
-    else position[name] = value
-  }
-  return position as Position
+  for (const name of Object.keys(changes))
+    if (!(name in base)) throw new Error(`No ${name} in the position`)
+  return Object.fromEntries(
+    Object.entries({ ...structuredClone(base), ...changes }).filter(
+      ([, value]) => value !== undefined,
+    ),
+  ) as Position
 }
 
 /**
