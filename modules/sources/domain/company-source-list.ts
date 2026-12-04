@@ -4,11 +4,12 @@ import type {
   CompanySource,
   GreenhouseCompanySource,
   LeverCompanySource,
+  TeamtailorCompanySource,
 } from './company-sources.ts'
 
 /**
  * The entries of the list of company sources (CL-R01, L1-R01, AS-R01,
- * GH-R01, BH-R01). Adding a company on a service with a connector is a new entry here and needs no
+ * GH-R01, BH-R01, TT-R01). Adding a company on a service with a connector is a new entry here and needs no
  * other change; a withdrawn company is disabled, not removed (CL-R12).
  */
 const lever = (
@@ -47,6 +48,18 @@ const bamboohr = (
   service: 'bamboohr',
   company,
   companyName,
+  enabled: true,
+})
+
+const teamtailor = (
+  company: string,
+  companyName: string,
+  host: string,
+): TeamtailorCompanySource => ({
+  service: 'teamtailor',
+  company,
+  companyName,
+  host,
   enabled: true,
 })
 
@@ -196,4 +209,13 @@ export const companySources: readonly CompanySource[] = [
   bamboohr('wildix', 'Wildix'),
   bamboohr('appewa', 'Appewa'),
   bamboohr('verto', 'Verto'),
+  teamtailor('sweatcoin', 'Sweatcoin', 'sweatcoin.teamtailor.com'),
+  teamtailor('alberblanc', 'Àlber Blanc', 'alberblanc.teamtailor.com'),
+  teamtailor('noda', 'Noda', 'join.noda.live'),
+  teamtailor('playnetic', 'Playnetic', 'careers.playnetic.com'),
+  teamtailor('replika', 'Replika', 'careers.replika.com'),
+  teamtailor('tecalliance', 'TecAlliance', 'career.tecalliance.net'),
+  teamtailor('fxcintel', 'FXC Intelligence', 'fxcintel.teamtailor.com'),
+  teamtailor('utorg', 'Utorg', 'utorg.teamtailor.com'),
+  teamtailor('korial', 'Korial', 'careers.korial.com'),
 ]

@@ -175,7 +175,9 @@ integration('requesting syncs from the panel (T3)', () => {
         })
       else if (run.source === 'himalayas')
         expect(parameters).toMatchObject({ q: 'PHP', seniority: 'Senior' })
-      else if (/^(lever|ashby|greenhouse|bamboohr)-/.test(run.source))
+      else if (
+        /^(lever|ashby|greenhouse|bamboohr|teamtailor)-/.test(run.source)
+      )
         // A company list reads its whole list whatever the scope (CL-R04).
         expect(parameters, run.source).toMatchObject({
           service: run.source.split('-')[0],

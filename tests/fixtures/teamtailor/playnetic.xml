@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:tt="https://teamtailor.com/locations">
+  <channel>
+    <title>Playnetic</title>
+    <description>OPEN ROLES</description>
+    <link>https://careers.playnetic.com/jobs</link>
+    <item>
+      <title>Senior Sales Manager</title>
+      <description>&lt;p&gt;&lt;strong&gt;Why Playnetic&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Playnetic is a B2B iGaming content provider building immersive slot games for regulated markets. Since launching in 2023, we have secured multiple Gaming Licenses including Sweden's Spelinspektionen, and taken our games live with tier-one operators and aggregators, including Stake and Relax Gaming's Powered By Relax program.&lt;br&gt;&lt;br&gt;We build for mobile first, ship localised titles with multiple RTP configurations, and are expanding into further regulated markets across Europe and beyond.&lt;/p&gt;</description>
+      <pubDate>Mon, 30 Nov 2026 16:05:19 +0100</pubDate>
+      <link>https://careers.playnetic.com/jobs/8815322-senior-sales-manager</link>
+      <remoteStatus>hybrid</remoteStatus>
+      <guid>59c3f735-a588-4ca7-99bf-9f90121ea52d</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>Cyprus</tt:name>
+          <tt:address/>
+          <tt:zip/>
+          <tt:city>Limassol</tt:city>
+          <tt:country>Cyprus</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>Malta</tt:name>
+          <tt:address/>
+          <tt:zip/>
+          <tt:city>Valletta</tt:city>
+          <tt:country>Malta</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Sales</tt:department>
+      <tt:role>Sales Manager</tt:role>
+    </item>
+    <item>
+      <title>Platform &amp; Games Operations Analyst</title>
+      <description>&lt;p&gt;&lt;span&gt;&lt;strong&gt;About Playnetic&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;a target="_blank" href="https://playnetic.com?utm_source=chatgpt.com"&gt;&lt;span&gt;Playnetic&lt;/span&gt;&lt;/a&gt;&lt;span&gt; is an innovative and fast-growing player in the iGaming industry. We create cutting-edge casino games and technology that entertain millions of players worldwide, combining creativity, quality, and innovation at every step. Our gaming content is built around our core values: quality gaming, dedicated customer service, and reliable delivery to our partners.&lt;/span&gt;&lt;/p&gt;</description>
+      <pubDate>Thu, 15 Oct 2026 12:51:29 +0200</pubDate>
+      <link>https://careers.playnetic.com/jobs/8551353-platform-games-operations-analyst</link>
+      <remoteStatus>hybrid</remoteStatus>
+      <guid>dc6a7c2b-5a5f-41a0-85b4-dc333af0bd44</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name/>
+          <tt:address/>
+          <tt:zip/>
+          <tt:city>Tbilisi</tt:city>
+          <tt:country>Georgia</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department/>
+      <tt:role/>
+    </item>
+    <item>
+      <title>Mid DevOps Engineer</title>
+      <description>&lt;p&gt;&lt;span&gt;&lt;strong&gt;Job Title: &lt;/strong&gt;Mid DevOps Engineer&lt;/span&gt;&lt;strong&gt;&lt;br&gt;&lt;/strong&gt;&lt;span&gt;&lt;strong&gt;Role Level: &lt;/strong&gt;Mid&lt;/span&gt;&lt;strong&gt;&lt;br&gt;&lt;/strong&gt;&lt;span&gt;&lt;strong&gt;Location: &lt;/strong&gt;Bulgaria - Hybrid / Hungary &amp;amp; Poland - Remote&lt;/span&gt;&lt;strong&gt;&lt;br&gt;&lt;/strong&gt;&lt;span&gt;&lt;strong&gt;Employment Type: &lt;/strong&gt;Full-time / B2B&lt;/span&gt;&lt;strong&gt;&lt;br&gt;&lt;/strong&gt;&lt;span&gt;&lt;strong&gt;Division: &lt;/strong&gt;Technology&lt;/span&gt;&lt;strong&gt;&lt;br&gt;&lt;/strong&gt;&lt;span&gt;&lt;strong&gt;Reports to: &lt;/strong&gt;Lead DevOps Engineer&lt;/span&gt;&lt;/p&gt;&lt;div&gt;&lt;p&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Why Playnetic?&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;a target="_blank" href="https://playnetic.com/?utm_source=chatgpt.com"&gt;&lt;span&gt;Playnetic&lt;/span&gt;&lt;/a&gt;&lt;span&gt; is an innovative and fast-growing player in the iGaming industry. We create cutting-edge casino games and technology that entertain millions of players worldwide, combining creativity, quality, and innovation at every step. Our gaming content is built around our core values: quality gaming, dedicated customer service, and reliable delivery to our partners.&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;With a global mindset, we’re committed to building engaging products and an inspiring workplace where teams can thrive.&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Role Overview:&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span&gt;We are looking for a Mid DevOps Engineer to join our DevOps team. You’ll play a key role in building, scaling, and maintaining our cloud infrastructure across AWS, Kubernetes (EKS), and GitOps-driven workflows. This role ensures reliability, security, and efficiency of our production and non-production environments, directly enabling product teams to deliver faster and safer.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Key Responsibilities:&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Infrastructure as Code (IaC): Maintain and improve Terraform/Terragrunt modules for AWS infrastructure.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Kubernetes Operations: Manage workloads on EKS clusters, including deployments, scaling, and upgrades.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;GitOps Enablement: Support GitLab CI/CD and GitOps tooling (FluxCD/ArgoCD), ensuring safe, automated, and auditable application delivery.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Cross-Functional Collaboration: Partner with product teams to unblock delivery, improve developer experience, and implement shared platform services.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Security &amp;amp; Compliance: Implement least-privilege IAM policies, support ISO27001 compliance efforts, and ensure secure handling of secrets and backups.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Required Skills &amp;amp; Experience:&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;</description>
+      <pubDate>Fri, 28 Aug 2026 15:30:00 +0200</pubDate>
+      <link>https://careers.playnetic.com/jobs/8286935-mid-devops-engineer</link>
+      <remoteStatus>hybrid</remoteStatus>
+      <guid>f0717559-7e55-433f-918b-86616e86e703</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>Hungary</tt:name>
+          <tt:address/>
+          <tt:zip/>
+          <tt:city>Budapest</tt:city>
+          <tt:country>Hungary</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name/>
+          <tt:address/>
+          <tt:zip/>
+          <tt:city>Tbilisi</tt:city>
+          <tt:country>Georgia</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>Poland</tt:name>
+          <tt:address/>
+          <tt:zip>03</tt:zip>
+          <tt:city>Warsaw</tt:city>
+          <tt:country>Poland</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>Bulgaria</tt:name>
+          <tt:address/>
+          <tt:zip/>
+          <tt:city>Sofia</tt:city>
+          <tt:country>Bulgaria</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department/>
+      <tt:role/>
+    </item>
+    <item>
+      <title>Junior Business Development Specialist</title>
+      <description>&lt;p&gt;&lt;span&gt;&lt;strong&gt;Why Playnetic?&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;div&gt;&lt;p&gt;&lt;a target="_blank" href="https://playnetic.com/?utm_source=chatgpt.com"&gt;&lt;span&gt;Playnetic&lt;/span&gt;&lt;/a&gt;&lt;span&gt; is an innovative and fast-growing player in the iGaming industry. We create cutting-edge casino games and technology that entertain millions of players worldwide, combining creativity, quality, and innovation at every step. Our gaming content is built around our core values: quality gaming, dedicated customer service, and reliable delivery to our partners.&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;With a global mindset, we’re committed to building engaging products and an inspiring workplace where teams can thrive.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Role Overview&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span&gt;We are looking for the &lt;/span&gt;&lt;strong&gt;Junior Business Development Specialist&lt;/strong&gt;&lt;span&gt;&lt;strong&gt; with previous gaming sales experience&lt;/strong&gt; to support our Commercial team by researching, identifying and qualifying online casino operators and brands that do not currently offer our games.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span&gt;This is an &lt;strong&gt;junior-level role&lt;/strong&gt; combining lead generation, online research, sales support and administration. The ideal candidate has previous experience in a sales, business development or lead-generation environment and is comfortable researching potential customers, identifying relevant contacts and maintaining accurate sales data.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Key Responsibilities&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Research online casino operators and brands across different markets.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Identify potential operators that are not currently live with our games.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Research and identify relevant decision-makers and commercial contacts within target organisations.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Find, verify and record relevant company and contact information.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Assess and qualify potential leads based on agreed criteria.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Maintain an accurate and up-to-date database of potential leads.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Check leads to avoid duplication and confirm their commercial relevance.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Share qualified leads with the Commercial team for follow-up.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Track the status and progress of identified leads and opportunities.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Work towards agreed lead-generation and commercial targets.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Provide regular updates on lead-generation activity and results.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;p&gt;&lt;/p&gt;</description>
+      <pubDate>Wed, 26 Aug 2026 12:28:59 +0200</pubDate>
+      <link>https://careers.playnetic.com/jobs/8272405-junior-business-development-specialist</link>
+      <remoteStatus>hybrid</remoteStatus>
+      <guid>1c26d142-a08e-42e9-890b-3cb183cac37e</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name/>
+          <tt:address/>
+          <tt:zip/>
+          <tt:city>Tbilisi</tt:city>
+          <tt:country>Georgia</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department/>
+      <tt:role/>
+    </item>
+    <item>
+      <title>Game Server Team Lead (Platform)</title>
+      <description>&lt;p&gt;&lt;span&gt;&lt;strong&gt;Job Title:&lt;/strong&gt; Game Server Team Lead (Platform)&lt;/span&gt;&lt;/p&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Division:&lt;/strong&gt; Technology&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Location:&lt;/strong&gt; Warsaw / Budapest / Sofia / Tbilisi - Remote / Hybrid - depending on location&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Employment type:&lt;/strong&gt; B2B/FTE - depending on location&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Reports to: &lt;/strong&gt;Head of Game Development&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Why Playnetic?&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;a target="_blank" href="https://playnetic.com/?utm_source=chatgpt.com"&gt;&lt;span&gt;Playnetic&lt;/span&gt;&lt;/a&gt;&lt;span&gt; is an innovative and fast-growing player in the iGaming industry. We create cutting-edge casino games and technology that entertain millions of players worldwide, combining creativity, quality, and innovation at every step. Our gaming content is built around our core values: quality gaming, dedicated customer service, and reliable delivery to our partners.&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;With a global mindset, we’re committed to building engaging products and an inspiring workplace where teams can thrive.&lt;/span&gt;&lt;br&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Job Summary:&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;Responsible for leading the Game Server development team and ensuring the successful delivery of casino game backend features through effective technical leadership, people management, and continuous improvement.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;The Team Lead is accountable for team performance, engineering processes, delivery predictability, and collaboration across departments. They work closely with Product, and other engineering teams to remove bottlenecks, improve development practices, challenge assumptions, and ensure the team consistently delivers high-quality software.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;This role combines leadership, technical guidance, stakeholder management, and a strong focus on operational excellence.&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Key Responsibilities:&lt;/strong&gt;&lt;/span&gt;&lt;br&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Team Leadership&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Lead, mentor, and develop the Game Server team.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Conduct regular 1:1 meetings, provide continuous feedback, and perform performance reviews.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Support career development through coaching and technical guidance.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Foster a culture of ownership, collaboration, learning, and continuous improvement.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Ensure new team members are effectively onboarded.&lt;/span&gt;&lt;br&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Delivery &amp;amp; Planning&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Own the team's delivery process from planning through production release.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Work closely with Game Producers to plan work, manage priorities, and improve delivery predictability.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Challenge estimates, assumptions, and scope where appropriate to improve planning accuracy and reduce delivery risk.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Remove blockers that impact the team's ability to deliver.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Monitor team capacity, delivery metrics, and project progress.&lt;/span&gt;&lt;br&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Process Improvement&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Take ownership of improving engineering processes and team effectiveness.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Identify bottlenecks and implement measurable improvements to increase delivery speed, quality, and predictability.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Define and track meaningful engineering metrics to evaluate progress.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Drive continuous improvement initiatives across development workflows.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Encourage experimentation and adoption of better engineering practices.&lt;/span&gt;&lt;br&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Technical Leadership&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Provide technical guidance and architectural input for Game Server development.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Support developers in solving complex technical problems.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Maintain high standards for code quality, maintainability, and software design.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Participate in technical discussions and reviews where needed.&lt;/span&gt;&lt;br&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Cross-functional Collaboration&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Act as the primary engineering representative for the Game Server team.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Collaborate with QA, DevOps, Product, Platform, and other engineering teams to improve end-to-end development efficiency.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Build strong relationships across departments to resolve dependencies and align on shared goals.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Drive initiatives that improve collaboration and reduce friction between teams.&lt;/span&gt;&lt;br&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Required Skills &amp;amp; Experience&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Experience developing backend systems in Java.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Experience developing casino slot games, with a strong understanding of the slot game development lifecycle and regulatory considerations.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Strong understanding of software architecture, design patterns, and backend development best practices.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Experience working in Agile/Scrum environments.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Ability to challenge technical solutions, estimates, and delivery plans in a constructive manner.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Excellent communication and stakeholder management skills, with experience collaborating across engineering teams.&lt;/span&gt;&lt;br&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;What we offer:&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Real Impact &amp;amp; Greenfield Projects: &lt;/strong&gt;We are small enough that your voice is heard, and your contributions directly influence how we build. You’ll have the unique opportunity to work on greenfield projects, giving you the space to truly shine, build from scratch, and leave your architectural mark. &lt;/span&gt;&lt;br&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Autonomy &amp;amp; Modern Tech:&lt;/strong&gt; We believe in giving our developers the creative autonomy to execute and innovate using a cutting-edge, modern tech stack. There is absolutely no micromanagement here—we trust your expertise and give you the ownership to solve complex problems your way. &lt;/span&gt;&lt;br&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Supportive Leadership &amp;amp; Flat Hierarchy: &lt;/strong&gt;Work within a collaborative, professional environment with open communication and a flat hierarchy. Our teams are led by accessible, engineering-focused managers who prioritize mentorship, psychological safety, and removing blockers so you can focus on building great software. &lt;/span&gt;&lt;br&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Fast-Track Growth&lt;/strong&gt;: As we scale, your career scales with us. Whether you are stepping into leadership or deepening your technical mastery, we actively support your professional development, training, and career progression. &lt;/span&gt;&lt;br&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Competitive Compensation: &lt;/strong&gt;We offer highly competitive salary packages and performance-based rewards designed to attract, motivate, and retain top engineering talent. &lt;/span&gt;&lt;br&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Balance &amp;amp; Culture: &lt;/strong&gt;Beyond the code, we provide comprehensive paid vacation and sick leave, along with regular team events and company-sponsored activities to keep our teams connected, creative, and refreshed. &lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;br&gt;&lt;br&gt;&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;\&lt;/span&gt;&lt;/p&gt;&lt;div&gt;&lt;p&gt;&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</description>
+      <pubDate>Thu, 23 Jul 2026 13:54:04 +0200</pubDate>
+      <link>https://careers.playnetic.com/jobs/8114700-game-server-team-lead-platform</link>
+      <remoteStatus>hybrid</remoteStatus>
+      <guid>1d877c15-0fa3-4817-9cc9-05756b80e7a4</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>Hungary</tt:name>
+          <tt:address/>
+          <tt:zip/>
+          <tt:city>Budapest</tt:city>
+          <tt:country>Hungary</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>Bulgaria</tt:name>
+          <tt:address/>
+          <tt:zip/>
+          <tt:city>Sofia</tt:city>
+          <tt:country>Bulgaria</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>Poland</tt:name>
+          <tt:address/>
+          <tt:zip>03</tt:zip>
+          <tt:city>Warsaw</tt:city>
+          <tt:country>Poland</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name/>
+          <tt:address/>
+          <tt:zip/>
+          <tt:city>Tbilisi</tt:city>
+          <tt:country>Georgia</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department/>
+      <tt:role/>
+    </item>
+    <item>
+      <title>Platform &amp; Game Operations Specialist</title>
+      <description>&lt;p&gt;&lt;span&gt;&lt;strong&gt;Job Title: &lt;/strong&gt;Platform &amp;amp; Game Operational Specialist&lt;/span&gt;&lt;/p&gt;&lt;p class="MsoNormal"&gt;&lt;span&gt;&lt;strong&gt;Division: &lt;/strong&gt;Tech&lt;/span&gt;&lt;/p&gt;</description>
+      <pubDate>Wed, 29 Apr 2026 14:18:07 +0200</pubDate>
+      <link>https://careers.playnetic.com/jobs/7658523-platform-game-operations-specialist</link>
+      <remoteStatus>hybrid</remoteStatus>
+      <guid>3eef0c64-2170-45c4-a035-0e9b4104c583</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name/>
+          <tt:address/>
+          <tt:zip/>
+          <tt:city>Tbilisi</tt:city>
+          <tt:country>Georgia</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department/>
+      <tt:role/>
+    </item>
+    <item>
+      <title>Junior Game Client Developer</title>
+      <description>&lt;p&gt;&lt;span&gt;&lt;br&gt;&lt;strong&gt;Job Title: &lt;/strong&gt;Junior Game Client Developer&lt;/span&gt;&lt;/p&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Division:&lt;/strong&gt; Technology&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Location:&lt;/strong&gt; Tbilisi, Georgia - Hybrid&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Employment type:&lt;/strong&gt; Full-time&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Reports to: &lt;/strong&gt;Game Client Team Lead&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Why Playnetic?&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;a target="_blank" href="https://playnetic.com/?utm_source=chatgpt.com"&gt;&lt;span&gt;Playnetic&lt;/span&gt;&lt;/a&gt;&lt;span&gt; is an innovative and fast-growing player in the iGaming industry. We create cutting-edge casino games and technology that entertain millions of players worldwide, combining creativity, quality, and innovation at every step. Our gaming content is built around our core values: quality gaming, dedicated customer service, and reliable delivery to our partners.&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;With a global mindset, we’re committed to building engaging products and an inspiring workplace where teams can thrive.&lt;/span&gt;&lt;br&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Job Summary&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;We are seeking a Junior Game Client Developer who is precise in their work and learns quickly from mistakes. As a member of the team, you will assist in developing the Casino Games as the company's products. This role offers an excellent opportunity to work in Game development on Game client side (Visual representation of the game, Game Logic, Animations). Our custom game engine gives us the flexibility to build slot, table, and crash games. You’ll be working with our Java engine, but we expect our tech stack to grow over time. Being open to learning TypeScript and other languages is a plus.&lt;/span&gt;&lt;br&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Key Responsibilities:&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Implement game logic based on design requirements&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Produce resilient and maintainable code in Java&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Perform dev verification and code reviews&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Fix bugs and optimize performance&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Work according Agile principles (participation in standups, retrospectives) from the start of the development process till release&lt;/span&gt;&lt;br&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Required Skills &amp;amp; Experience&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Knowledge of Java Core&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;We prefer any kind of tech education&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Strong English skills&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Willingness to learn&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Curiosity&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Ability to work with feedback&lt;/span&gt;&lt;br&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Preferred Qualifications&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Knowledge of Type Script&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Experience in the Casino Game development industry&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Familiarity with JIRA, Gitlab, Maven&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Understanding of basic Algorithms, Patterns and SOLID principles&lt;/span&gt;&lt;br&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;What we offer:&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Real Impact: We’re small enough that your voice is heard — your contributions directly shape how we build, and you’ll have real opportunities to make your mark.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Autonomy &amp;amp; Ownership: We trust your expertise and give you the ownership to do your best work your way, with no micromanagement.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Supportive Leadership &amp;amp; Flat Hierarchy: A collaborative, open environment led by accessible managers who prioritize mentorship, psychological safety, and removing blockers.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Fast-Track Growth: As we scale, your career scales with us — we actively support professional development, training, and progression.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;&lt;span&gt;Competitive Compensation: Competitive salary packages and performance-based rewards designed to attract, motivate, and retain top talent.&lt;/span&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</description>
+      <pubDate>Mon, 20 Apr 2026 13:18:40 +0200</pubDate>
+      <link>https://careers.playnetic.com/jobs/7601100-junior-game-client-developer</link>
+      <remoteStatus>hybrid</remoteStatus>
+      <guid>2d44851c-159b-42b9-8582-873f5cf60479</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name/>
+          <tt:address/>
+          <tt:zip/>
+          <tt:city>Tbilisi</tt:city>
+          <tt:country>Georgia</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department/>
+      <tt:role/>
+    </item>
+    <item>
+      <title>Senior DevOps Engineer</title>
+      <description>&lt;div&gt;&lt;p&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Why Playnetic?&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;a target="_blank" href="https://playnetic.com/?utm_source=chatgpt.com"&gt;&lt;span&gt;Playnetic&lt;/span&gt;&lt;/a&gt;&lt;span&gt; is an innovative and fast-growing player in the iGaming industry. We create cutting-edge casino games and technology that entertain millions of players worldwide, combining creativity, quality, and innovation at every step. Our gaming content is built around our core values: quality gaming, dedicated customer service, and reliable delivery to our partners.&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;With a global mindset, we’re committed to building engaging products and an inspiring workplace where teams can thrive.&lt;/span&gt;&lt;/p&gt;&lt;hr&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Job Summary&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;The Senior DevOps Engineer is a hands-on technical expert responsible for building, operating, and improving the company’s CI/CD pipelines, cloud infrastructure, and production environments. This role plays a critical part in reliability, performance, and operational excellence, actively participating in on-call rotations and incident response.&lt;/p&gt;&lt;hr&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Key Responsibilities:&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;Design, maintain, and improve CI/CD pipelines&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;Operate and scale containerized workloads on Kubernetes&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;Implement and maintain observability tooling&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;Automate builds and deployments for backend and frontend services&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;Manage cloud infrastructure on AWS (with exposure to Azure/GCP)&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;Configure and maintain networking and VPNs&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;Support cost optimization and resource efficiency&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;Ensure production reliability and performance&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;Participate in on-call rotation and incident response&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;Contribute to SLAs, SLOs, and reliability improvements&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;div&gt;&lt;hr&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Required Skills &amp;amp; Experience&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;5+ years of DevOps / Cloud Engineering experience&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;Strong hands-on experience with AWS, Kubernetes, Helm, Terraform/Terragrunt, CI/CD (GitLab CI or GitHub Actions), Gitops ( FluxCD or ArgoCD)&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;Solid understanding of observability and monitoring (Elastic, OpenTelemetry or equivalent)&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;Strong scripting skills in Bash and Python&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;Solid Linux administration and troubleshooting skills&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;Strong grasp of networking fundamentals: DNS, TCP/IP, load balancing, TLS&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;Experience operating production systems&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;Comfortable participating in on-call rotations&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;Fluent English, written and spoken&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;hr&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Preferred Qualifications&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;Experience operating JVM-based services in production, plus Redis and PostgreSQL operations (replication, backups, failover)&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;Experience delivering frontend applications: Node.js build tooling, build caching, and CDN-based asset delivery (S3/CloudFront)&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;Exposure to SRE practices (SLOs, error budgets, blameless postmortems)&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;Experience with secrets management (Vault, AWS Secrets Manager, External Secrets Operator)&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;Experience with security and compliance in regulated environments (ISO 27001, PCI DSS, or gaming regulators such as MGA or UKGC)&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;Experience with disaster recovery: backup strategies and tested restore procedures, with RPO/RTO targets&lt;/p&gt;&lt;/li&gt;&lt;li&gt;&lt;p&gt;Experience with high-traffic, low-latency or real-time systems (gaming, betting, fintech)&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;hr&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;What we offer:&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Real Impact &amp;amp; Greenfield Projects:&lt;/strong&gt; We are small enough that your voice is heard, and your contributions directly influence how we build. You’ll have the unique opportunity to work on greenfield projects, giving you the space to truly shine, build from scratch, and leave your architectural mark.&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Autonomy &amp;amp; Modern Tech&lt;/strong&gt;: We believe in giving our developers the creative autonomy to execute and innovate using a cutting-edge, modern tech stack. There is absolutely no micromanagement here-we trust your expertise and give you the ownership to solve complex problems your way.&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Supportive Leadership &amp;amp; Flat Hierarchy:&lt;/strong&gt; Work within a collaborative, professional environment with open communication and a flat hierarchy. Our teams are led by accessible, engineering-focused managers who prioritize mentorship, psychological safety, and removing blockers so you can focus on building great software.&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Fast-Track Growth:&lt;/strong&gt; As we scale, your career scales with us. Whether you are stepping into leadership or deepening your technical mastery, we actively support your professional development, training, and career progression.&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;strong&gt;Competitive Compensation:&lt;/strong&gt; We offer highly competitive salary packages and performance-based rewards designed to attract, motivate, and retain top engineering talent.&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</description>
+      <pubDate>Wed, 21 Jan 2026 13:34:56 +0100</pubDate>
+      <link>https://careers.playnetic.com/jobs/7088962-senior-devops-engineer</link>
+      <remoteStatus>hybrid</remoteStatus>
+      <guid>303011db-161f-4f6a-a5ee-de877c9c72f1</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>Bulgaria</tt:name>
+          <tt:address/>
+          <tt:zip/>
+          <tt:city>Sofia</tt:city>
+          <tt:country>Bulgaria</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name/>
+          <tt:address/>
+          <tt:zip/>
+          <tt:city>Tbilisi</tt:city>
+          <tt:country>Georgia</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>Malta</tt:name>
+          <tt:address/>
+          <tt:zip/>
+          <tt:city>Valletta</tt:city>
+          <tt:country>Malta</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department/>
+      <tt:role/>
+    </item>
+  </channel>
+</rss>

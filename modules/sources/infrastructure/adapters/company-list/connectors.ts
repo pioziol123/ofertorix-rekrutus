@@ -7,6 +7,7 @@ import { createBambooHrConnector } from '../bamboohr/connector.ts'
 import type { SourceConnector } from '../connector.ts'
 import { createGreenhouseConnector } from '../greenhouse/connector.ts'
 import { createLeverConnector } from '../lever/connector.ts'
+import { createTeamtailorConnector } from '../teamtailor/connector.ts'
 import type { CompanyListTransport } from './company-list.ts'
 
 /**
@@ -27,6 +28,8 @@ export function createCompanyListConnectors(
         return createGreenhouseConnector(entry, transport)
       case 'bamboohr':
         return createBambooHrConnector(entry, transport)
+      case 'teamtailor':
+        return createTeamtailorConnector(entry, transport)
     }
   })
 }

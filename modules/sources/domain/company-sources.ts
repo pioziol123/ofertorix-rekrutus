@@ -6,7 +6,7 @@ export { companySources }
  * The list of company sources (CL-R01): every company list the application
  * knows, each one company's list of ads in an external recruitment service.
  * The one owner of a company list's source id, company name, service,
- * company identifier, region and enabled flag; the display name is derived
+ * company identifier, region or host and enabled flag; the display name is derived
  * from it (CL-R02). The entries live in `company-source-list.ts`; adding a
  * company on a service with a connector is a new entry there and needs no
  * other change. A withdrawn company is disabled, not
@@ -22,6 +22,7 @@ export const companyListServices = {
   ashby: { name: 'Ashby' },
   greenhouse: { name: 'Greenhouse' },
   bamboohr: { name: 'BambooHR' },
+  teamtailor: { name: 'Teamtailor' },
 } as const
 
 export type CompanyListService = keyof typeof companyListServices
@@ -60,11 +61,23 @@ export type GreenhouseCompanySource = Entry & { service: 'greenhouse' }
  */
 export type BambooHrCompanySource = Entry & { service: 'bamboohr' }
 
+/**
+ * A company list on Teamtailor (TT-R01). Teamtailor recognises a company by
+ * the host of its careers site, often the company's own domain, so the entry
+ * names it; `company` is the company's short name, part of the source id.
+ */
+export type TeamtailorCompanySource = Entry & {
+  service: 'teamtailor'
+  /** The careers site's host the list is read from, e.g. `join.noda.live`. */
+  host: string
+}
+
 export type CompanySource =
   | LeverCompanySource
   | AshbyCompanySource
   | GreenhouseCompanySource
   | BambooHrCompanySource
+  | TeamtailorCompanySource
 
 /**
  * The source id `<service>-<company identifier>`, e.g. `lever-1inch`. Ashby
