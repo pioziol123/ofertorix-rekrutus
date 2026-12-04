@@ -70,64 +70,42 @@
               {
                 "long_name": "51",
                 "short_name": "51",
-                "types": [
-                  "street_number"
-                ]
+                "types": ["street_number"]
               },
               {
                 "long_name": "Chłodna",
                 "short_name": "Chłodna",
-                "types": [
-                  "route"
-                ]
+                "types": ["route"]
               },
               {
                 "long_name": "Wola",
                 "short_name": "Wola",
-                "types": [
-                  "political",
-                  "sublocality",
-                  "sublocality_level_1"
-                ]
+                "types": ["political", "sublocality", "sublocality_level_1"]
               },
               {
                 "long_name": "Warszawa",
                 "short_name": "Warszawa",
-                "types": [
-                  "locality",
-                  "political"
-                ]
+                "types": ["locality", "political"]
               },
               {
                 "long_name": "Powiat Warszawa",
                 "short_name": "Powiat Warszawa",
-                "types": [
-                  "administrative_area_level_2",
-                  "political"
-                ]
+                "types": ["administrative_area_level_2", "political"]
               },
               {
                 "long_name": "Województwo mazowieckie",
                 "short_name": "Województwo mazowieckie",
-                "types": [
-                  "administrative_area_level_1",
-                  "political"
-                ]
+                "types": ["administrative_area_level_1", "political"]
               },
               {
                 "long_name": "Польща",
                 "short_name": "PL",
-                "types": [
-                  "country",
-                  "political"
-                ]
+                "types": ["country", "political"]
               },
               {
                 "long_name": "00-867",
                 "short_name": "00-867",
-                "types": [
-                  "postal_code"
-                ]
+                "types": ["postal_code"]
               }
             ]
           },
