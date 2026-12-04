@@ -8,16 +8,22 @@ import type { SourceConnector } from '../connector.ts'
 import { createGreenhouseConnector } from '../greenhouse/connector.ts'
 import { createLeverConnector } from '../lever/connector.ts'
 import { createTeamtailorConnector } from '../teamtailor/connector.ts'
+import { createWorkableConnector } from '../workable/connector.ts'
+import { createWorkablePacing } from '../workable/pacing.ts'
 import type { CompanyListTransport } from './company-list.ts'
 
 /**
  * One connector instance per entry of the list of company sources, enabled
  * or disabled, by the entry's service (company list connectors, part 3).
+ * The Workable lists share one gate, so their requests start apart however
+ * many of them sync at the same time (WK-R04); the registry is built once
+ * per process.
  */
 export function createCompanyListConnectors(
   entries: readonly CompanySource[] = companySources,
   transport: CompanyListTransport = {},
 ): SourceConnector[] {
+  const workablePacing = createWorkablePacing(transport)
   return entries.map((entry) => {
     switch (entry.service) {
       case 'lever':
@@ -30,6 +36,8 @@ export function createCompanyListConnectors(
         return createBambooHrConnector(entry, transport)
       case 'teamtailor':
         return createTeamtailorConnector(entry, transport)
+      case 'workable':
+        return createWorkableConnector(entry, transport, workablePacing)
     }
   })
 }

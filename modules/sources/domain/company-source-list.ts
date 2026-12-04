@@ -5,11 +5,12 @@ import type {
   GreenhouseCompanySource,
   LeverCompanySource,
   TeamtailorCompanySource,
+  WorkableCompanySource,
 } from './company-sources.ts'
 
 /**
  * The entries of the list of company sources (CL-R01, L1-R01, AS-R01,
- * GH-R01, BH-R01, TT-R01). Adding a company on a service with a connector is a new entry here and needs no
+ * GH-R01, BH-R01, TT-R01, WK-R01). Adding a company on a service with a connector is a new entry here and needs no
  * other change; a withdrawn company is disabled, not removed (CL-R12).
  */
 const lever = (
@@ -60,6 +61,16 @@ const teamtailor = (
   company,
   companyName,
   host,
+  enabled: true,
+})
+
+const workable = (
+  board: string,
+  companyName: string,
+): WorkableCompanySource => ({
+  service: 'workable',
+  company: board,
+  companyName,
   enabled: true,
 })
 
@@ -218,4 +229,11 @@ export const companySources: readonly CompanySource[] = [
   teamtailor('fxcintel', 'FXC Intelligence', 'fxcintel.teamtailor.com'),
   teamtailor('utorg', 'Utorg', 'utorg.teamtailor.com'),
   teamtailor('korial', 'Korial', 'careers.korial.com'),
+  workable('brandbastion', 'BrandBastion'),
+  workable('feeldco', 'Feeld'),
+  workable('thesoul-publishing-1', 'TheSoul Publishing'),
+  workable('infiterra', 'Infiterra'),
+  workable('huggingface', 'Hugging Face'),
+  workable('doist', 'Doist'),
+  workable('usemate', 'Checkmate'),
 ]

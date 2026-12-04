@@ -23,6 +23,7 @@ export const companyListServices = {
   greenhouse: { name: 'Greenhouse' },
   bamboohr: { name: 'BambooHR' },
   teamtailor: { name: 'Teamtailor' },
+  workable: { name: 'Workable' },
 } as const
 
 export type CompanyListService = keyof typeof companyListServices
@@ -72,12 +73,20 @@ export type TeamtailorCompanySource = Entry & {
   host: string
 }
 
+/**
+ * A company list on Workable (WK-R01). `company` is the account's board
+ * identifier, e.g. `feeldco`; every board is read on Workable's one address,
+ * so no region or host is needed.
+ */
+export type WorkableCompanySource = Entry & { service: 'workable' }
+
 export type CompanySource =
   | LeverCompanySource
   | AshbyCompanySource
   | GreenhouseCompanySource
   | BambooHrCompanySource
   | TeamtailorCompanySource
+  | WorkableCompanySource
 
 /**
  * The source id `<service>-<company identifier>`, e.g. `lever-1inch`. Ashby
