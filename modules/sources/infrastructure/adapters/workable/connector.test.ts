@@ -210,8 +210,13 @@ describe('Workable read', () => {
       'Estonia',
       'Poland',
     ])
-    // The original record holds every row of the job.
+    // ASSUMPTION(oferty-pracy-amk.6/ASM-2): the original record holds every
+    // row of the job, and the one row of a one-row job.
     expect(ads[0]!.content.sourceRecord).toEqual(rows.slice(0, 3))
+    const single = await sync(entry('feeldco'), recordedResponse('feeldco'))
+    expect(single.ads[0]!.content.sourceRecord).toEqual([
+      recordedRows('feeldco')[0],
+    ])
   })
 })
 

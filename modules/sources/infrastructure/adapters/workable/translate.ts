@@ -54,6 +54,8 @@ export function translateWorkableJob(
     salaries: [],
     skills: [],
     qualificationUnknown: [],
+    // ASSUMPTION(oferty-pracy-amk.6/ASM-2): the original record of a job is
+    // every row Workable gave for it, a one-row job included, not its first row.
     sourceRecord: [...rows],
   }
 }
