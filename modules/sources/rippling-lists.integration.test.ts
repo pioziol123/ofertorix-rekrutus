@@ -369,6 +369,7 @@ integration('company lists on Rippling on a real database', () => {
     expect(whole.status).toBe('complete')
     expect(whole.diagnostics).toMatchObject({ stored: 9, pages: 2 })
     rippling.boards.chess = {
+      // ASSUMPTION(oferty-pracy-amk.9/ASM-3): pages numbered from 0, the next one is page 1.
       pages: {
         0: pages[0]!,
         1: () =>

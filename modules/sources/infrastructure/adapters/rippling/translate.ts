@@ -57,8 +57,9 @@ export function translateRipplingListing(
     salaries: [],
     skills: [],
     qualificationUnknown: [],
-    // ASSUMPTION(oferty-pracy-amk.6/ASM-2): the original record holds every
-    // list entry Rippling gave for the job, a job of one entry as one.
+    // ASSUMPTION(oferty-pracy-amk.9/ASM-5): the original record holds every
+    // list entry Rippling gave for the job, a job of one entry as one; the
+    // read of the job is added to it.
     sourceRecord: { listing: [...items] },
   }
 }
@@ -68,7 +69,7 @@ export function translateRipplingListing(
  * description, working time, publication date and salaries of the read
  * added to what the list gave. Returns null when the read is not a JSON
  * object, which is a failed read. The original record keeps the list
- * entries and the read.
+ * entries and the read (ASSUMPTION(oferty-pracy-amk.9/ASM-5)).
  */
 export function translateRipplingAd(
   listed: AdContent,

@@ -277,6 +277,9 @@ describe('Rippling read', () => {
       totalPages: 2,
     })
     const { ads, result } = await sync(entry('rippling'), {
+      // ASSUMPTION(oferty-pracy-amk.9/ASM-1): a two-page list built from the
+      // recorded entries of one job; no recorded answer splits a job over pages.
+      // ASSUMPTION(oferty-pracy-amk.9/ASM-3): pages numbered from 0, the next one is page 1.
       pages: { 0: page(0, [first]), 1: page(1, [second]) },
       reads: own.reads,
     })
@@ -316,6 +319,7 @@ describe('Rippling pages (RP-AC04)', () => {
   it('RP-AC04: when the second page fails, the ads of the first page are stored and the sync is incomplete', async () => {
     let served = 0
     const { ads, result, requests } = await sync(entry('chess'), {
+      // ASSUMPTION(oferty-pracy-amk.9/ASM-3): pages numbered from 0, the next one is page 1.
       pages: {
         0: pages[0]!,
         1: () => {
@@ -342,6 +346,7 @@ describe('Rippling pages (RP-AC04)', () => {
 
   it('RP-R05: a later page with an unexpected shape also ends the reading, incomplete (ASSUMPTION(oferty-pracy-amk.9/ASM-4))', async () => {
     const { ads, result } = await sync(entry('chess'), {
+      // ASSUMPTION(oferty-pracy-amk.9/ASM-3): pages numbered from 0, the next one is page 1.
       pages: { 0: pages[0]!, 1: () => Response.json({ jobs: [] }) },
       reads: chess.reads,
     })
@@ -354,6 +359,7 @@ describe('Rippling pages (RP-AC04)', () => {
 
   it('CL-R11: a later page without an answer after its retries ends the fetch, storing nothing (ASSUMPTION(oferty-pracy-amk.9/ASM-4))', async () => {
     const service = ripplingService({
+      // ASSUMPTION(oferty-pracy-amk.9/ASM-3): pages numbered from 0, the next one is page 1.
       chess: { pages: { 0: pages[0]! }, reads: chess.reads },
     })
     const requests: string[] = []
@@ -387,6 +393,7 @@ describe('Rippling pages (RP-AC04)', () => {
     // Recorded pages: page 1 is answered with Rippling's recorded page past
     // the end, which holds no entries.
     const { ads, result } = await sync(entry('chess'), {
+      // ASSUMPTION(oferty-pracy-amk.9/ASM-3): pages numbered from 0, the next one is page 1.
       pages: { 0: pages[0]!, 1: pages[2]! },
       reads: chess.reads,
     })
@@ -658,7 +665,7 @@ describe('Rippling ad content', () => {
       validTo: null,
       content: {
         jobOfferKey: id,
-        // ASSUMPTION(oferty-pracy-amk.6/ASM-2): every entry of the job.
+        // ASSUMPTION(oferty-pracy-amk.9/ASM-5): every entry of the job and its read.
         sourceRecord: { listing: ownJob(id), job: own.reads[id] },
         experienceLevel: null,
         validTo: null,
@@ -934,6 +941,7 @@ describe('Rippling failures (CL-AC11)', () => {
     const pages = recordedPagesOfFive()
     await expect(
       sync(entry('chess'), {
+        // ASSUMPTION(oferty-pracy-amk.9/ASM-3): pages numbered from 0, the next one is page 1.
         pages: { 0: pages[0]!, 1: oversized },
         reads: chess.reads,
       }),

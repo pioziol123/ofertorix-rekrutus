@@ -130,7 +130,7 @@ function withChanges(
  * Rippling answered Chess.com's empty department; a later page answers no
  * entries, as Rippling answers past the end. `pages` answers the list
  * request with the given page number instead (the first request, without a
- * number, is page 0). A read missing from `reads` answers as an unknown job
+ * number, is page 0: ASSUMPTION(oferty-pracy-amk.9/ASM-3)). A read missing from `reads` answers as an unknown job
  * does.
  */
 export type BoardAnswer =
@@ -168,6 +168,8 @@ export function ripplingService(boards: Record<string, BoardAnswer>) {
     if (answer === undefined) return recordedBoardNotFound()
     if (match[2] === undefined) {
       if (typeof answer === 'function') return answer()
+      // ASSUMPTION(oferty-pracy-amk.9/ASM-3): Rippling numbers pages from 0;
+      // the first request, without a number, is page 0.
       const page = Number(url.searchParams.get('page') ?? 0)
       const given = answer.pages?.[page]
       if (given !== undefined)
