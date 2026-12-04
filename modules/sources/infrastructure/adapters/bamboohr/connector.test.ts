@@ -401,6 +401,7 @@ describe('BambooHR completeness', () => {
         // ASSUMPTION(oferty-pracy-amk.4/ASM-1): an entry built from a recorded one.
         builtListing(b, { jobOpeningName: '  ' }),
         c,
+        // ASSUMPTION(oferty-pracy-amk.4/ASM-1): a repeat of a recorded entry.
         a,
         // An ad of the list whose read answers "not found", as BambooHR
         // answers an ad that is gone.
@@ -429,7 +430,12 @@ describe('BambooHR completeness', () => {
 
   it('CL-AC08: counts a repeat of an ad whose read failed as repeated and does not store it', async () => {
     const { ads, result, requests } = await sync(entry('prezi'), {
-      listings: [a, b, a],
+      listings: [
+        a,
+        b,
+        // ASSUMPTION(oferty-pracy-amk.4/ASM-1): a repeat of a recorded entry.
+        a,
+      ],
       // The read of a answers "not found", as BambooHR answers an ad gone.
       reads: { [b.id]: prezi.reads[b.id]! },
     })
@@ -512,6 +518,16 @@ describe('BambooHR completeness', () => {
           }),
       ),
     ).rejects.toThrow(new ConnectorError('BambooHR HTTP 301'))
+  })
+
+  it('a redirect without a readable target is an unexpected status, not a missing list', async () => {
+    for (const headers of [{}, { location: 'http://[' }])
+      await expect(
+        sync(
+          entry('prezi'),
+          () => new Response(null, { status: 302, headers }),
+        ),
+      ).rejects.toThrow(new ConnectorError('BambooHR HTTP 302'))
   })
 
   it('CL-AC13: stores exactly the real titles and reports the list complete', async () => {

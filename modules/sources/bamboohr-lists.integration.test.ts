@@ -343,9 +343,11 @@ integration('company lists on BambooHR on a real database', () => {
         a,
         // ASSUMPTION(oferty-pracy-amk.4/ASM-1): an entry built from a recorded one.
         builtListing(b, { jobOpeningName: undefined }),
+        // ASSUMPTION(oferty-pracy-amk.4/ASM-1): a repeat of a recorded entry.
         a,
         c,
         // A repeat of the ad whose read failed is a repeat too.
+        // ASSUMPTION(oferty-pracy-amk.4/ASM-1): a repeat of a recorded entry.
         c,
       ],
       // The read of c answers "not found", as BambooHR answers an ad gone

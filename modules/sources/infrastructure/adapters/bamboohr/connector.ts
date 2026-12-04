@@ -117,14 +117,14 @@ const unexpectedAdShape = 'BambooHR ad response has an unexpected shape'
 /**
  * Whether a redirect leads off the company's own address, as BambooHR
  * answers a list it does not know (to its main site). A redirect without a
- * readable target counts as leading away.
+ * readable target does not lead off it, so it is an unexpected status.
  */
 function redirectsAway(from: URL, location: string | null): boolean {
-  if (!location) return true
+  if (!location) return false
   try {
     return new URL(location, from).hostname !== from.hostname
   } catch {
-    return true
+    return false
   }
 }
 
