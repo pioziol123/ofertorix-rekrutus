@@ -133,6 +133,8 @@ describe('the source catalogue of Workday company lists', () => {
       expect(connector.enabled(), id).toBe(true)
       const list = catalogueEntry(company)
       expect(list).toMatchObject({ host, site: siteName })
+      // ASSUMPTION(oferty-pracy-amk.8/ASM-1): an empty list, as the design
+      // describes it; no recorded Workday list was empty.
       const { requests } = await sync(list, { postings: [], reads: {} })
       expect(requests).toEqual([
         {
@@ -631,6 +633,8 @@ describe('Workday completeness', () => {
           served++
           return new Response('', { status: 503 })
         },
+        // ASSUMPTION(oferty-pracy-amk.8/ASM-1): a read built without
+        // `jobPostingInfo`; no recorded read lacks it.
         [c.externalPath]: () => Response.json({ userAuthenticated: false }),
       },
     })
@@ -664,6 +668,34 @@ describe('Workday completeness', () => {
     expect(result).toMatchObject({
       complete: false,
       diagnostics: { rejected: 1, failed: 2, stored: 1 },
+    })
+  })
+
+  it('WD-R04: counts only distinct paths against the total, so a list holding a skipped entry without a path is not whole', async () => {
+    const list = entry('postman')
+    const { ads, result, requests } = await sync(list, {
+      postings: [
+        a,
+        // ASSUMPTION(oferty-pracy-amk.8/ASM-1): an entry built from a recorded one.
+        builtPosting(b, {
+          title: 'Join Our Talent Pool',
+          externalPath: undefined,
+        }),
+        c,
+      ],
+      total: 3,
+      reads: postman.reads,
+    })
+    expect(requests).toEqual([
+      listRequest(list, 0),
+      adRequest(list, a.externalPath),
+      adRequest(list, c.externalPath),
+    ])
+    expect(ads.map((ad) => ad.externalId)).toEqual([idOf(a), idOf(c)])
+    expect(result).toMatchObject({
+      complete: false,
+      reason: 'Workday listed 2 of 3 ads; availability unchanged',
+      diagnostics: { skipped: 1, rejected: 0, stored: 2 },
     })
   })
 

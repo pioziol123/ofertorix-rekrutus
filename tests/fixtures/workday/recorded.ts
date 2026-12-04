@@ -130,8 +130,10 @@ function withChanges(
 /**
  * What a company's list answers. Entries are given in pages of 20 from
  * offset 0, with `total` on the first page and 0 on later ones; a page past
- * the entries answers the first page again, as Workday was observed to do
- * (WD-R04). `total` defaults to the number of entries. `pages` answers the
+ * the entries answers the first page again, as WD-R04 and the research of
+ * 2026-11-27 describe Workday (ASSUMPTION(oferty-pracy-amk.8/ASM-1)): the
+ * Postman list recorded on 2026-12-04 instead gave `total` on every page and
+ * no ads past the end, which `pages` with `recordedPages('postman')` answers. `total` defaults to the number of entries. `pages` answers the
  * list request at the given offsets instead. A read missing from `reads`
  * answers as an unknown ad does.
  */

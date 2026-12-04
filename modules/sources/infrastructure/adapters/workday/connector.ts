@@ -162,7 +162,10 @@ type Page = { total: number; postings: unknown[] }
 type Listing = {
   /** The total of the first page. */
   total: number
-  /** Distinct ads listed: distinct paths, and each entry without a path. */
+  /**
+   * Distinct ads listed: the distinct `externalPath` values (WD-R04). An
+   * entry without a path is not counted, so a list holding one is not whole.
+   */
   listed: number
   pages: number
   postings: unknown[]
@@ -181,7 +184,6 @@ async function readList(
   signal: AbortSignal,
 ): Promise<Listing> {
   const paths = new Set<string>()
-  let pathless = 0
   const listing: Listing = { total: 0, listed: 0, pages: 0, postings: [] }
   for (let offset = 0; ; offset += workdayPageSize) {
     throwIfAborted(signal)
@@ -190,16 +192,16 @@ async function readList(
     listing.pages++
     for (const posting of postings) {
       const path = text(record(posting).externalPath)
-      if (path === null) pathless++
-      else paths.add(path)
+      if (path !== null) paths.add(path)
     }
     listing.postings.push(...postings)
-    listing.listed = paths.size + pathless
+    listing.listed = paths.size
     if (
       postings.length === 0 ||
       listing.listed >= listing.total ||
       // ASSUMPTION(oferty-pracy-amk.8/ASM-2): the next page would start at
-      // or past the total, so Workday would answer the first page again.
+      // or past the total, which is past the end of the list: Workday then
+      // answers the first page again (WD-R04) or a page without ads.
       offset + workdayPageSize >= listing.total
     )
       return listing
