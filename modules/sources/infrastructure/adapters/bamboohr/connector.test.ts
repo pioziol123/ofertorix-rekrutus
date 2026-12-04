@@ -521,7 +521,10 @@ describe('BambooHR completeness', () => {
   })
 
   it('a redirect without a readable target is an unexpected status, not a missing list', async () => {
-    for (const headers of [{}, { location: 'http://[' }])
+    for (const headers of [{}, { location: 'http://[' }] as Record<
+      string,
+      string
+    >[])
       await expect(
         sync(
           entry('prezi'),
