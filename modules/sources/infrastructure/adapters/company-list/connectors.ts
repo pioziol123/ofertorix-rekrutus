@@ -8,6 +8,7 @@ import type { SourceConnector } from '../connector.ts'
 import { createGreenhouseConnector } from '../greenhouse/connector.ts'
 import { createLeverConnector } from '../lever/connector.ts'
 import { createRecruiteeConnector } from '../recruitee/connector.ts'
+import { createRipplingConnector } from '../rippling/connector.ts'
 import { createTeamtailorConnector } from '../teamtailor/connector.ts'
 import { createWorkableConnector } from '../workable/connector.ts'
 import { createWorkablePacing } from '../workable/pacing.ts'
@@ -44,6 +45,8 @@ export function createCompanyListConnectors(
         return createRecruiteeConnector(entry, transport)
       case 'workday':
         return createWorkdayConnector(entry, transport)
+      case 'rippling':
+        return createRipplingConnector(entry, transport)
     }
   })
 }

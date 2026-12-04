@@ -5,6 +5,7 @@ import type {
   GreenhouseCompanySource,
   LeverCompanySource,
   RecruiteeCompanySource,
+  RipplingCompanySource,
   TeamtailorCompanySource,
   WorkableCompanySource,
   WorkdayCompanySource,
@@ -12,7 +13,8 @@ import type {
 
 /**
  * The entries of the list of company sources (CL-R01, L1-R01, AS-R01,
- * GH-R01, BH-R01, TT-R01, WK-R01, RC-R01, WD-R01). Adding a company on a service with a connector is a new entry here and needs no
+ * GH-R01, BH-R01, TT-R01, WK-R01, RC-R01, WD-R01,
+ * RP-R01). Adding a company on a service with a connector is a new entry here and needs no
  * other change; a withdrawn company is disabled, not removed (CL-R12).
  */
 const lever = (
@@ -101,6 +103,16 @@ const workday = (
   host,
   site,
   ...(filter ? { filter } : {}),
+  enabled: true,
+})
+
+const rippling = (
+  board: string,
+  companyName: string,
+): RipplingCompanySource => ({
+  service: 'rippling',
+  company: board,
+  companyName,
   enabled: true,
 })
 
@@ -284,4 +296,8 @@ export const companySources: readonly CompanySource[] = [
   workday('zendesk', 'Zendesk', 'zendesk.wd1', 'zendesk', zendeskEngineering),
   workday('semrush', 'Semrush', 'semrush.wd5', 'semrushcareers'),
   workday('postman', 'Postman', 'postman.wd108', 'careers'),
+  rippling('prisma-careers', 'Prisma'),
+  rippling('chess', 'Chess.com'),
+  rippling('dub', 'Dub'),
+  rippling('highlight-careers', 'Highlight'),
 ]

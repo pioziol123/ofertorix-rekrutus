@@ -26,6 +26,7 @@ export const companyListServices = {
   workable: { name: 'Workable' },
   recruitee: { name: 'Recruitee' },
   workday: { name: 'Workday' },
+  rippling: { name: 'Rippling' },
 } as const
 
 export type CompanyListService = keyof typeof companyListServices
@@ -114,6 +115,13 @@ export type WorkdayCompanySource = Entry & {
   filter?: Readonly<Record<string, readonly string[]>>
 }
 
+/**
+ * A company list on Rippling ATS (RP-R01). `company` is the board
+ * identifier, e.g. `prisma-careers`; every board is read on Rippling's one
+ * address, so no region or host is needed.
+ */
+export type RipplingCompanySource = Entry & { service: 'rippling' }
+
 export type CompanySource =
   | LeverCompanySource
   | AshbyCompanySource
@@ -123,6 +131,7 @@ export type CompanySource =
   | WorkableCompanySource
   | RecruiteeCompanySource
   | WorkdayCompanySource
+  | RipplingCompanySource
 
 /**
  * The source id `<service>-<company identifier>`, e.g. `lever-1inch`. Ashby
