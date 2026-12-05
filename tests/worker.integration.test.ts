@@ -321,9 +321,12 @@ integration('worker library: ending a process (B1-AC09, B1-AC11)', () => {
     expect(limitedJob.output?.message).toContain('time limit of 3 s')
     expect(alive(limited!.pid)).toBe(false)
 
+    // The worker sees the take-over at its next confirmation, every
+    // workerTimings.confirmIntervalMs (10 s); a loaded machine may need
+    // more than one interval.
     await waitFor(
       async () => !alive(taken!.pid),
-      15_000,
+      30_000,
       'the taken-over process to end',
     )
     expect(worker.output()).toMatch(/job "wt-single" \S+ failed \(taken-over\)/)
