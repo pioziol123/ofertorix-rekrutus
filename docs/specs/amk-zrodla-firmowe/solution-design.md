@@ -662,6 +662,7 @@ Covers [CM](requirements.md#cm).
 - **Entry.** Company identifier (Comeet slug), Comeet company UID and the address of the company's careers page that carries the widget token: Muse Group `musegroup`, `FA.001`, `https://www.mu.se/vacancies`; SuperPlay `superplay`, `28.003`, `https://superplay.co/careers/`; Chaos Labs `chaoslabs`, `E8.007`, `https://chaoslabs.xyz/careers`. The entry holds no token.
 - **Token read (owner, 2026-11-27).** Each fetch first sends `GET` to the entry's careers page through the shared HTTP helper and takes the widget token from the Comeet widget embedded in it; the exact place of the token in each page is fixed from the recorded pages. Discarded: holding the token in the entry ([CM-R03](requirements.md#cm)). Consequence accepted: every sync makes one more request, to a page that is not the source; a rotated key is picked up at the next sync without a code change.
 - **Key not read.** A careers page answered with a non-200 status after the helper's retries, or one in which no token is found, ends the fetch with a connector error whose stored message says the key could not be read; no request is sent to Comeet, so the run stores nothing and the known ads keep their availability.
+- **Chaos Labs without ads (owner, 2026-12-05).** Chaos Labs' recorded page carries the token only in the Comeet address of each listed ad, so a page listing no ad gives no token and takes the key-not-read path above ([CM-R04](requirements.md#cm)). The connector does not treat that page as an empty list. Discarded: reading the page's own ad list as an empty list (a second, fragile read of ads from a page that is not the source, against [CM-R03](requirements.md#cm)); a fallback token in the entry (discarded above); removing or disabling the Chaos Labs entry. Consequence accepted: while Chaos Labs has no openings every sync of its list fails, and its closed ads stay available until it lists an ad again.
 - **Token secrecy.** The token is not part of the scope parameters and is never written to the run's message, its diagnostics, an error's text or `sourceRecord`; a message built from a failed Comeet request names the company UID, not the request address with its token.
 - **Request.** `GET https://www.comeet.co/careers-api/2.0/company/{uid}/positions?token={token}` with the token read in the same fetch, one request for the whole list, no paging, no filter.
 - **Missing list, refused key, empty list.** Not recorded (Open). Proposed: HTTP 200 with an empty array is an empty list; HTTP 401, 403 or 404 is the missing-list outcome, with a message saying the list was not found or the key was refused; any other status or shape is an unexpected answer.
@@ -685,7 +686,7 @@ Covers [CM](requirements.md#cm).
 
 ### Completeness
 
-Nothing beyond the [shared rule](#cl).
+The [shared rule](#cl), except that a Chaos Labs page listing no ad gives a failed run, not an empty list ([CM-R04](requirements.md#cm)).
 
 ### Verification
 
@@ -694,7 +695,7 @@ Nothing beyond the [shared rule](#cl).
 | CM-AC01 | A unit test over the source catalogue, including Chaos Labs. |
 | CM-AC02 | Unit tests of the translation over a recorded keyed response covering each `workplace_type`, an empty `url_active_page` and several `details` out of order, read through the projection. |
 | CM-AC03 | A unit test over the source catalogue asserting no entry holds a token, and a unit test of the connector with an injected fetch answering the recorded careers page and then Comeet, asserting the page is read first, the UID and the token read from that page are in the Comeet request, and a 401 answer's stored message and diagnostics do not contain the token. |
-| CM-AC04 | An integration test that carries out a run through the worker's job with a recorded careers page stripped of its widget token, asserting the failed run's message, that no Comeet request was sent and that the stored ads stay available. |
+| CM-AC04 | An integration test that carries out a run through the worker's job with a recorded careers page stripped of its widget token, asserting the failed run's message, that no Comeet request was sent and that the stored ads stay available; and the same for Chaos Labs' recorded page with every listed ad removed from its page data. |
 
 <a id="pp"></a>
 
