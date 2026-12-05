@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import {
   builtCareersPage,
+  chaosLabsPageWithoutAds,
   builtPosition,
   careersPageUrl,
   comeetService,
@@ -213,6 +214,8 @@ describe('Comeet key (CM-R03)', () => {
     const rotated = 'ROTATEDMUSEGROUPKEY0000000000009'
     const service = comeetService(
       {
+        // ASSUMPTION(oferty-pracy-amk.13/ASM-1): Muse Group's recorded page
+        // with its key rotated.
         [careersPageUrl.musegroup]: builtCareersPage(
           companyUid.musegroup,
           rotated,
@@ -306,6 +309,28 @@ describe('Comeet key (CM-R03)', () => {
     expect(comeetKeyNotRead).toMatch(/key could not be read/)
   })
 
+  it('CM-AC04: a Chaos Labs page that lists no ad holds no key, so the sync fails before Comeet is asked (CM-R04)', async () => {
+    // ASSUMPTION(oferty-pracy-amk.13/ASM-1): Chaos Labs' recorded page with
+    // every listed ad removed from its page data.
+    const page = chaosLabsPageWithoutAds()
+    expect(findComeetKey(page, companyUid.chaoslabs)).toBeNull()
+    const service = comeetService(
+      { [careersPageUrl.chaoslabs]: page },
+      recordedCompany('chaoslabs').lists,
+    )
+    const connector = createComeetConnector(chaos, { fetch: service.fetch })
+    const onBatch = vi.fn()
+    await expect(
+      connector.fetch(
+        connector.scopeParameters(),
+        onBatch,
+        new AbortController().signal,
+      ),
+    ).rejects.toThrow(new ConnectorError(comeetKeyNotRead))
+    expect(service.requests).toEqual([careersPageUrl.chaoslabs])
+    expect(onBatch).not.toHaveBeenCalled()
+  })
+
   it('CM-R03: a careers page that cannot be read fails the sync with a message that the key could not be read', async () => {
     const missing = await failure(
       'superplay',
@@ -366,6 +391,8 @@ describe('Comeet read', () => {
   it('refuses a company UID that is not a Comeet UID', async () => {
     const service = comeetService(
       {
+        // ASSUMPTION(oferty-pracy-amk.13/ASM-1): Muse Group's recorded page
+        // with an invalid UID.
         [careersPageUrl.musegroup]: builtCareersPage(
           '../x',
           'SOMEKEY000000000000',
@@ -647,6 +674,8 @@ describe('Comeet completeness', () => {
       comeetListNotFound,
     )
     // A key read from the page that Comeet does not accept for the company.
+    // ASSUMPTION(oferty-pracy-amk.13/ASM-1): Muse Group's recorded page with
+    // SuperPlay's UID and another key.
     const page = builtCareersPage(
       companyUid.superplay,
       'OTHERKEY0000000000000000',

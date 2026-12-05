@@ -91,6 +91,35 @@ export function withoutCareersKey(name: RecordedCompany): string {
 }
 
 /**
+ * Chaos Labs' recorded careers page with every listed ad removed from its
+ * page data, as the page would be once Chaos Labs lists no ad (CM-R04,
+ * CM-AC04). Built from the recorded page, which lists six ads
+ * (ASSUMPTION(oferty-pracy-amk.13/ASM-1)); its only key was in those ads.
+ */
+export function chaosLabsPageWithoutAds(): string {
+  const page = recordedCareersPage('chaoslabs')
+  const script =
+    /(<script id="__NEXT_DATA__" type="application\/json">)([\s\S]*?)(<\/script>)/
+  const found = script.exec(page)
+  if (!found) throw new Error("No page data in Chaos Labs' page")
+  const data = JSON.parse(found[2]!) as {
+    props: { pageProps: { currentOpenings: { positions: unknown[] } } }
+  }
+  const openings = data.props.pageProps.currentOpenings
+  if (openings.positions.length === 0)
+    throw new Error("No listed ad in Chaos Labs' page")
+  openings.positions = []
+  const built = page.replace(
+    script,
+    (_, open: string, _data: string, close: string) =>
+      `${open}${JSON.stringify(data)}${close}`,
+  )
+  if (built.includes(fakeKey.chaoslabs))
+    throw new Error("Chaos Labs' page still holds its key")
+  return built
+}
+
+/**
  * A position built from a recorded one with the given fields replaced, or
  * left out where the value is undefined, for cases no recorded list shows
  * (ASSUMPTION(oferty-pracy-amk.13/ASM-1)).

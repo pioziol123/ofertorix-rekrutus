@@ -24,6 +24,7 @@ import {
   recordedPositions,
   recordedRefused,
   withoutCareersKey,
+  chaosLabsPageWithoutAds,
   type ListAnswer,
   type Position,
 } from '../../tests/fixtures/comeet/recorded.ts'
@@ -107,6 +108,8 @@ const catalogue = () =>
     .filter((list) => list.service === 'comeet' && !added.includes(list))
     .map((list) => [companySourceId(list), companySourceName(list)] as const)
 
+// ASSUMPTION(oferty-pracy-amk.13/ASM-3): the list is asked with `details=true`,
+// which gives the description sections as `details`.
 const listUrl = (uid: string, key: string) =>
   `https://www.comeet.co/careers-api/2.0/company/${uid}/positions?token=${key}&details=true`
 
@@ -262,8 +265,9 @@ integration('company lists on Comeet on a real database', () => {
     return texts.join('\n')
   }
 
-  // A company the test adds is answered SuperPlay's recorded positions:
-  // a Comeet position holds its company's links, which no test reads.
+  // ASSUMPTION(oferty-pracy-amk.13/ASM-1): a company the test adds is
+  // answered SuperPlay's recorded positions: a Comeet position holds its
+  // company's links, which no test reads.
   const acme = 'acmelabs'
   const [a, b, c] = recordedPositions('superplay') as [
     Position,
@@ -392,6 +396,23 @@ integration('company lists on Comeet on a real database', () => {
     expect(requests.some((url) => url.includes('comeet.co'))).toBe(false)
     expect(await availability('comeet-superplay')).toEqual(before)
     expect(Object.values(before).every((v) => v === 'available')).toBe(true)
+  })
+
+  it('CM-AC04: a Chaos Labs page that lists no ad fails the sync, asks Comeet nothing and keeps every ad available (CM-R04)', async () => {
+    await syncList('comeet-chaoslabs')
+    const before = await availability('comeet-chaoslabs')
+    expect(Object.values(before)).toHaveLength(6)
+    expect(Object.values(before).every((v) => v === 'available')).toBe(true)
+    requests = []
+    // ASSUMPTION(oferty-pracy-amk.13/ASM-1): Chaos Labs' recorded page with
+    // every listed ad removed from its page data.
+    comeet.pages[careersPageUrl.chaoslabs] = chaosLabsPageWithoutAds()
+    const run = await syncList('comeet-chaoslabs')
+    expect(run.status).toBe('failed')
+    expect(run.error).toMatch(/key could not be read/)
+    expect(run.markedUnavailable).toBeNull()
+    expect(requests).toEqual([careersPageUrl.chaoslabs])
+    expect(await availability('comeet-chaoslabs')).toEqual(before)
   })
 
   it('CL-AC05: on a schedule day the schedule requests every enabled Comeet list once and no disabled one', async () => {
