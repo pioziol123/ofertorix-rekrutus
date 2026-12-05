@@ -537,8 +537,9 @@ integration('company lists on Zoho Recruit on a real database', () => {
   it('CL-AC10: a missing list, a page titled "Page does not exist" answered with 200, fails with a message that the list was not found and keeps the ads available', async () => {
     zoho.hosts[zylkerHost] = zylker
     await syncList('zohorecruit-zylker')
-    // The host no longer known: the service answers as for an unknown company.
-    delete zoho.hosts[zylkerHost]
+    // The host no longer known: Zoho Recruit's recorded answer to a company
+    // it does not know.
+    zoho.hosts[zylkerHost] = recordedMissingList
     const run = await syncList('zohorecruit-zylker')
     expect(run.status).toBe('failed')
     expect(run.error).toMatch(/not found/)
