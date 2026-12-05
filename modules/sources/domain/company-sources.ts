@@ -31,6 +31,7 @@ export const companyListServices = {
   breezyhr: { name: 'Breezy HR' },
   personio: { name: 'Personio' },
   comeet: { name: 'Comeet' },
+  pinpoint: { name: 'Pinpoint' },
 } as const
 
 export type CompanyListService = keyof typeof companyListServices
@@ -163,6 +164,13 @@ export type ComeetCompanySource = Entry & {
   careersPage: string
 }
 
+/**
+ * A company list on Pinpoint (PP-R01). `company` is the company's board,
+ * the first label of its own Pinpoint address `<company>.pinpointhq.com`,
+ * on which its list is read.
+ */
+export type PinpointCompanySource = Entry & { service: 'pinpoint' }
+
 export type CompanySource =
   | LeverCompanySource
   | AshbyCompanySource
@@ -177,6 +185,7 @@ export type CompanySource =
   | BreezyHrCompanySource
   | PersonioCompanySource
   | ComeetCompanySource
+  | PinpointCompanySource
 
 /**
  * The source id `<service>-<company identifier>`, e.g. `lever-1inch`. Ashby
