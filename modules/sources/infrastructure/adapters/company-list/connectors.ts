@@ -19,6 +19,7 @@ import { createTeamtailorConnector } from '../teamtailor/connector.ts'
 import { createWorkableConnector } from '../workable/connector.ts'
 import { createWorkablePacing } from '../workable/pacing.ts'
 import { createWorkdayConnector } from '../workday/connector.ts'
+import { createZohoRecruitConnector } from '../zohorecruit/connector.ts'
 import type { CompanyListTransport } from './company-list.ts'
 
 /**
@@ -65,6 +66,8 @@ export function createCompanyListConnectors(
         return createPinpointConnector(entry, transport)
       case 'gem':
         return createGemConnector(entry, transport)
+      case 'zohorecruit':
+        return createZohoRecruitConnector(entry, transport)
     }
   })
 }

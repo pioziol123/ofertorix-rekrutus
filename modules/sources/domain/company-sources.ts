@@ -33,6 +33,7 @@ export const companyListServices = {
   comeet: { name: 'Comeet' },
   pinpoint: { name: 'Pinpoint' },
   gem: { name: 'Gem' },
+  zohorecruit: { name: 'Zoho Recruit' },
 } as const
 
 export type CompanyListService = keyof typeof companyListServices
@@ -179,6 +180,18 @@ export type PinpointCompanySource = Entry & { service: 'pinpoint' }
  */
 export type GemCompanySource = Entry & { service: 'gem' }
 
+/**
+ * A company list on Zoho Recruit (ZH-R01). Zoho Recruit serves a company's
+ * careers site on a host of its own, often the company's own domain, so the
+ * entry names it; `company` is the company's identifier on Zoho Recruit,
+ * used only in the source id, written `zohorecruit-<company>`.
+ */
+export type ZohoRecruitCompanySource = Entry & {
+  service: 'zohorecruit'
+  /** The careers host the list and the ads are read on, e.g. `careers.effvision.com`. */
+  host: string
+}
+
 export type CompanySource =
   | LeverCompanySource
   | AshbyCompanySource
@@ -195,6 +208,7 @@ export type CompanySource =
   | ComeetCompanySource
   | PinpointCompanySource
   | GemCompanySource
+  | ZohoRecruitCompanySource
 
 /**
  * The source id `<service>-<company identifier>`, e.g. `lever-1inch`. Ashby

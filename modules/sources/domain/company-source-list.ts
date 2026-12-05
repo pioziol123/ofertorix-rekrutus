@@ -15,12 +15,13 @@ import type {
   TeamtailorCompanySource,
   WorkableCompanySource,
   WorkdayCompanySource,
+  ZohoRecruitCompanySource,
 } from './company-sources.ts'
 
 /**
  * The entries of the list of company sources (CL-R01, L1-R01, AS-R01,
  * GH-R01, BH-R01, TT-R01, WK-R01, RC-R01, WD-R01,
- * RP-R01, JZ-R01, BZ-R01, PS-R01, CM-R01, PP-R01, GM-R01). Adding a company on a service with a connector is a new entry here and needs no
+ * RP-R01, JZ-R01, BZ-R01, PS-R01, CM-R01, PP-R01, GM-R01, ZH-R01). Adding a company on a service with a connector is a new entry here and needs no
  * other change; a withdrawn company is disabled, not removed (CL-R12).
  */
 const lever = (
@@ -153,6 +154,18 @@ const gem = (company: string, companyName: string): GemCompanySource => ({
   service: 'gem',
   company,
   companyName,
+  enabled: true,
+})
+
+const zohorecruit = (
+  company: string,
+  companyName: string,
+  host: string,
+): ZohoRecruitCompanySource => ({
+  service: 'zohorecruit',
+  company,
+  companyName,
+  host,
   enabled: true,
 })
 
@@ -379,4 +392,5 @@ export const companySources: readonly CompanySource[] = [
   pinpoint('tabby', 'Tabby'),
   gem('rootly', 'Rootly'),
   gem('theburntapp-com', 'Burnt'),
+  zohorecruit('effvision', 'Effvision', 'careers.effvision.com'),
 ]
