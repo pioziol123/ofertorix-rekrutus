@@ -437,6 +437,14 @@ integration('sync history reads in an isolated PostgreSQL schema', () => {
         name: 'Tabby · Pinpoint',
         marksUnavailable: true,
       })
+      expect(byId['gem-rootly']).toMatchObject({
+        name: 'Rootly · Gem',
+        marksUnavailable: true,
+      })
+      expect(byId['gem-theburntapp-com']).toMatchObject({
+        name: 'Burnt · Gem',
+        marksUnavailable: true,
+      })
       expect(history.sources.map((source) => source.id)).toHaveLength(
         15 + companySources.length,
       )
