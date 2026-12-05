@@ -298,7 +298,7 @@ integration('company lists on Zoho Recruit on a real database', () => {
     expect(remote).toMatchObject({
       title: 'Senior Full Stack Developer (Python/React)',
       company: 'Effvision',
-      url: 'https://careers.effvision.com/jobs/Careers/687437000008544020/senior-full-stack-developer-python-react',
+      url: 'https://careers.effvision.com/jobs/Careers/687437000008544020/senior-full-stack-developer-python-react-',
       locations: [],
       mode: 'remote',
       hours: 'Full time',

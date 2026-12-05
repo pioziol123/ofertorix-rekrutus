@@ -57,7 +57,8 @@ export function zohoRecruitListUrl(host: string): URL {
  * without the job embedded) skips that ad and makes the sync incomplete
  * (CL-R08); any other failure of a read (repeated network errors or
  * timeouts, a body over the limit, a `Retry-After` beyond the helper's
- * limit) ends the fetch with a connector error. A careers page titled "Page
+ * limit) ends the fetch with a connector error
+ * (ASSUMPTION(oferty-pracy-amk.17/ASM-2)). A careers page titled "Page
  * does not exist" without the list is a missing list (ZH-R04, CL-R10); an
  * empty array is the empty list (CL-R09). Redirects are not followed. The
  * request limits are those of every company list (CL-R11).
@@ -115,6 +116,12 @@ export function createZohoRecruitConnector(
   async function readAd(ad: AdContent, signal: AbortSignal) {
     const page = new URL(ad.url as string)
     page.searchParams.set('source', 'CareerSite')
+    // ASSUMPTION(oferty-pracy-amk.17/ASM-2): only an answer other than 200,
+    // a page saying the job is no longer available and a page without its
+    // job are failed reads that skip the ad; the HTTP helper's own errors
+    // (no answer after the retries, a body over 20 MB, a `Retry-After`
+    // beyond its limit) end the fetch (CL-R11), as the shared split of
+    // `readAdsOneByOne` does.
     const read = await get(page, signal)
     if (read.status !== 200)
       throw new AdReadFailedError(`Zoho Recruit ad HTTP ${read.status}`)

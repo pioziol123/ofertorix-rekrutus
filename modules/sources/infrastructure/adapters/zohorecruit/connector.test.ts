@@ -221,10 +221,10 @@ describe('Zoho Recruit read', () => {
   it('reads an ad page at its address with the slug made from the title and the source parameter, and stores the link without it', async () => {
     const { ads, requests } = await sync(entry(), answer(remote))
     expect(ads[0]!.url).toBe(
-      'https://careers.effvision.com/jobs/Careers/687437000008544020/senior-full-stack-developer-python-react',
+      'https://careers.effvision.com/jobs/Careers/687437000008544020/senior-full-stack-developer-python-react-',
     )
     expect(requests[1]).toBe(
-      'https://careers.effvision.com/jobs/Careers/687437000008544020/senior-full-stack-developer-python-react?source=CareerSite',
+      'https://careers.effvision.com/jobs/Careers/687437000008544020/senior-full-stack-developer-python-react-?source=CareerSite',
     )
   })
 })
@@ -243,7 +243,7 @@ describe('Zoho Recruit ad content', () => {
       title: 'Senior Full Stack Developer (Python/React)',
       company: 'Effvision',
       source: 'Effvision · Zoho Recruit',
-      url: 'https://careers.effvision.com/jobs/Careers/687437000008544020/senior-full-stack-developer-python-react',
+      url: 'https://careers.effvision.com/jobs/Careers/687437000008544020/senior-full-stack-developer-python-react-',
       locations: [],
       mode: 'remote',
       hours: 'Full time',
@@ -682,7 +682,7 @@ describe('Zoho Recruit failures (CL-AC11)', () => {
     return { fetched, onBatch, requests }
   }
 
-  it('ends the fetch when the page of an ad gets no answer on any attempt', async () => {
+  it('ends the fetch when the page of an ad gets no answer on any attempt (ASSUMPTION(oferty-pracy-amk.17/ASM-2))', async () => {
     const { fetched, onBatch, requests } = await syncWithRead(() =>
       Promise.reject(new DOMException('aborted', 'AbortError')),
     )
@@ -694,7 +694,7 @@ describe('Zoho Recruit failures (CL-AC11)', () => {
     expect(onBatch).not.toHaveBeenCalled()
   })
 
-  it('ends the fetch when the page of an ad is larger than 20 MB', async () => {
+  it('ends the fetch when the page of an ad is larger than 20 MB (ASSUMPTION(oferty-pracy-amk.17/ASM-2))', async () => {
     const { fetched, requests } = await syncWithRead(async () => {
       const chunk = new Uint8Array(1024 * 1024).fill(32)
       let sent = 0
@@ -712,7 +712,7 @@ describe('Zoho Recruit failures (CL-AC11)', () => {
     expect(requests).toHaveLength(2)
   })
 
-  it('ends the fetch when the page of an ad is deferred beyond the retry limit', async () => {
+  it('ends the fetch when the page of an ad is deferred beyond the retry limit (ASSUMPTION(oferty-pracy-amk.17/ASM-2))', async () => {
     const { fetched, requests } = await syncWithRead(
       async () =>
         new Response('', { status: 429, headers: { 'retry-after': '3600' } }),

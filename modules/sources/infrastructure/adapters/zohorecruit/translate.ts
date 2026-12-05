@@ -125,7 +125,7 @@ export function translateZohoRecruitAd(
 /**
  * The page of an ad, `https://{host}/jobs/Careers/{id}/{slug}`, as stored:
  * the slug is the title in lower case with each run of other characters
- * than letters and digits replaced by `-` and none at either end. Zoho
+ * than letters and digits replaced by `-`, as the design proposes. Zoho
  * Recruit answers an ad's page whatever slug it carries, none included
  * (recorded on 2026-12-05).
  */
@@ -136,10 +136,8 @@ export function zohoRecruitAdUrl(
 ): URL {
   const url = new URL('https://zohorecruit.com')
   url.hostname = host
-  const slug = (title ?? '')
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, '-')
-    .replace(/^-+|-+$/g, '')
+  const slug = (title ?? '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-')
+
   url.pathname = `/jobs/Careers/${encodeURIComponent(id)}/${encodeURIComponent(slug)}`
   return url
 }
