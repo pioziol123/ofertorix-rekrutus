@@ -516,6 +516,8 @@ integration('company lists on Nodi on a real database', () => {
   it('CL-AC12: a disabled list cannot be requested, and its earlier syncs and ads keep its display name', async () => {
     expect(sourceConnectors.names()).toContain('nodi-retired')
     // An earlier sync from before the company was withdrawn.
+    // ASSUMPTION(oferty-pracy-amk.18/ASM-1): the disabled company the test
+    // adds is answered a recorded dLocal offer.
     nodi.companies.retired = [a]
     const earlier = await admitRun({
       source: 'nodi-retired',
