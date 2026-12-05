@@ -17,18 +17,26 @@ import { db } from '../../../../lib/db.ts'
 const charge = 'coalesce(o.actual_cost,o.potential_cost)'
 
 /**
- * Creates the month with the default limit when it has no budget yet
- * (T3-R07) and locks its row until the caller's transaction ends, so a
- * check of the room and the charge are one step for every executor
- * (T3-R02).
+ * Creates the month with the default limit in force now when it has no
+ * budget yet (T3-R07); a month with a budget keeps its limit.
  */
-export async function lockMonth(month: string): Promise<void> {
+export async function createMonth(month: string): Promise<void> {
   await db().query(
     `INSERT INTO ai_budget_months(month,limit_pln)
      SELECT $1,limit_pln FROM ai_budget_default_limit
      ON CONFLICT DO NOTHING`,
     [month],
   )
+}
+
+/**
+ * Creates the month with the default limit when it has no budget yet
+ * (T3-R07) and locks its row until the caller's transaction ends, so a
+ * check of the room and the charge are one step for every executor
+ * (T3-R02).
+ */
+export async function lockMonth(month: string): Promise<void> {
+  await createMonth(month)
   await db().query(
     'SELECT month FROM ai_budget_months WHERE month=$1 FOR UPDATE',
     [month],

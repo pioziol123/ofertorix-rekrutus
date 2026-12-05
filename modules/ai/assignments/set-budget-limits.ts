@@ -1,6 +1,8 @@
+import { transaction } from '../../../lib/db.ts'
 import { budgetMonth } from '../domain/cost.ts'
 import { limitAmount } from '../domain/budget.ts'
 import {
+  createMonth,
   saveDefaultLimit,
   saveMonthLimit,
 } from '../infrastructure/persistence/month-budgets.ts'
@@ -39,9 +41,20 @@ export async function setCurrentMonthLimit(
 
 /**
  * The owner sets the limit a new month starts with (T13-R03). The current
- * month keeps its limit. Setting the same amount again changes nothing; of
- * two saves the last wins. Throws `BudgetLimitError` for an invalid amount.
+ * month in Polish time keeps its limit: when it has no budget yet, it is
+ * first created with the default limit in force so far, the limit its first
+ * paid start would have given it, in the same transaction as the new
+ * default. Setting the same amount again changes nothing; of two saves the
+ * last wins. Throws `BudgetLimitError` for an invalid amount, before
+ * anything changes.
  */
-export async function setDefaultLimit(typed: string): Promise<void> {
-  await saveDefaultLimit(checkedAmount(typed))
+export async function setDefaultLimit(
+  typed: string,
+  now: Date = new Date(),
+): Promise<void> {
+  const amount = checkedAmount(typed)
+  await transaction(async () => {
+    await createMonth(budgetMonth(now))
+    await saveDefaultLimit(amount)
+  })
 }

@@ -1,3 +1,4 @@
+import { polishMonth } from '../../../lib/time/index.ts'
 import type { AiConfiguration } from '../model-catalog.ts'
 import { ceil, decimal, million, money } from './money.ts'
 
@@ -53,14 +54,12 @@ export function chargeCost(
   )
 }
 
-/** The budget period of a moment: its month in Europe/Warsaw. */
+/**
+ * The budget period of a moment: its Polish month as `YYYY-MM`, through the
+ * time library.
+ */
 export function budgetMonth(now = new Date()): string {
-  const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Europe/Warsaw',
-    year: 'numeric',
-    month: '2-digit',
-  }).formatToParts(now)
-  return `${parts.find((v) => v.type === 'year')!.value}-${parts.find((v) => v.type === 'month')!.value}`
+  return polishMonth(now)
 }
 
 /**

@@ -32,6 +32,7 @@ import {
   type ExecutorOutcome,
 } from '../executors/outcome.ts'
 import { registerExecutor } from '../executors/registry.ts'
+import { monthRoom } from '../infrastructure/persistence/month-budgets.ts'
 import {
   endFailedOperation,
   BudgetLimitError,
@@ -1327,7 +1328,7 @@ integration('starting and ending operations on a real database', () => {
       await started(october)
       expect(await limitOf('2026-10')).toBe('100.000000')
       await started(november)
-      await setDefaultLimit('250.5')
+      await setDefaultLimit('250.5', november)
       expect(await defaultLimit()).toBe('250.500000')
       expect(await limitOf('2026-11')).toBe('100.000000')
       expect((await readBudget(november)).defaultLimit).toBe('250.500000')
@@ -1343,12 +1344,34 @@ integration('starting and ending operations on a real database', () => {
         const current = setCurrentMonthLimit(typed, november)
         await expect(current).rejects.toBeInstanceOf(BudgetLimitError)
         await expect(current).rejects.toThrow(/\S/)
-        await expect(setDefaultLimit(typed)).rejects.toBeInstanceOf(
+        await expect(setDefaultLimit(typed, november)).rejects.toBeInstanceOf(
           BudgetLimitError,
         )
       }
       expect(await limitOf('2026-11')).toBe('100.000000')
       expect(await defaultLimit()).toBe('100.000000')
+    })
+
+    it('T13-AC03: setting the default limit before the current month has a budget leaves the current month at the default in force so far', async () => {
+      expect(await limitOf('2026-11')).toBeUndefined()
+      await setDefaultLimit('50', november)
+      expect(await defaultLimit()).toBe('50.000000')
+      expect(await limitOf('2026-11')).toBe('100.000000')
+      const budget = await readBudget(november)
+      expect(budget.current.limit).toBe('100.000000')
+      expect(budget.defaultLimit).toBe('50.000000')
+      expect(await monthRoom('2026-11')).toBe(100_000_000n)
+      await started(november)
+      expect(await limitOf('2026-11')).toBe('100.000000')
+      await started(december)
+      expect(await limitOf('2026-12')).toBe('50.000000')
+    })
+
+    it('T13-AC04: a refused default limit creates no budget for the current month', async () => {
+      await expect(setDefaultLimit('sto', november)).rejects.toBeInstanceOf(
+        BudgetLimitError,
+      )
+      expect(await limitOf('2026-11')).toBeUndefined()
     })
   })
 })
