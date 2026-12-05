@@ -449,6 +449,10 @@ integration('sync history reads in an isolated PostgreSQL schema', () => {
         name: 'Effvision · Zoho Recruit',
         marksUnavailable: true,
       })
+      expect(byId['nodi-dlocal']).toMatchObject({
+        name: 'dLocal · Nodi',
+        marksUnavailable: true,
+      })
       expect(history.sources.map((source) => source.id)).toHaveLength(
         15 + companySources.length,
       )

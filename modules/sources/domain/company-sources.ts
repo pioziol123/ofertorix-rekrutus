@@ -34,6 +34,7 @@ export const companyListServices = {
   pinpoint: { name: 'Pinpoint' },
   gem: { name: 'Gem' },
   zohorecruit: { name: 'Zoho Recruit' },
+  nodi: { name: 'Nodi' },
 } as const
 
 export type CompanyListService = keyof typeof companyListServices
@@ -192,6 +193,13 @@ export type ZohoRecruitCompanySource = Entry & {
   host: string
 }
 
+/**
+ * A company list on Nodi (ND-R01). `company` is the company's identifier
+ * on Nodi, e.g. `dlocal`, with which its list is read. Nodi answers an
+ * unknown company as a company without ads (ND-R03).
+ */
+export type NodiCompanySource = Entry & { service: 'nodi' }
+
 export type CompanySource =
   | LeverCompanySource
   | AshbyCompanySource
@@ -209,6 +217,7 @@ export type CompanySource =
   | PinpointCompanySource
   | GemCompanySource
   | ZohoRecruitCompanySource
+  | NodiCompanySource
 
 /**
  * The source id `<service>-<company identifier>`, e.g. `lever-1inch`. Ashby
