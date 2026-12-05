@@ -7,6 +7,7 @@ import { createBambooHrConnector } from '../bamboohr/connector.ts'
 import { createBreezyHrConnector } from '../breezyhr/connector.ts'
 import { createComeetConnector } from '../comeet/connector.ts'
 import type { SourceConnector } from '../connector.ts'
+import { createGemConnector } from '../gem/connector.ts'
 import { createGreenhouseConnector } from '../greenhouse/connector.ts'
 import { createJazzHrConnector } from '../jazzhr/connector.ts'
 import { createLeverConnector } from '../lever/connector.ts'
@@ -62,6 +63,8 @@ export function createCompanyListConnectors(
         return createComeetConnector(entry, transport)
       case 'pinpoint':
         return createPinpointConnector(entry, transport)
+      case 'gem':
+        return createGemConnector(entry, transport)
     }
   })
 }

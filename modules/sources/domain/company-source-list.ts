@@ -4,6 +4,7 @@ import type {
   BreezyHrCompanySource,
   ComeetCompanySource,
   CompanySource,
+  GemCompanySource,
   GreenhouseCompanySource,
   JazzHrCompanySource,
   LeverCompanySource,
@@ -19,7 +20,7 @@ import type {
 /**
  * The entries of the list of company sources (CL-R01, L1-R01, AS-R01,
  * GH-R01, BH-R01, TT-R01, WK-R01, RC-R01, WD-R01,
- * RP-R01, JZ-R01, BZ-R01, PS-R01, CM-R01, PP-R01). Adding a company on a service with a connector is a new entry here and needs no
+ * RP-R01, JZ-R01, BZ-R01, PS-R01, CM-R01, PP-R01, GM-R01). Adding a company on a service with a connector is a new entry here and needs no
  * other change; a withdrawn company is disabled, not removed (CL-R12).
  */
 const lever = (
@@ -143,6 +144,13 @@ const personio = (
   companyName: string,
 ): PersonioCompanySource => ({
   service: 'personio',
+  company,
+  companyName,
+  enabled: true,
+})
+
+const gem = (company: string, companyName: string): GemCompanySource => ({
+  service: 'gem',
   company,
   companyName,
   enabled: true,
@@ -369,4 +377,6 @@ export const companySources: readonly CompanySource[] = [
   comeet('superplay', 'SuperPlay', '28.003', 'https://superplay.co/careers/'),
   comeet('chaoslabs', 'Chaos Labs', 'E8.007', 'https://chaoslabs.xyz/careers'),
   pinpoint('tabby', 'Tabby'),
+  gem('rootly', 'Rootly'),
+  gem('theburntapp-com', 'Burnt'),
 ]

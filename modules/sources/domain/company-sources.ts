@@ -32,6 +32,7 @@ export const companyListServices = {
   personio: { name: 'Personio' },
   comeet: { name: 'Comeet' },
   pinpoint: { name: 'Pinpoint' },
+  gem: { name: 'Gem' },
 } as const
 
 export type CompanyListService = keyof typeof companyListServices
@@ -171,6 +172,13 @@ export type ComeetCompanySource = Entry & {
  */
 export type PinpointCompanySource = Entry & { service: 'pinpoint' }
 
+/**
+ * A company list on Gem (GM-R01). `company` is the company's job board,
+ * its vanity path on Gem, e.g. `theburntapp-com`, with which its list is
+ * read.
+ */
+export type GemCompanySource = Entry & { service: 'gem' }
+
 export type CompanySource =
   | LeverCompanySource
   | AshbyCompanySource
@@ -186,6 +194,7 @@ export type CompanySource =
   | PersonioCompanySource
   | ComeetCompanySource
   | PinpointCompanySource
+  | GemCompanySource
 
 /**
  * The source id `<service>-<company identifier>`, e.g. `lever-1inch`. Ashby
