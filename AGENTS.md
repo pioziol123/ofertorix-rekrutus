@@ -20,6 +20,7 @@ The architecture rules span several files with different roles:
 - `docs/architecture/moduly-i-zasady-kodu.md` holds the binding rules: dependencies between modules, code structure, database access and the costs of design decisions. Check every design option and every change against them.
 - `docs/architecture/moduly.md` maps modules to what they own. Use it to place a change in the module that owns its data and rules.
 - `docs/architecture/README.md` describes the current code as C4 diagrams. It orients you in the system; it does not bind decisions.
+- `docs/architecture/good-practices.md` holds practices to follow when in doubt. They do not bind: a task may depart from one when its solution design states the reason.
 
 ## How documents refer to each other
 

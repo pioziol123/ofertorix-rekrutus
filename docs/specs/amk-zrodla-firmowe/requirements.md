@@ -822,8 +822,62 @@ Company list criteria for remocate: CL-AC01, CL-AC03 to CL-AC13, where CL-AC07 c
 - Risk accepted by the owner on 2026-11-27: an ad removed from a category while the sync reads it moves the later ads one place up, so another ad can slip onto a page already read and be missed without any repeat showing it. A complete sync then marks that ad unavailable at the source until the next sync sees it again. RM-R04 gets no further check for this.
 - Open, does not block: the ad's identifier is its address on remocate, because the identifier inside the ad's page is read only for new or changed ads. Whether remocate keeps the address when an ad is edited is unknown; if it changes it, the edited ad appears as new and the old one becomes unavailable.
 - Open, does not block: what a page past the end of a category returns, and whether the list shows a category's total, was not checked; a total would allow a stronger completeness check than the short last page.
-- Open, does not block: whether remocate changes an ad's modification date without changing its content; each such change costs one page read and may store a version that differs only in that date.
+- Settled by [RD](#rd) (owner, 2026-12-06): remocate may change an ad's modification date without changing its content; such a change costs one page read and stores no new version (RV-R02), and the date read is kept with the ad, so later syncs read the page only when the date changes again.
 - Open, does not block: the research found no request limit on remocate and measured none; no pause between requests is set.
+
+<a id="rd"></a>
+
+## RD. remocate keeps the date of an ad's last read with the ad (`oferty-pracy-amk.40`)
+
+Depends on: oferty-pracy-amk.23 (RM). Follow-up of its deviation DEV-1.
+
+### Goal
+
+A remocate ad whose page the application has read is read again only when remocate gives it a new modification date, as RM-R05 requires, also when the read finds its content unchanged. The daily remocate sync then stays within about 80 list reads plus one read per new or modified ad, instead of growing with every ad remocate re-dates.
+
+### Non-goals
+
+- Changing which ads have their page read: an ad listed in a category but absent from remocate's list of all ad pages still has its page read in every sync (RM-R05).
+- Marking an ad unavailable because it is absent from remocate's list of all ad pages; only the three categories decide availability (RM-R03, CL-R06).
+- Removing the modification date from the original record of versions stored before this task.
+- Keeping any date or other information of a source other than remocate.
+
+### Requirements
+
+| Requirement ID | Requirement | Source |
+| --- | --- | --- |
+| RD-R01 | After a sync reads a remocate ad's page, the modification date that remocate's list of all ad pages gave the ad in that sync is the date later syncs compare with under RM-R05, whether or not the read gave the ad a new version. | owner, 2026-12-06 |
+| RD-R02 | A remocate ad read while absent from remocate's list of all ad pages keeps the date of its last read in which the list gave it one, or none when it never had one. | owner, 2026-12-06 |
+| RD-R03 | Every remocate ad stored before this task keeps, as the date later syncs compare with, the modification date held in the original record of its current version, so the first sync after this task reads no page of an ad whose date in the list of all ad pages equals that one. An ad whose current version holds no such date has its page read once. | owner, 2026-12-06 |
+| RD-R04 | A version of a remocate ad stored after this task holds no modification date in its original record. Versions stored before this task keep theirs. | owner, 2026-12-06 |
+| RD-R05 | The repeated page reads that oferty-pracy-amk.23 left as deviation DEV-1 are gone: no part of the application keeps that interim behaviour. | owner, 2026-12-06 |
+
+### Acceptance criteria
+
+| Criterion ID | Requirement ID | Condition | Check |
+| --- | --- | --- | --- |
+| RD-AC01 | RD-R01, RM-R05 | Given a stored remocate ad, when the list of all ad pages gives it a new modification date and its page content is the same, the next sync reads its page once and stores no new version, and the sync after that reads no page of it; the ad has one version and stays available. | Automated test on a real database |
+| RD-AC02 | RD-R01, RD-R02, RM-R05 | Given a remocate ad stored by a sync in which it was absent from the list of all ad pages, when the list then gives it a modification date, the next sync reads its page once and the sync after that reads no page of it; the ad has one version and stays available. | Automated test on a real database |
+| RD-AC03 | RD-R02 | Given a remocate ad read with modification date X, when it is then absent from the list of all ad pages for one sync and listed again with date X, the sync in which it is absent reads its page, and the sync in which it is listed again reads no page of it. | Automated test on a real database |
+| RD-AC04 | RD-R03 | Given remocate ads stored as before this task, one with a modification date in the original record of its current version and one without, after the upgrade of the database a sync whose list of all ad pages gives both ads the first one's date reads the page of the second ad only, and neither ad gets a new version. | Automated test on a real database |
+| RD-AC05 | RD-R04 | A remocate ad stored from a recorded ad page after this task has no modification date in its original record, and a version stored before this task keeps the date in its original record after a sync of its ad. | Automated test on a real database |
+| RD-AC06 | RD-R05 | No code or test of the application carries the marker of deviation oferty-pracy-amk.23/DEV-1, and no test keeps the interim behaviour of repeated page reads. | Automated test |
+
+### Excluded shared requirements
+
+| Shared requirement ID | Reason |
+| --- | --- |
+| CL-R01 to CL-R13 | The task adds no source and changes no read of remocate's lists or pages; it changes only which date a remocate sync compares with, which RM-R05 governs. |
+
+Shared criteria: SH-AC01, SH-AC02, SH-AC03.
+
+### Decisions and open questions
+
+- Confirmed (owner, 2026-12-06): the date of an ad's last read is kept with the ad, outside its versions, so RV-R02 holds for remocate unchanged; updating the date inside the current version and accepting the repeated reads were rejected.
+- Confirmed (owner, 2026-12-06): the dates of ads stored before this task are carried over when the database is upgraded, rather than read again from remocate in the first sync.
+- Confirmed (owner, 2026-12-06): remocate stops writing the modification date into the original record, so the date is kept in one place.
+- Confirmed (owner, 2026-12-06): RM-R05 stays: an ad listed in a category but absent from the list of all ad pages has its page read, because that list may lag behind the categories, and absence from it does not make an ad unavailable.
+- Observed (2026-12-06): none of the 1 511 ads listed in the three categories was absent from the list of all ad pages, and 31 of the 35 ads kept as test data shared one modification date, which suggests remocate dates ads in bulk.
 
 <a id="cs"></a>
 

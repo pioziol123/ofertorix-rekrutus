@@ -973,6 +973,8 @@ The ad's identifier is the `{slug}` of its page address, taken from the category
 
 ### Change rule (Agreed: the owner's decision S4 of 2026-11-27, read an ad page only for a new or changed ad)
 
+[RD](#rd) changes where the kept `lastmod` lives: from that task on, it is the ad's connector state, not its current content's source record. The bullets below give the rule as RM delivered it.
+
 - Before the fetch, the run hands the connector the source's known ads: each one's identifier and the `lastmod` kept in its current content's source record.
 - After the category reads, each distinct ad is one of: **new** (not known, or known without a kept `lastmod`), **changed** (its sitemap `lastmod` differs from the kept one), **not in the sitemap**, or **unchanged** (equal `lastmod`). Pages are read for the first three; the ad's sitemap `lastmod` is stored in `sourceRecord.lastmod` with the content read.
 - An unchanged ad is handed to the batch store as **seen without content**. This is an addition to the batch store: such an ad gets its observation for the run and becomes available as any seen ad, and keeps its current content, link and expiry; no version is created. An ad the store does not know cannot be handed over this way.
@@ -993,7 +995,7 @@ The ad's identifier is the `{slug}` of its page address, taken from the category
 | `validFrom` | `datePosted` as an ISO moment, or null. |
 | `validTo` | `validThrough` as an ISO moment, or null. |
 | `salaries`, `experienceLevel` | Empty and null. |
-| `sourceRecord` | The `JobPosting` block, with `lastmod` from the sitemap and the original ad's `url`. |
+| `sourceRecord` | The `JobPosting` block, with the original ad's `url`. Until [RD](#rd) it also held `lastmod` from the sitemap. |
 
 ### Completeness (Agreed)
 
@@ -1014,6 +1016,62 @@ The ad's identifier is the `{slug}` of its page address, taken from the category
 | RM-AC05 | Integration tests, one per case, with an injected fetch failing the selected request. |
 
 Recorded responses are trimmed copies of the sitemap, category pages and ad pages of 2026-11-27.
+
+<a id="rd"></a>
+
+## RD. remocate keeps the date of an ad's last read with the ad
+
+Covers [RD](requirements.md#rd). Adds a connector state to each source ad, written through the batch save and handed to the connector with the known ads, and moves remocate's kept `lastmod` there.
+
+### Existing code (Observed, 2026-12-06)
+
+- The source ads table holds one row per ad of a source; the batch save upserts that row for every ad it saves (URL, last seen, availability, expiry), whether or not a revision is added. Revisions are separate rows; the row points at the current one.
+- The batch save adds no revision when the change fingerprint (content without `sourceRecord`, [RV](#rv)) equals the current revision's. The current revision's payload, `sourceRecord` included, then stays as stored.
+- Before the fetch of each run attempt, the run hands a connector that reads known ads (only remocate) every ad of the source, whatever its availability, with the `lastmod` text read from its current revision's `sourceRecord`, or null. An ad seen without content gets its observation and availability only.
+- The remocate connector stores the sitemap `lastmod` of each ad it reads in `sourceRecord.lastmod`, null for an ad absent from the sitemap. Its change rule counts a known ad without a kept `lastmod` as new and one whose sitemap `lastmod` differs as changed. Both comparisons, the stored null and four interim tests carry the marker `FOLLOW-UP(oferty-pracy-amk.23/DEV-1)`; four `it.todo` tests name the target.
+- Migrations are forward-only SQL run by node-pg-migrate in the deployment's migrate step, which completes before the web application and the worker start.
+
+### Contract: connector state (Agreed)
+
+- **Column.** The source ads table gets a nullable `connector_state` `jsonb` column. It is null for every existing ad of every source except those the migration below fills. It follows the architecture rules' default for adapter state: the Sources module stores it and hands it on, and does not interpret it; it is not part of the module's public contract and no other module reads it.
+- **Value.** A JSON object. Each connector that uses it defines the type of its own keys and checks them when it reads them.
+- **Writing.** An ad handed to the batch save may carry a connector state, a JSON object. When it does, the save merges it into the stored state at the first level of keys in the same upsert of the ad's row, inside the batch's transaction (`jsonb` concatenation, a null stored state taken as an empty object): each key given replaces the stored value of that key, keys not given stay, a nested value is replaced whole. The merge happens whether or not a revision is added. An ad handed over without a connector state, and an ad seen without content, leave the stored state as it is. A batch that fails rolls its states back with the rest of it.
+- **Reading.** The known ads the run hands a connector carry, for each ad, its stored connector state, or null, in place of the `lastmod` read from the revision. Nothing else of the run's hand-over changes: it is read before the fetch of each attempt, for connectors that read known ads only.
+
+### Contract: remocate's state and change rule (Agreed)
+
+- **remocate's key.** `lastmod`: the sitemap `lastmod` text of the ad when its page was last read. The connector reads only this key and ignores every other key of the state.
+- **Kept date.** The kept `lastmod` of a known ad is its state's `lastmod` when that is a string; a null state, a missing key or a value of any other type is no kept date. An ad with no kept date counts as new and has its page read; this is not an error.
+- **Written date.** An ad whose page is read and whose sitemap gives a `lastmod` is handed over with the state `{"lastmod": <that text>}`. An ad read while absent from the sitemap is handed over without a connector state, so it keeps the date of its last read that had one ([RD-R02](requirements.md#rd)).
+- **Change rule.** As in [RM](#rm), except that the kept `lastmod` comes from the state: an ad is new when it is not known or known without a kept `lastmod`, changed when its sitemap `lastmod` differs from the kept one, not in the sitemap, or unchanged.
+- **Stored content.** `sourceRecord` no longer holds `lastmod`; the rest of the stored content of a remocate ad is as [RM](#rm) gives it. Because the change fingerprint leaves out `sourceRecord`, this change creates no revision of an ad whose other content is unchanged.
+
+### Migration (Agreed)
+
+One forward-only migration adds `connector_state` and, for every ad of the source `remocate` whose current revision's payload holds a string at `sourceRecord.lastmod`, sets its state to `{"lastmod": <that string>}`. Every other ad keeps a null state. Revisions, their payloads and their fingerprints are not changed. The migration completes before the worker starts, so the first remocate sync after the deployment reads the moved dates.
+
+### Decisions
+
+**D1. The kept date lives outside the ad's versions.** Chosen: a connector state on the ad's row, written whether or not a revision is added. Discarded: replacing `sourceRecord.lastmod` of the current revision in place when the fingerprint is equal. Reason (owner): the change history of an ad would be rewritten, and RV-R02 would need an exception for remocate. Discarded: keeping the repeated page reads. Reason (owner): their number grows with every re-dated ad, and once they take longer than the one-hour limit of a run attempt, every attempt runs out and the remocate sync fails every day.
+
+**D2. The connector state is a JSON column for every connector, and a write merges into it.** Chosen: one `jsonb` column on the source ads table, merged at the first level of keys. Discarded: a place for remocate's date alone. Reason (owner): other connectors can keep their own information there without another change of the database. Discarded: replacing the whole state on each write. Reason (owner): merging is the less colliding rule in the long run, since it never removes keys that another writer put there, even though today only the connector writes the state; recorded as [good practice 2](../../architecture/good-practices.md). Cost accepted (owner): a feature without a consumer, since only remocate uses the column today.
+
+**D3. The migration moves the existing dates.** Chosen: the migration copies `sourceRecord.lastmod` of each remocate ad's current revision into its state. Discarded: leaving the states empty, so the first sync after the deployment reads the page of every known remocate ad (about 1 500) once. Reason (owner): a migration stands outside the rules of the code's architecture; it uses no module's code, but may know a module's stored data to carry out its operation, as a migration that creates a module's columns or an enum knows them; recorded in [good practice 1](../../architecture/good-practices.md). Cost accepted: the migration knows the shape of remocate's state once; it is never run again.
+
+**D4. remocate stops writing `lastmod` into `sourceRecord`.** Chosen: the date is kept in the connector state only. Discarded: writing it into both. Reason (owner): the copy in the version would go stale whenever only the date changes, since no revision is then added.
+
+### Verification
+
+| Criterion | Verification |
+| --- | --- |
+| RD-AC01 | An integration test with three runs over recorded responses: the second moves only the ad's sitemap `lastmod`, the third repeats it; asserts the ad-page requests of each run, the ad's revisions and its availability. Replaces the case-1 interim tests and `it.todo` tests. |
+| RD-AC02 | An integration test with three runs: the first lists the ad in a category but not in the sitemap, the second gives it a `lastmod`, the third repeats it; asserts the ad-page requests, the revisions and the availability. Replaces the case-2 interim tests and `it.todo` tests. |
+| RD-AC03 | An integration test with three runs: the ad listed with `lastmod` X, then absent from the sitemap, then listed with X; asserts the ad-page requests of each run. |
+| RD-AC04 | An integration test that stores two remocate ads as before the task (one revision with `sourceRecord.lastmod`, one without, null states), applies the migration's statement, then syncs; asserts the ad-page requests and that no revision is added. |
+| RD-AC05 | An integration test reading the stored content of an ad read after the task and of a revision stored before it. |
+| RD-AC06 | A search of the repository for the marker finds none; the interim tests are removed. |
+
+Unit tests of the batch save and of remocate's reading of the state cover the merge (a key given replaces, a key not given stays, an ad without a state and an ad seen without content leave it) and a state without a string `lastmod` counting as no kept date.
 
 <a id="cs"></a>
 
