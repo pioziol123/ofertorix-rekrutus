@@ -319,7 +319,12 @@ integration('the Bending Spoons careers page on a real database', () => {
       [run.id],
     )
     expect(seen.rows[0].n).toBe(1)
-    expect((await ads()).map((ad) => ad.title)).toEqual([a.jobTitle])
+    expect(
+      (await ads()).map((ad) => [ad.title, ad.availability]).sort(),
+    ).toEqual([
+      [a.jobTitle, 'available'],
+      [b.jobTitle, 'unavailable'],
+    ])
   })
 
   it('CL-AC05: on a schedule day the schedule requests the enabled list once, and none when it is disabled', async () => {
