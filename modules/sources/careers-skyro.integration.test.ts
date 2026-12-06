@@ -288,9 +288,7 @@ integration('the Skyro careers page on a real database', () => {
     const syncs = (await allSyncs(now)).filter((item) => item.source === source)
     expect(syncs).toHaveLength(1)
     expect(syncs[0]!.trigger).toBe('scheduled')
-    expect(
-      (await requestScheduledSyncs({ now })).filter((s) => s === source),
-    ).toEqual([])
+    expect(await requestScheduledSyncs({ now })).toEqual([])
     await pool.query('TRUNCATE source_sync_runs, source_scopes CASCADE')
     skyro.enabled = false
     await requestScheduledSyncs({ now })
