@@ -461,6 +461,10 @@ integration('sync history reads in an isolated PostgreSQL schema', () => {
         name: 'Tremau · Lucca',
         marksUnavailable: true,
       })
+      expect(byId['careers-skyro']).toMatchObject({
+        name: 'Skyro · strona kariery',
+        marksUnavailable: true,
+      })
       expect(byId.remocate).toMatchObject({
         name: 'remocate',
         marksUnavailable: true,
