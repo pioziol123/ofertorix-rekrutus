@@ -780,6 +780,8 @@ describe('Outside Digital failures (CL-AC11)', () => {
   })
 
   it('ends the fetch when the fresh read of the page after a 404 gets no answer, as a list request does', async () => {
+    // ASSUMPTION(oferty-pracy-amk.30/ASM-1): a built site update; the reads
+    // under the recorded build number are answered the site's recorded 404.
     let lists = 0
     const service = outsideDigitalSite(() => ({
       list: [sales, head],
