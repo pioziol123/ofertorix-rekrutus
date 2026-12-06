@@ -4,6 +4,7 @@ import type { ConnectorAd } from './infrastructure/adapters/connector.ts'
 import {
   addCurrentRevision,
   insertObservation,
+  markKnownAdObserved,
   readRevisionPayload,
   replaceRevisionContentHash,
   upsertObservedAd,
@@ -86,6 +87,55 @@ export async function saveBatch(
       await addBatchToRunCounters(run.id, {
         uniqueAds: summary.newObservations,
         revisions: summary.newRevisions,
+      })
+      return summary
+    })
+  } catch (error) {
+    throw new BatchSaveError(error)
+  }
+}
+
+/** An ad handed over as seen without content is not known to the store. */
+export class UnknownSeenAdError extends Error {
+  override name = 'UnknownSeenAdError'
+  constructor(public readonly externalId: string) {
+    super('An ad seen without content is not stored for the source')
+  }
+}
+
+/**
+ * Saves one batch of a run's ads seen without content (remocate's change
+ * rule, RM-R05): each known ad gets the run's observation and becomes
+ * available as any seen ad, and keeps its current content, link and expiry;
+ * no version is created. An ad the store does not know cannot be handed
+ * over this way: the whole batch is rolled back and `BatchSaveError` thrown,
+ * its cause `UnknownSeenAdError`. One transaction with the run's counters,
+ * as `saveBatch`.
+ */
+export async function saveSeenAds(
+  run: BatchRun,
+  externalIds: readonly string[],
+): Promise<BatchSummary> {
+  try {
+    return await transaction(async () => {
+      const summary: BatchSummary = {
+        newObservations: 0,
+        repeatedObservations: 0,
+        newRevisions: 0,
+      }
+      for (const externalId of externalIds) {
+        const id = await markKnownAdObserved({
+          source: run.source,
+          externalId,
+          scopeId: run.scopeId,
+        })
+        if (id === null) throw new UnknownSeenAdError(externalId)
+        if (await insertObservation(run.id, id)) summary.newObservations++
+        else summary.repeatedObservations++
+      }
+      await addBatchToRunCounters(run.id, {
+        uniqueAds: summary.newObservations,
+        revisions: 0,
       })
       return summary
     })

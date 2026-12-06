@@ -30,6 +30,28 @@ export type ConnectorResult =
 /** Receives one batch; the connector waits for it before fetching more. */
 export type BatchReceiver = (ads: ConnectorAd[]) => Promise<void>
 
+/**
+ * What the run hands a connector that reads an ad's content only when the
+ * ad is new or changed (remocate's change rule, RM-R05). Read once before
+ * the fetch of each attempt, so an attempt taking over a run finds the ads
+ * the earlier attempt stored known.
+ */
+export type KnownAds = {
+  /**
+   * Every ad the store holds for the source, whatever its availability, by
+   * its key in the source, with the `lastmod` text kept in its current
+   * content's `sourceRecord`, or null when that holds none.
+   */
+  marks: ReadonlyMap<string, string | null>
+  /**
+   * Hands over ads seen unchanged, by their keys: each gets the run's
+   * observation and becomes available, and keeps its current content, link
+   * and expiry; no version is created. Only an ad of `marks` may be handed
+   * over this way; the connector waits for it before fetching more.
+   */
+  onSeen: (externalIds: string[]) => Promise<void>
+}
+
 export interface SourceConnector {
   /** The source's stable name: its existing source identifier. */
   readonly name: string
@@ -54,14 +76,22 @@ export interface SourceConnector {
    */
   scopeParameters(request?: unknown): ScopeParameters
   /**
+   * Whether the connector reads only new or changed ads and so needs the
+   * source's known ads (`KnownAds`); only remocate today. The run reads them
+   * for no other connector.
+   */
+  readonly readsKnownAds?: boolean
+  /**
    * Fetches the scope and hands ads over in batches. Errors thrown by
-   * `onBatch` propagate unchanged. An aborted `signal` ends the fetch with
-   * `ConnectorAbortedError`.
+   * `onBatch` or `knownAds.onSeen` propagate unchanged. An aborted `signal`
+   * ends the fetch with `ConnectorAbortedError`. `knownAds` is given when
+   * the connector `readsKnownAds`.
    */
   fetch(
     parameters: ScopeParameters,
     onBatch: BatchReceiver,
     signal: AbortSignal,
+    knownAds?: KnownAds,
   ): Promise<ConnectorResult>
 }
 

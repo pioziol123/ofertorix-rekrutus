@@ -6,6 +6,7 @@ import {
   ConnectorError,
   type ConnectorDiagnostics,
   type ConnectorResult,
+  type KnownAds,
   type SourceConnector,
 } from './infrastructure/adapters/connector.ts'
 import {
@@ -18,7 +19,8 @@ import {
   type SyncJobData,
 } from './infrastructure/worker/sync-queue.ts'
 import { markAbsentAdsUnavailable } from './mark-absent-ads-unavailable.ts'
-import { saveBatch } from './save-batch.ts'
+import { readKnownAdMarks } from './infrastructure/persistence/source-ads.ts'
+import { saveBatch, saveSeenAds, type BatchRun } from './save-batch.ts'
 import {
   finishRun,
   holdRun,
@@ -152,27 +154,41 @@ async function executeStartedRun(
     return
   }
   let saveFailed = false
+  const batchRun: BatchRun = {
+    id: run.id,
+    scopeId: run.scopeId,
+    source: run.source,
+  }
+  /** Saves one batch while the run is still running. */
+  const save = async (write: () => Promise<unknown>) => {
+    try {
+      await transaction(async () => {
+        await requireRunning(run.id)
+        await write()
+      })
+    } catch (error) {
+      if (!(error instanceof SyncRunLostError)) saveFailed = true
+      throw error
+    }
+  }
   let result: ConnectorResult
   try {
+    // Read at the start of each attempt, so an attempt taking over the run
+    // finds the ads the earlier one stored known (RM change rule).
+    const knownAds: KnownAds | undefined = connector.readsKnownAds
+      ? {
+          marks: await readKnownAdMarks(run.source),
+          onSeen: (externalIds) =>
+            save(() => saveSeenAds(batchRun, externalIds)),
+        }
+      : undefined
     result = await connector.fetch(
       run.parameters,
-      async (ads) => {
-        try {
-          await transaction(async () => {
-            await requireRunning(run.id)
-            await saveBatch(
-              { id: run.id, scopeId: run.scopeId, source: run.source },
-              ads,
-            )
-          })
-        } catch (error) {
-          if (!(error instanceof SyncRunLostError)) saveFailed = true
-          throw error
-        }
-      },
+      (ads) => save(() => saveBatch(batchRun, ads)),
       // The fetch is not aborted from here: the worker ends the process
       // carrying out the attempt instead (B1-D09).
       new AbortController().signal,
+      knownAds,
     )
   } catch (error) {
     if (error instanceof SyncRunLostError) throw error

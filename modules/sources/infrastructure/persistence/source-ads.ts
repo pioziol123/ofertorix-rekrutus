@@ -48,6 +48,44 @@ export async function upsertObservedAd(ad: ObservedAd): Promise<{
   }
 }
 
+/**
+ * Marks a known ad of the source as observed now in the scope and
+ * available, keeping its URL, expiry and current revision: an ad seen
+ * without content. Returns the ad id, or null when the source has no such
+ * ad.
+ */
+export async function markKnownAdObserved(ad: {
+  source: string
+  externalId: string
+  scopeId: string
+}): Promise<string | null> {
+  const result = await db().query<{ id: string }>(
+    `UPDATE source_ads SET last_seen_at=now(),last_seen_scope_id=$3,availability='available'
+    WHERE source=$1 AND external_id=$2 RETURNING id`,
+    [ad.source, ad.externalId, ad.scopeId],
+  )
+  return result.rows[0]?.id ?? null
+}
+
+/**
+ * Every ad of the source with the `lastmod` text kept in its current
+ * content's `sourceRecord`, null when that holds none.
+ */
+export async function readKnownAdMarks(
+  source: string,
+): Promise<Map<string, string | null>> {
+  const result = await db().query<{
+    external_id: string
+    lastmod: string | null
+  }>(
+    `SELECT a.external_id, r.payload->'sourceRecord'->>'lastmod' AS lastmod
+    FROM source_ads a LEFT JOIN source_ad_revisions r ON r.id=a.current_revision_id
+    WHERE a.source=$1`,
+    [source],
+  )
+  return new Map(result.rows.map((row) => [row.external_id, row.lastmod]))
+}
+
 /** The stored content of a revision. */
 export async function readRevisionPayload(
   revisionId: string,

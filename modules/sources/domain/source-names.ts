@@ -1,6 +1,7 @@
 import { companySourceName, findCompanySource } from './company-sources.ts'
 import { jobspyCatalog } from './jobspy-catalog.ts'
 import { polishCatalog } from './polish-catalog.ts'
+import { remocateSource } from './remocate-source.ts'
 
 /**
  * What the application says about a catalogue source, from the one place
@@ -20,12 +21,18 @@ export type SourceDescription = {
 }
 
 /**
- * SOLID.Jobs and Himalayas, which have no catalogue of their own. SOLID.Jobs
- * ads carry no source name or assessment.
+ * SOLID.Jobs, Himalayas and remocate, which have no catalogue of their own.
+ * SOLID.Jobs ads carry no source name or assessment. remocate's ads carry
+ * both, its assessment reading the stored title, description and work mode
+ * as a company list's does (RM, the company list rules apply to it).
  */
 const ownSources: Record<string, SourceDescription> = {
   'solid-jobs': { name: 'SOLID.Jobs', assessment: null },
   himalayas: { name: 'Himalayas', assessment: 'source-record' },
+  [remocateSource.id]: {
+    name: remocateSource.name,
+    assessment: 'stored-content',
+  },
 }
 
 export function describeSource(source: string): SourceDescription {

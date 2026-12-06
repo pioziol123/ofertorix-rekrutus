@@ -5,6 +5,7 @@ import { createConnectorRegistry } from './connector-registry.ts'
 import { createHimalayasConnector } from './himalayas/connector.ts'
 import { createJobspyConnector } from './jobspy/connector.ts'
 import { createPolishConnector } from './polish/connector.ts'
+import { createRemocateConnector } from './remocate/connector.ts'
 import { createSolidJobsConnector } from './solid-jobs/connector.ts'
 
 /**
@@ -19,4 +20,5 @@ export const sourceConnectors = createConnectorRegistry([
   ...jobspySources.map((source) => createJobspyConnector(source)),
   ...polishSources.map((source) => createPolishConnector(source)),
   ...createCompanyListConnectors(),
+  createRemocateConnector(),
 ])
