@@ -156,9 +156,8 @@ export function builtAdPage(
 ): string {
   const { script: original, posting } = postingScript(base)
   if (changes === 'withoutPosting') return base.replace(original, '')
+  // A field given `undefined` is left out by the JSON text.
   const built = { ...posting, ...changes }
-  for (const [key, value] of Object.entries(changes))
-    if (value === undefined) delete built[key]
   return base.replace(
     original,
     `<script type="application/ld+json">${JSON.stringify(built)}</script>`,
