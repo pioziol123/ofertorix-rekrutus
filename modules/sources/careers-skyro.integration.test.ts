@@ -404,6 +404,8 @@ integration('the Skyro careers page on a real database', () => {
   it('CL-AC10: the page answered "not found" fails the sync, saying the list was not found, and the ads stay available', async () => {
     site.answer = () => pageWith([a, b])
     await syncList()
+    // ASSUMPTION(oferty-pracy-amk.27/ASM-1): the careers page answered the
+    // site's recorded 404 page of another address.
     site.answer = recordedNotFound
     const run = await syncList()
     expect(run.status).toBe('failed')

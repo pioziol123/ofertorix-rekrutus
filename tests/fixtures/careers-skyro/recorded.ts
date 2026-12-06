@@ -44,7 +44,11 @@ export const recordedPageHtml = (): string =>
 /** The recorded careers page answered as recorded (HTTP 200). */
 export const recordedPage = (): Response => html(recordedPageHtml())
 
-/** Skyro's recorded answer to an address it does not have (HTTP 404). */
+/**
+ * Skyro's recorded answer to an address it does not have (HTTP 404). The
+ * careers page itself was never seen missing; a test answering it with this
+ * page builds that answer (ASSUMPTION(oferty-pracy-amk.27/ASM-1)).
+ */
 export const recordedNotFound = (): Response =>
   html(
     (JSON.parse(file('other-pages.json')) as { notFound: string }).notFound,

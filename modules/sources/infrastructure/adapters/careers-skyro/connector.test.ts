@@ -361,6 +361,8 @@ describe('Skyro completeness', () => {
   })
 
   it('CL-AC10: the page answered "not found" is the missing list', async () => {
+    // ASSUMPTION(oferty-pracy-amk.27/ASM-1): the careers page answered the
+    // site's recorded 404 page of another address.
     await expect(sync(recordedNotFound)).rejects.toThrow(
       new ConnectorError(skyroNotFound),
     )
