@@ -331,7 +331,11 @@ integration('the remocate source on a real database', () => {
     expect(run.markedUnavailable).toBe(1)
   })
 
-  it('a date changed with the content unchanged gives no new version, and the ad is read again by the next sync (ASSUMPTION(oferty-pracy-amk.23/ASM-3))', async () => {
+  it.todo(
+    'an ad whose date alone changed is read once, and the next sync keeps it with no page read (FOLLOW-UP(oferty-pracy-amk.23/DEV-1))',
+  )
+
+  it('a date changed with the content unchanged gives no new version, and the ad is read again by the next sync, the interim behaviour (FOLLOW-UP(oferty-pracy-amk.23/DEV-1))', async () => {
     const [a] = qaSlugs as [string]
     answers = onlyQa([a])
     await sync()

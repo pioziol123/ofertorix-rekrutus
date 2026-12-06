@@ -379,7 +379,11 @@ describe('the change rule (RM-R05)', () => {
     })
   })
 
-  it('a date changed with the content unchanged reads the ad again in each sync while its version keeps the earlier date (ASSUMPTION(oferty-pracy-amk.23/ASM-3))', async () => {
+  it.todo(
+    'an ad whose date alone changed is read once: the next sync hands it over as seen without content (FOLLOW-UP(oferty-pracy-amk.23/DEV-1))',
+  )
+
+  it('a date changed with the content unchanged reads the ad again in each sync while its version keeps the earlier date, the interim behaviour (FOLLOW-UP(oferty-pracy-amk.23/DEV-1))', async () => {
     const [ad] = qaSlugs as [string]
     // The version stored before keeps the earlier date (RV-R02).
     const known = new Map([[ad, '2026-01-01T00:00:00.000Z']])

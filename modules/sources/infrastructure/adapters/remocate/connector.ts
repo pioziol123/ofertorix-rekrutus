@@ -240,9 +240,10 @@ function changeOf(
   if (kept === undefined || kept === null) return 'new'
   const lastmod = lastmods.get(slug)
   if (lastmod === undefined || lastmod === null) return 'notInSitemap'
-  // ASSUMPTION(oferty-pracy-amk.23/ASM-3): the kept date is the one stored
+  // FOLLOW-UP(oferty-pracy-amk.23/DEV-1): the kept date is the one stored
   // with the ad's current version; a read whose content equals that version
-  // keeps it with its date (RV-R02), so such an ad reads as changed again.
+  // keeps it with its date (RV-R02), so an ad whose date alone changed reads
+  // as changed again in every later sync, not once (RM-R05).
   return lastmod === kept ? 'unchanged' : 'changed'
 }
 
