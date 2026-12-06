@@ -175,6 +175,10 @@ export function createRemocateConnector(
           )
             throw new AdReadFailedError('remocate ad page without its title')
           read++
+          // FOLLOW-UP(oferty-pracy-amk.23/DEV-1): an ad absent from the
+          // sitemap is stored without a date; when its content does not
+          // change, later versions are not created (RV-R02) and the null date
+          // stays, so the ad reads as new in every later sync (RM-R05).
           return translateRemocateAd(slug, posting, lastmods.get(slug) ?? null)
         },
         tally,
@@ -237,6 +241,9 @@ function changeOf(
   knownAds: KnownAds,
 ): Change {
   const kept = knownAds.marks.get(slug)
+  // FOLLOW-UP(oferty-pracy-amk.23/DEV-1): a known ad kept without a date
+  // (read while absent from the sitemap) counts as new, and is read again in
+  // every sync while its content does not change.
   if (kept === undefined || kept === null) return 'new'
   const lastmod = lastmods.get(slug)
   if (lastmod === undefined || lastmod === null) return 'notInSitemap'
@@ -254,6 +261,10 @@ function withEmptyCategories(
   diagnostics: Record<string, unknown>,
 ): ConnectorResult {
   const all = { ...result.diagnostics, ...diagnostics }
+  // ASSUMPTION(oferty-pracy-amk.1/ASM-3): an empty category, as a filtered
+  // list's empty answer, makes the fetch incomplete; when every category is
+  // empty nothing is seen, and the module's status rule records the run as
+  // failed with this reason. Either way no ad changes availability.
   const reasons = [
     ...empty.map(
       (category) =>

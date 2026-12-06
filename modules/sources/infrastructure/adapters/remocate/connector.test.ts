@@ -402,6 +402,32 @@ describe('the change rule (RM-R05)', () => {
       expect(seen).toEqual([])
     }
   })
+
+  it.todo(
+    'an ad first read while absent from the sitemap, then listed with a date, is read once: the next sync hands it over as seen without content (FOLLOW-UP(oferty-pracy-amk.23/DEV-1))',
+  )
+
+  it('an ad first read while absent from the sitemap, then listed with a date, counts as new and is read in each sync, the interim behaviour (FOLLOW-UP(oferty-pracy-amk.23/DEV-1))', async () => {
+    const [ad] = qaSlugs as [string]
+    const answers = recorded({
+      categories: {
+        // ASSUMPTION(oferty-pracy-amk.23/ASM-1): development and manager answer
+        // remocate's recorded page listing no ad, so only QA's ads are read.
+        development: [recordedEmptyList()],
+        qa: [categoryPage([ad], 'qa-5')],
+        manager: [recordedEmptyList()],
+      },
+    })
+    // The version stored when the ad was read while absent from the
+    // sitemap keeps no date (RV-R02 keeps it when the content is equal).
+    const known = new Map<string, string | null>([[ad, null]])
+    for (let i = 0; i < 2; i++) {
+      const { requests, seen, result } = await sync(answers, known)
+      expect(requests).toContain(adUrl(ad))
+      expect(seen).toEqual([])
+      expect(result.diagnostics).toMatchObject({ new: 1, unchanged: 0 })
+    }
+  })
 })
 
 describe('the stored content of a remocate ad (RM-R02)', () => {

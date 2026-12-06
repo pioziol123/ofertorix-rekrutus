@@ -358,6 +358,33 @@ integration('the remocate source on a real database', () => {
     expect(kept.rows[0]!.lastmod).toBe(marks[a])
   })
 
+  it.todo(
+    'an ad first read while absent from the sitemap, then listed with a date, is read once, and the next sync keeps it with no page read (FOLLOW-UP(oferty-pracy-amk.23/DEV-1))',
+  )
+
+  it('an ad first read while absent from the sitemap, then listed with a date, is read in each later sync and keeps one version without a date, the interim behaviour (FOLLOW-UP(oferty-pracy-amk.23/DEV-1))', async () => {
+    const [a] = qaSlugs as [string]
+    // ASSUMPTION(oferty-pracy-amk.23/ASM-1): the recorded sitemap without A's
+    // entry, then as recorded.
+    answers = onlyQa([a], { sitemap: builtSitemap({ [a]: null }) })
+    await sync()
+    answers = onlyQa([a])
+    for (let i = 0; i < 2; i++) {
+      requests = []
+      const run = await sync()
+      expect(run.status).toBe('complete')
+      expect(adRequests()).toEqual([adUrl(a)])
+      expect(run.diagnostics).toMatchObject({ new: 1 })
+      expect(await versions(a)).toBe(1)
+    }
+    const kept = await pool.query<{ lastmod: string | null }>(
+      `SELECT r.payload->'sourceRecord'->>'lastmod' AS lastmod FROM source_ads s
+       JOIN source_ad_revisions r ON r.id=s.current_revision_id WHERE s.source=$1 AND s.external_id=$2`,
+      [source, a],
+    )
+    expect(kept.rows[0]!.lastmod).toBeNull()
+  })
+
   it('RM-AC05: a failed read of a new ad page ends the sync incomplete, stores the others, does not store that ad and marks nothing unavailable', async () => {
     const [a, b, c] = qaSlugs as [string, string, string]
     answers = onlyQa([a, b])
