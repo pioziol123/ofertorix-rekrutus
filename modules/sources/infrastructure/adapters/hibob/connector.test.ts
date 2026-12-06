@@ -219,6 +219,8 @@ describe('HiBob ad content (HB-AC02)', () => {
       source: 'Tangem · HiBob',
       url: 'https://join-tangem.careers.hibob.com/jobs/3d9b428f-cb49-49ae-aa10-08116df134b0',
       locations: ['Remote', 'Switzerland'],
+      // ASSUMPTION(oferty-pracy-amk.19/ASM-2): the mode is read from
+      // workspaceTypeId.
       mode: 'remote',
       hours: 'Permanent',
       seniority: null,
@@ -274,6 +276,8 @@ describe('HiBob ad content (HB-AC02)', () => {
       '',
     ])
     const { ads } = await sync(tangem, [apj, recordedAd('4dfb9969')])
+    // ASSUMPTION(oferty-pracy-amk.19/ASM-3): HiBob's label of the
+    // description is its heading.
     expect(ads[0]!.content.description).toBe(
       `Customer Experience Specialist, APJ\n${String(apj.description).trim()}`,
     )
@@ -318,7 +322,7 @@ describe('HiBob ad content (HB-AC02)', () => {
     }
   })
 
-  it('keeps the experience level, the expiry date and the salary unknown when HiBob gives none', async () => {
+  it('keeps the experience level, the expiry date and the salary unknown when HiBob gives none, and leaves out the fifth titled part', async () => {
     const lead = recordedAd('57a4a7da')
     expect(lead).toMatchObject({
       payTransparencyMinSalary: null,
@@ -327,8 +331,15 @@ describe('HiBob ad content (HB-AC02)', () => {
     expect(lead.payTransparencySalaryAdditionalInfo).toContain(
       'Competitive salary',
     )
+    expect(lead.sectionLabels).toMatchObject({
+      payTransparencySalary: 'What we offer',
+    })
     const ad = await readAd(lead)
     expect(ad).toMatchObject({ seniority: null, validTo: null, salaries: [] })
+    // ASSUMPTION(oferty-pracy-amk.19/ASM-6): the fifth titled part HiBob
+    // gives in payTransparencySalaryAdditionalInfo is left out.
+    expect(ad.description).not.toContain('What we offer')
+    expect(ad.description).not.toContain('Remote work from any location')
     expect(ad.description).not.toContain('Competitive salary')
   })
 
@@ -403,13 +414,17 @@ describe('HiBob ad content (HB-AC02)', () => {
   })
 
   it('CL-AC07: assesses an ad whose text limits remote work to the United States as excluded', async () => {
-    // The remote ad whose text says nothing of working from anywhere.
+    // A remote ad whose stored description says nothing of working from
+    // anywhere: its "Remote work from any location" stands in the fifth
+    // titled part, which is left out (ASSUMPTION(oferty-pracy-amk.19/ASM-6)).
     const lead = recordedAd('57a4a7da')
     // ASSUMPTION(oferty-pracy-amk.19/ASM-1): an ad built from a recorded one.
     const usOnly = builtAd(lead, {
       description: `<p>This is a remote role. Location: US Only.</p>${String(lead.description)}`,
     })
     const ad = await readAd(usOnly)
+    // ASSUMPTION(oferty-pracy-amk.19/ASM-2): the mode is read from
+    // workspaceTypeId.
     expect(ad.mode).toBe('remote')
     expect(ad.description).toContain('Location: US Only')
     expect(ad.remoteEligibility?.status).toBe('excluded')

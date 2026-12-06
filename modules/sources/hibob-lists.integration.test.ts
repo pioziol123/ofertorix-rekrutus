@@ -300,6 +300,8 @@ integration('company lists on HiBob on a real database', () => {
       company: 'Tangem',
       url: 'https://join-tangem.careers.hibob.com/jobs/3d9b428f-cb49-49ae-aa10-08116df134b0',
       locations: ['Remote', 'Switzerland'],
+      // ASSUMPTION(oferty-pracy-amk.19/ASM-2): the mode is read from
+      // workspaceTypeId.
       mode: 'remote',
       hours: 'Permanent',
       seniority: null,
@@ -319,6 +321,8 @@ integration('company lists on HiBob on a real database', () => {
     ])
       expect(description).toContain(part)
     expect(byId('f6cc0a9c')).toMatchObject({
+      // ASSUMPTION(oferty-pracy-amk.19/ASM-2): the mode is read from
+      // workspaceTypeId.
       mode: 'office',
       hours: 'Contractor',
     })
@@ -339,10 +343,16 @@ integration('company lists on HiBob on a real database', () => {
       ad.id.startsWith('7b30ec3f'),
     )!
     // ASSUMPTION(oferty-pracy-amk.19/ASM-1): an ad built from a recorded one.
-    const none = builtAd(c, { workspaceTypeId: undefined })
+    const none = builtAd(b, { workspaceTypeId: undefined })
+    expect(none.id).not.toBe(hybrid.id)
     hibob.companies[own] = [hybrid, none]
-    await syncList('hibob-careers')
+    const run = await syncList('hibob-careers')
+    expect(run.status).toBe('complete')
+    expect(Object.keys(await availability('hibob-careers')).sort()).toEqual(
+      [hybrid.id, none.id].sort(),
+    )
     const ads = await adsOf('HiBob · HiBob')
+    expect(ads).toHaveLength(2)
     const byId = (id: string) => ads.find((ad) => ad.url?.endsWith(id))!
     expect(byId(none.id).mode).toBeNull()
     expect(byId(hybrid.id).mode).toBeNull()

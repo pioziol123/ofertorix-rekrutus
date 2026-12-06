@@ -57,6 +57,10 @@ function moment(value: unknown): string | null {
  * the design names when HiBob gives no label of its own; the description
  * itself has none of the design's.
  */
+// ASSUMPTION(oferty-pracy-amk.19/ASM-6): the fifth titled part HiBob gives
+// in `payTransparencySalaryAdditionalInfo`, labelled in
+// `sectionLabels.payTransparencySalary`, is not a part of the description:
+// the design keeps the pay transparency fields only in the original record.
 const sections = [
   { key: 'description', heading: null },
   { key: 'responsibilities', heading: 'Responsibilities' },
@@ -116,7 +120,8 @@ const periods: Record<string, string> = { Annual: 'Year' }
  * One salary given by the employer when HiBob gives a numeric minimum or
  * maximum in its pay transparency fields; a range with the minimum above
  * the maximum is left out, and a currency or period without an amount is
- * no salary. The text of `payTransparencySalaryAdditionalInfo` is not read.
+ * no salary. The text of `payTransparencySalaryAdditionalInfo` is not read
+ * (ASSUMPTION(oferty-pracy-amk.19/ASM-6)).
  */
 function salaries(a: Record<string, unknown>): Record<string, unknown>[] {
   // ASSUMPTION(oferty-pracy-amk.19/ASM-5): HiBob was seen giving a salary,
