@@ -184,6 +184,12 @@ integration('requesting syncs from the panel (T3)', () => {
         expect(parameters, run.source).toMatchObject({
           service: run.source.split('-')[0],
         })
+      else if (run.source === 'remocate')
+        // remocate reads its three categories whatever the scope (RM-R03).
+        expect(parameters).toEqual({
+          categories: ['development', 'qa', 'manager'],
+          adapterVersion: 1,
+        })
       else if ((polishSources as readonly string[]).includes(run.source))
         expect(query, run.source).toMatchObject({
           source: run.source,

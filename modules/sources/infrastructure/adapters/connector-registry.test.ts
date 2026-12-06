@@ -65,13 +65,14 @@ describe('connector registry', () => {
 })
 
 describe('application connector registry', () => {
-  it('holds exactly SOLID.Jobs, Himalayas, the JobSpy and Polish portals and the company lists', () => {
+  it('holds exactly SOLID.Jobs, Himalayas, the JobSpy and Polish portals, the company lists and remocate', () => {
     expect(sourceConnectors.names()).toEqual([
       'solid-jobs',
       'himalayas',
       ...jobspySources,
       ...polishSources,
       ...companySources.map(companySourceId),
+      'remocate',
     ])
   })
 

@@ -16,10 +16,17 @@ import { createPolishConnector } from './polish/connector.ts'
 import { createSolidJobsConnector } from './solid-jobs/connector.ts'
 import { sourceConnectors } from './source-connectors.ts'
 
-/** The sources before the company lists; their tests cover the lists. */
+/**
+ * The sources before the company lists and remocate; their own tests cover
+ * those.
+ */
 const connectors: SourceConnector[] = sourceConnectors
   .names()
-  .filter((name) => !companySources.some((e) => companySourceId(e) === name))
+  .filter(
+    (name) =>
+      name !== 'remocate' &&
+      !companySources.some((e) => companySourceId(e) === name),
+  )
   .map((name) => sourceConnectors.get(name))
 
 afterEach(() => vi.unstubAllEnvs())
