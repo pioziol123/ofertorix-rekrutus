@@ -307,6 +307,8 @@ describe('the change rule (RM-R05)', () => {
         // without one ad's entry.
         sitemap: builtSitemap({ [unlisted]: null }),
         categories: {
+          // ASSUMPTION(oferty-pracy-amk.23/ASM-1): development and manager answer
+          // remocate's recorded page listing no ad, so only QA's ads are read.
           development: [recordedEmptyList()],
           qa: [qa5],
           manager: [recordedEmptyList()],
@@ -365,6 +367,8 @@ describe('the change rule (RM-R05)', () => {
     const known = new Map([[ad, '2026-01-01T00:00:00.000Z']])
     const answers = recorded({
       categories: {
+        // ASSUMPTION(oferty-pracy-amk.23/ASM-1): development and manager answer
+        // remocate's recorded page listing no ad, so only QA's ads are read.
         development: [recordedEmptyList()],
         qa: [categoryPage([ad], 'qa-5')],
         manager: [recordedEmptyList()],
@@ -436,6 +440,8 @@ describe('the stored content of a remocate ad (RM-R02)', () => {
     const [ad] = qaSlugs as [string]
     const answers = recorded({
       categories: {
+        // ASSUMPTION(oferty-pracy-amk.23/ASM-1): development and manager answer
+        // remocate's recorded page listing no ad, so only QA's ads are read.
         development: [recordedEmptyList()],
         qa: [categoryPage([ad], 'qa-5')],
         manager: [recordedEmptyList()],
@@ -480,6 +486,8 @@ describe('the stored content of a remocate ad (RM-R02)', () => {
     const posting = postingOf(ads[exness]!)
     const answers = recorded({
       categories: {
+        // ASSUMPTION(oferty-pracy-amk.23/ASM-1): development and manager answer
+        // remocate's recorded page listing no ad, so only QA's ads are read.
         development: [recordedEmptyList()],
         qa: [categoryPage([exness], 'qa-5')],
         manager: [recordedEmptyList()],
@@ -507,6 +515,8 @@ describe('remocate failures', () => {
       second,
       answers: recorded({
         categories: {
+          // ASSUMPTION(oferty-pracy-amk.23/ASM-1): development and manager answer
+          // remocate's recorded page listing no ad, so only QA's ads are read.
           development: [recordedEmptyList()],
           qa: [categoryPage([first, second], 'qa-5')],
           manager: [recordedEmptyList()],
@@ -554,6 +564,8 @@ describe('remocate failures', () => {
     const { stored, result } = await sync(
       recorded({
         categories: {
+          // ASSUMPTION(oferty-pracy-amk.23/ASM-1): development and manager answer
+          // remocate's recorded page listing no ad, so only QA's ads are read.
           development: [recordedEmptyList()],
           // ASSUMPTION(oferty-pracy-amk.23/ASM-1): a recorded ad listed twice.
           qa: [categoryPage([a, b, c, d, a], 'qa-5')],
@@ -626,6 +638,8 @@ describe('remocate failures', () => {
   it('RM-R06: a sitemap answered with another status than 200, or that is not a sitemap, fails the sync before any category is read', async () => {
     for (const [sitemap, message] of [
       [recordedNotFound, 'remocate sitemap HTTP 404'],
+      // ASSUMPTION(oferty-pracy-amk.23/ASM-1): remocate answered no sitemap
+      // other than its list; an HTML page and an RSS root stand for one.
       [recordedEmptyList(), 'remocate page has an unexpected shape'],
       [
         '<?xml version="1.0"?><rss></rss>',
@@ -671,7 +685,9 @@ describe('remocate failures', () => {
       [recordedNotFound, 'remocate HTTP 404'],
       [() => new Response('', { status: 403 }), 'remocate HTTP 403'],
       [
-        builtAdPage(ads[exness]!, { title: 'x' }),
+        // A recorded ad page answered to a category page: a 200 page
+        // without the list.
+        ads[exness]!,
         'remocate page has an unexpected shape',
       ],
     ] as const) {
@@ -814,6 +830,8 @@ describe('remocate request limits (CL-AC11)', () => {
     const service = remocateService(
       recorded({
         categories: {
+          // ASSUMPTION(oferty-pracy-amk.23/ASM-1): development and manager answer
+          // remocate's recorded page listing no ad, so only QA's ads are read.
           development: [recordedEmptyList()],
           qa: [categoryPage([first, second], 'qa-5')],
           manager: [recordedEmptyList()],
