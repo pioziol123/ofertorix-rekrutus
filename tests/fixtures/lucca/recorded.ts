@@ -73,16 +73,23 @@ export const idOf = (item: string): string =>
 export const titleOf = (item: string): string =>
   /card-link"\s+href="[^"]*">\s*([\s\S]*?)\s*<\/a>/
     .exec(item)![1]!
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex: string) =>
+      String.fromCodePoint(Number.parseInt(hex, 16)),
+    )
     .replaceAll('&amp;', '&')
 
 /**
  * A list page holding the given entries: the recorded page of Tremau with
- * its entries replaced. With recorded entries only, it is the recorded page
- * trimmed to them; with none, or with an entry built from a recorded one,
- * it is a built page (ASSUMPTION(oferty-pracy-amk.20/ASM-1)).
+ * its entries replaced (or of `company`). With recorded entries of that
+ * company only, it is the recorded page trimmed to them; with none, or with
+ * an entry built from a recorded one, it is a built page
+ * (ASSUMPTION(oferty-pracy-amk.20/ASM-1)).
  */
-export function listPage(items: readonly string[]): string {
-  const page = recordedCompany('tremau').list
+export function listPage(
+  items: readonly string[],
+  company: RecordedCompany = 'tremau',
+): string {
+  const page = recordedCompany(company).list
   const start = page.indexOf('<li class="jobBoard-offers-item')
   const end = page.lastIndexOf('</li>') + '</li>'.length
   return `${page.slice(0, start)}${items.join('')}${page.slice(end)}`
@@ -214,3 +221,14 @@ export function luccaService(companies: Record<string, CompanyAnswer>) {
   }
   return { fetch: fetch as typeof globalThis.fetch, requests }
 }
+
+/**
+ * Recorded list entries with their links moved to another company's path,
+ * for a company the tests add without recorded pages of its own
+ * (ASSUMPTION(oferty-pracy-amk.20/ASM-1)).
+ */
+export const onCompany = (
+  items: readonly string[],
+  company: string,
+): string[] =>
+  items.map((item) => item.replace(/href="\/[^/"]+\//, `href="/${company}/`))
