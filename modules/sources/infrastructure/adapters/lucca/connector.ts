@@ -53,8 +53,8 @@ export function luccaListUrl(company: string): URL {
  * (CL-R08); any other failure of a read (repeated network errors or
  * timeouts, a body over the limit, a `Retry-After` beyond the helper's
  * limit) ends the fetch with a connector error, as the shared separate read
- * does. A list page answered with HTTP 404 is a missing list (CL-R10); a
- * list without entries is the empty list (CL-R09), and a 200 page without
+ * does (ASSUMPTION(oferty-pracy-amk.17/ASM-2)). A list page answered with
+ * HTTP 404 is a missing list (CL-R10); a list without entries is the empty list (CL-R09), and a 200 page without
  * the list is an unexpected shape. Redirects are not followed. The request
  * limits are those of every company list (CL-R11).
  */
@@ -100,6 +100,12 @@ export function createLuccaConnector(
         async (ad, signal) => {
           if (typeof ad.url !== 'string')
             throw new AdReadFailedError('Lucca ad without a link')
+          // ASSUMPTION(oferty-pracy-amk.17/ASM-2): only an answer other than
+          // 200 and a page without the ad's title are failed reads that skip
+          // the ad; the HTTP helper's own errors (no answer after the
+          // retries, a body over 20 MB, a `Retry-After` beyond its limit)
+          // end the fetch (CL-R11), as the shared split of
+          // `readAdsOneByOne` does.
           const read = await get(new URL(ad.url), signal)
           if (read.status !== 200)
             throw new AdReadFailedError(`Lucca ad HTTP ${read.status}`)

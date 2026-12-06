@@ -744,7 +744,7 @@ describe('Lucca failures (CL-AC11)', () => {
     return { fetched, onBatch, requests }
   }
 
-  it('ends the fetch when the page of an ad gets no answer on any attempt, as the shared separate read does', async () => {
+  it('ends the fetch when the page of an ad gets no answer on any attempt, as the shared separate read does (ASSUMPTION(oferty-pracy-amk.17/ASM-2))', async () => {
     const { fetched, onBatch, requests } = await syncWithRead(() =>
       Promise.reject(new DOMException('aborted', 'AbortError')),
     )
@@ -755,7 +755,7 @@ describe('Lucca failures (CL-AC11)', () => {
     expect(onBatch).not.toHaveBeenCalled()
   })
 
-  it('ends the fetch when the page of an ad is larger than 20 MB, or deferred beyond the retry limit', async () => {
+  it('ends the fetch when the page of an ad is larger than 20 MB, or deferred beyond the retry limit (ASSUMPTION(oferty-pracy-amk.17/ASM-2))', async () => {
     const large = await syncWithRead(async () => {
       const chunk = new Uint8Array(1024 * 1024).fill(32)
       let sent = 0
