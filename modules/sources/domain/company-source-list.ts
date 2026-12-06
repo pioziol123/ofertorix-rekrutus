@@ -171,10 +171,7 @@ const zohorecruit = (
   enabled: true,
 })
 
-const hibob = (
-  company: string,
-  companyName: string,
-): HiBobCompanySource => ({
+const hibob = (company: string, companyName: string): HiBobCompanySource => ({
   service: 'hibob',
   company,
   companyName,

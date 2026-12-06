@@ -376,12 +376,7 @@
       "isDynamic": false,
       "toggles": [],
       "companyFeaturesOperator": null,
-      "operators": [
-        "text_equals",
-        "text_not_equals",
-        "exists",
-        "not_exists"
-      ],
+      "operators": ["text_equals", "text_not_equals", "exists", "not_exists"],
       "isFilterable": true,
       "isContinuous": null,
       "companyFeatures": [],
@@ -435,12 +430,7 @@
       "isDynamic": false,
       "toggles": [],
       "companyFeaturesOperator": null,
-      "operators": [
-        "text_equals",
-        "text_not_equals",
-        "exists",
-        "not_exists"
-      ],
+      "operators": ["text_equals", "text_not_equals", "exists", "not_exists"],
       "isFilterable": true,
       "isContinuous": null,
       "companyFeatures": [],
