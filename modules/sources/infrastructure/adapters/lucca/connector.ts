@@ -54,9 +54,10 @@ export function luccaListUrl(company: string): URL {
  * timeouts, a body over the limit, a `Retry-After` beyond the helper's
  * limit) ends the fetch with a connector error, as the shared separate read
  * does (ASSUMPTION(oferty-pracy-amk.17/ASM-2)). A list page answered with
- * HTTP 404 is a missing list (CL-R10); a list without entries is the empty list (CL-R09), and a 200 page without
- * the list is an unexpected shape. Redirects are not followed. The request
- * limits are those of every company list (CL-R11).
+ * HTTP 404 is a missing list (CL-R10); a list without entries is the empty
+ * list (CL-R09), and a 200 page without the list is an unexpected shape.
+ * Redirects are not followed. The request limits are those of every company
+ * list (CL-R11).
  */
 export function createLuccaConnector(
   entry: LuccaCompanySource,
