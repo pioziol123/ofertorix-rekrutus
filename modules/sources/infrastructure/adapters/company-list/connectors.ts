@@ -6,6 +6,7 @@ import { createAshbyConnector } from '../ashby/connector.ts'
 import { createBambooHrConnector } from '../bamboohr/connector.ts'
 import { createBreezyHrConnector } from '../breezyhr/connector.ts'
 import { createBendingSpoonsCareersConnector } from '../careers-bending-spoons/connector.ts'
+import { createJetBiCareersConnector } from '../careers-jet-bi/connector.ts'
 import { createSkyroCareersConnector } from '../careers-skyro/connector.ts'
 import { createComeetConnector } from '../comeet/connector.ts'
 import type { SourceConnector } from '../connector.ts'
@@ -80,12 +81,14 @@ export function createCompanyListConnectors(
       case 'lucca':
         return createLuccaConnector(entry, transport)
       case 'careers':
-        // A careers page has a connector made for it alone (CS, CB).
+        // A careers page has a connector made for it alone (CS, CB, CJ).
         switch (entry.company) {
           case 'skyro':
             return createSkyroCareersConnector(entry, transport)
           case 'bending-spoons':
             return createBendingSpoonsCareersConnector(entry, transport)
+          case 'jet-bi':
+            return createJetBiCareersConnector(entry, transport)
         }
     }
   })

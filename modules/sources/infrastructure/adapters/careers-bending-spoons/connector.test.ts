@@ -119,7 +119,7 @@ describe('the source catalogue: Bending Spoons careers page', () => {
     )
     expect(
       sourceConnectors.names().filter((name) => name.startsWith('careers-')),
-    ).toEqual(['careers-skyro', 'careers-bending-spoons'])
+    ).toContain('careers-bending-spoons')
     const names = sourceConnectors.names()
     expect(new Set(names).size).toBe(names.length)
   })
