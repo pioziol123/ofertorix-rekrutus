@@ -9,6 +9,7 @@ import { createComeetConnector } from '../comeet/connector.ts'
 import type { SourceConnector } from '../connector.ts'
 import { createGemConnector } from '../gem/connector.ts'
 import { createGreenhouseConnector } from '../greenhouse/connector.ts'
+import { createHiBobConnector } from '../hibob/connector.ts'
 import { createJazzHrConnector } from '../jazzhr/connector.ts'
 import { createLeverConnector } from '../lever/connector.ts'
 import { createNodiConnector } from '../nodi/connector.ts'
@@ -71,6 +72,8 @@ export function createCompanyListConnectors(
         return createZohoRecruitConnector(entry, transport)
       case 'nodi':
         return createNodiConnector(entry, transport)
+      case 'hibob':
+        return createHiBobConnector(entry, transport)
     }
   })
 }

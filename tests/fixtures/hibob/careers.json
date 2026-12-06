@@ -1,0 +1,613 @@
+{
+  "filterGroups": {
+    "departments": [
+      {
+        "serverId": "Customer Success",
+        "value": "Customer Success"
+      },
+      {
+        "serverId": "265900860",
+        "value": "Finance & Operations"
+      },
+      {
+        "serverId": "262400883",
+        "value": "GTM"
+      },
+      {
+        "serverId": "265900861",
+        "value": "P&C"
+      },
+      {
+        "serverId": "265900851",
+        "value": "Tech"
+      }
+    ],
+    "sites": [
+      {
+        "serverId": "1363758",
+        "value": "Australia"
+      },
+      {
+        "serverId": "476",
+        "value": "IL"
+      },
+      {
+        "serverId": "780549",
+        "value": "Netherlands"
+      },
+      {
+        "serverId": "2407878",
+        "value": "Portugal"
+      },
+      {
+        "serverId": "63",
+        "value": "UK"
+      },
+      {
+        "serverId": "38344",
+        "value": "US"
+      },
+      {
+        "serverId": "1930531",
+        "value": "Germany"
+      },
+      {
+        "serverId": "2506568",
+        "value": "Spain"
+      },
+      {
+        "serverId": "2125022",
+        "value": "Croatia"
+      }
+    ],
+    "jobTypes": [
+      {
+        "serverId": "Permanent",
+        "value": "Permanent"
+      },
+      {
+        "serverId": "Student",
+        "value": "Student"
+      },
+      {
+        "serverId": "Temporary",
+        "value": "Temporary"
+      }
+    ],
+    "workspaceTypes": [
+      {
+        "serverId": "hybrid",
+        "value": "Hybrid"
+      },
+      {
+        "serverId": "remote",
+        "value": "Remote"
+      }
+    ],
+    "cities": [
+      {
+        "serverId": "London",
+        "value": "London"
+      },
+      {
+        "serverId": "Tel Aviv",
+        "value": "Tel Aviv"
+      },
+      {
+        "serverId": "Berlin",
+        "value": "Berlin"
+      },
+      {
+        "serverId": "Sydney",
+        "value": "Sydney"
+      },
+      {
+        "serverId": "New York",
+        "value": "New York"
+      },
+      {
+        "serverId": "Amsterdam",
+        "value": "Amsterdam"
+      },
+      {
+        "serverId": "Zagreb",
+        "value": "Zagreb"
+      }
+    ],
+    "regions": [
+      {
+        "serverId": "Berlin",
+        "value": "Berlin"
+      },
+      {
+        "serverId": "NSW",
+        "value": "NSW"
+      },
+      {
+        "serverId": "NY",
+        "value": "NY"
+      },
+      {
+        "serverId": "Grad Zagreb",
+        "value": "Grad Zagreb"
+      }
+    ],
+    "countries": [
+      {
+        "serverId": "United Kingdom",
+        "value": "United Kingdom"
+      },
+      {
+        "serverId": "Israel",
+        "value": "Israel"
+      },
+      {
+        "serverId": "Germany",
+        "value": "Germany"
+      },
+      {
+        "serverId": "Australia",
+        "value": "Australia"
+      },
+      {
+        "serverId": "United States",
+        "value": "United States"
+      },
+      {
+        "serverId": "Netherlands",
+        "value": "Netherlands"
+      },
+      {
+        "serverId": "Croatia",
+        "value": "Croatia"
+      }
+    ]
+  },
+  "jobAdDetails": [
+    {
+      "id": "1117e463-ff21-4b8d-a06f-2ccc8f3c9f54",
+      "title": "Customer Experience Specialist, APJ",
+      "departmentId": "Customer Success",
+      "department": "Customer Success",
+      "employmentTypeId": "Permanent",
+      "employmentType": "Permanent",
+      "siteId": 1363758,
+      "site": "Australia",
+      "country": "Australia",
+      "language": "en",
+      "description": "HiBob is a modern People Platform. We&#39;re a fast-scaling tech business with a global customer base, and a Customer Experience team that customers lean on whenever they need a hand getting the most from the product. APJ is a growing part of that story, and we&#39;re looking for the right people to grow it with us.<br /><br />Our customers count on clear, expert answers the moment they need a hand with HiBob. As a Customer Experience Specialist, you&#39;ll be the person who makes that happen. You&#39;ll get to know the inner workings of HiBob&#39;s features inside out, act as the technical go-to between our customers and our internal teams, and help people get unstuck quickly. <br /><br />From troubleshooting product questions to resolving the issues that land in your queue, you&#39;ll keep customers in the know and confident that they&#39;re in good hands. You&#39;ll do your best work alongside a close team that takes real ownership of outcomes and backs each other to get there.<br /><p><br /></p><strong>What you&#39;ll do</strong><br /><ul><li>Guide customers through their questions and product issues over email, phone, and interactive Zoom sessions</li><li>Run thorough troubleshooting and investigation on the issues customers raise</li><li>Escalate complex cases to the right teams and sites, keeping customers updated at every stage so they always know where things stand</li><li>Balance requests of different priorities across multiple queues and time zones</li><li>Spot and create Help Center content that supports both customers and your colleagues</li><li>Notice internal processes worth improving, and help get those changes moving</li><li>Hit your weekly and monthly KPIs while contributing to the team&#39;s shared goals</li></ul><p><br /></p><strong>What you&#39;ll bring</strong><br /><ul><li>At least 3 years in a customer-facing SaaS role (think customer support or technical support)</li><li>A knack for explaining complex ideas in a clear, fluent, professional way</li><li>Comfort working at pace and balancing competing priorities with a calm head</li><li>Availability Monday to Friday, 9am to 6pm</li></ul><strong>Lovely to have</strong><br /><ul><li>Experience working with global teams and customers, and a comfortable async working style</li><li>Experience with premium phone support</li><li>Familiarity with tools like Zendesk, Slack, and Asana</li><li>Experience in a CSM, customer onboarding, or account management role</li><li>Familiarity with the HR space, ideally including HRIS, compensation, benefits, or integrations</li><li>An AI-forward mindset, and comfort using AI tools to work smarter</li></ul>Requirements can be a useful guide, but they&#39;re rarely the whole story. If you don&#39;t have every skill or all the experience listed here, we&#39;d still love to hear from you. This could be the right fit for both of us.<br /><p><br /></p><strong>Life at HiBob</strong><br />We take care of our people. Here&#39;s what that looks like:<br /><ul><li>Pre-IPO equity options</li><li>20 days annual leave plus an extra day for your birthday</li><li>Quarterly balance days to fully switch off</li><li>Work-from-home setup allowance</li><li>Weekly in-office lunches</li><li>Headspace access for your mental wellbeing</li><li>Paid baby bonding leave for new parents</li><li>Work From Anywhere for up to two months a year</li></ul><br />",
+      "requirements": "",
+      "responsibilities": "",
+      "benefits": "",
+      "sectionLabels": {
+        "description": "Customer Experience Specialist, APJ"
+      },
+      "publishedAt": "2026-11-17T05:05:08.234994Z",
+      "workspaceTypeId": "hybrid",
+      "workspaceType": "Hybrid",
+      "payTransparencyMinSalary": null,
+      "payTransparencyMaxSalary": null,
+      "payTransparencySalaryCurrency": null,
+      "payTransparencySalaryPayPeriod": null,
+      "payTransparencySalaryAdditionalInfo": null,
+      "hideLocationInformation": null,
+      "postingLocations": [
+        {
+          "sourceType": "site",
+          "locationId": 1363758,
+          "name": "Australia",
+          "country": "Australia",
+          "region": "NSW",
+          "city": "Sydney",
+          "displayFormat": "name",
+          "displayValue": "Australia",
+          "showCity": true,
+          "showRegion": true
+        }
+      ]
+    },
+    {
+      "id": "4dfb9969-2561-437d-9d4e-91bbe4a9f41e",
+      "title": "Senior Technical Support Specialist (NYC)",
+      "departmentId": "Customer Success",
+      "department": "Customer Success",
+      "employmentTypeId": "Permanent",
+      "employmentType": "Permanent",
+      "siteId": 38344,
+      "site": "US",
+      "country": "United States",
+      "language": "en",
+      "description": "<strong>About Us</strong><br />HiBob helps modern, mid-size businesses transform the way they manage people, giving HR and managers all they need to connect, engage, develop, and retain top talent. Since 2015, we’ve achieved consecutive triple-digit year-over-year growth, all backed by our amazing team of Bobbers from across the globe, making us the choice HRIS of over 3500 midsize and multinational companies. Our HR platform is intuitive, data-driven, and built for how people work today: globally, remotely, and collaboratively. <br /><strong>Come and be you with us</strong><br />Being a Bobber is all about being you. We want you to bring all parts of yourself to work, giving you the freedom and confidence to be the best you and do your best work. If that’s bubbly, shy, precise, funny, bold, kind, honest, brilliant, or anything in between, we’re waiting with open arms. Come join us.<br /><br /><strong>What will you do?</strong><br /><strong>Our Customer Experience team is growing!</strong><br />As a Senior Technical Support Specialist, you will serve as a trusted technical expert for HiBob customers and internal teams. You will lead the investigation and resolution of complex product and service issues, provide clear and consultative guidance, and act as a liaison between customers and internal technical teams. You will manage sensitive and escalated situations with empathy, accountability, and a consistent customer experience.<br /><br />● Provide technical solutions and consultative guidance to customers through written channels and interactive Zoom meetings.<br />● Lead thorough troubleshooting and investigation of complex issues raised by customers, identifying root causes, appropriate workarounds, and next steps.<br />● Own communication throughout complex, escalated, or sensitive cases, coordinating with internal technical teams and keeping customers informed with clear, empathetic updates at every stage.<br />● Lead customer escalations, partner with Engineering and other technical teams, mentor teammates, and improve pod processes.<br />● Troubleshoot third-party integrations, including SSO, IAM, ATS, and payroll integrations.<br />● Troubleshoot and guide customers on the effective use of Bob&#39;s public APIs.<br />● For assigned Premium customers, act as a dedicated support point of contact and provide proactive, consultative support.<br />● Balance customer requests of different priorities across multiple queues and time zones while maintaining strong ownership, responsiveness, and quality.<br />● Identify and create Help Center content to better support customers and internal teams.<br />● Proactively identify internal team processes that can be updated and help in initiating them.<br />● Achieve weekly and monthly personal KPIs and actively contribute to team KPIs through cross-pod resolution, project impact, consultative engagements, and retention influence. <br /><br /><strong>**Note: We will only consider candidates located in the New York Metro Area who are willing to work in our NYC office at 3 days a week. We love collaborating and connecting with our team members in-person, and we hope you will too!**</strong><br /><br /><strong>Base salaries for this role range from $75,000 - $95,000 per year. </strong><br />As an HR company, HiBob seeks to create a best-in-class employee experience for all Bobbers. We take immense pride in the diversity of our team and in creating an environment that is fair and equitable for all. Ensuring pay equity across race, gender, and all other forms of diversity is pivotal to this mission.<br />When determining salary ranges for our roles, we look at external market data and the salaries of Bobbers holding the same or similar roles. Our pay bands are wide because great candidates come to us with a broad range of experience and skill sets. When making individual pay rate decisions, we take into account the candidates’ depth of experience, their qualifications relative to incumbent employees, and their location-among other factors.",
+      "requirements": "Requirements are often considered a measure of how equipped you are to do the job, but sometimes, they aren’t the only factor. If you don’t have nearly enough experience, or not all the skills, we’d still like to hear from you. This could be the perfect fit for you and us.<br /><br /><strong>We want to hear from you if you have:</strong><ul><li>5&#43; years of SaaS technical support experience, strong HR technology knowledge, andextensive experience resolving pod-specific challenges through proactive problem-solving.</li><li>Excellent English written and verbal communication skills - a must</li><li>Ability to communicate complex concepts in a fluent, clear and professional manner</li><li>Demonstrated ownership of customer escalations and sensitive situations, with the ability to communicate empathetically and effectively with both customers and internal technical teams.</li><li>Experience troubleshooting third-party integrations such as SSO, IAM, ATS, payroll, and public APIs - an advantage.</li><li>Experience delivering proactive, consultative support for strategic or Premium customers an advantage.</li><li>Advanced troubleshooting expertise within an assigned pod, including strong technical knowledge of the Core product and pod strategy.</li><li>Demonstrated ability to work in a fast-paced environment, with availability to work Monday to Friday, 9am to 6pm ET. Previous experience working with global teams and customers is an advantage.</li><li>Experience supporting Premium customers in a dedicated point-of-contact capacity, including proactive and consultative support - an advantage.</li><li>Experience using tools such as Zendesk, Slack, and Asana - an advantage.</li><li>Plus: Bilingual in Spanish, with the ability to support and engage customers in both English and Spanish.</li></ul>",
+      "responsibilities": null,
+      "benefits": "At HiBob, our people are at the heart of everything we do.<br /><br />We’re building a global village of ambitious, thoughtful, and talented Bobbers who want to do the best work of their careers. With a vibrant NYC office and remote teammates across the country, we’ve created an environment where people can be themselves, grow quickly, and make a real impact.<br /><br />Joining HiBob means working alongside exceptional people while being supported with <strong>competitive compensation, comprehensive benefits</strong>, and<strong> pre-IPO equity</strong>, including the perks below.<br /><br /><strong> Ownership &amp; Financial</strong><ul><li>Equity in a global, high-growth HR tech SaaS leader</li><li>401(k) with a 3% company match effective the month following your start date</li><li>$2,500 employee referral bonus </li></ul><strong> Health &amp; Wellbeing</strong><ul><li>Medical, dental, and vision coverage from day one</li><li>$1,920 annual wellness stipend to support your physical and mental wellbeing</li><li>Annual Headspace membership and expanded wellness benefits</li></ul><strong>Workplace Flexibility</strong><ul><li>Hybrid working model for Bobbers in the NY metro area</li><li>Temporary work from anywhere for up to 2 months per year (after 6 months)</li></ul><strong>Work-Life Balance</strong><ul><li>Generous paid time off and company holidays to rest, recharge, and enjoy</li><li>Bob Balance Days – 4 additional days within a calendar year - Enjoy a company-wide long weekend at the beginning of each quarter</li><li>Your birthday off — plus a special gift from us</li></ul><strong>Work From Home</strong><ul><li>Home office allowance to set up your ideal workspace</li></ul><strong>Community &amp; Culture</strong><ul><li>Two paid Social Impact days each year to give back to causes you care about</li><li>Frequent team and company social events, both in-person and virtual</li></ul><br />Join HiBob and be part of a dynamic, people-centric organization where your impact will shape the future of work. Apply now and unleash your potential in a supportive, inclusive environment that celebrates your uniqueness.",
+      "sectionLabels": {},
+      "publishedAt": "2026-09-30T18:16:35.938441Z",
+      "workspaceTypeId": "hybrid",
+      "workspaceType": "Hybrid",
+      "payTransparencyMinSalary": null,
+      "payTransparencyMaxSalary": null,
+      "payTransparencySalaryCurrency": null,
+      "payTransparencySalaryPayPeriod": null,
+      "payTransparencySalaryAdditionalInfo": null,
+      "hideLocationInformation": null,
+      "postingLocations": []
+    },
+    {
+      "id": "7b30ec3f-f032-46bd-b481-297ed161678c",
+      "title": "Customer Experience Engineer - NYC Hybrid",
+      "departmentId": "Customer Success",
+      "department": "Customer Success",
+      "employmentTypeId": "Permanent",
+      "employmentType": "Permanent",
+      "siteId": 38344,
+      "site": "US",
+      "country": "United States",
+      "language": "en",
+      "description": "HiBob is a global, high-growth HR tech leader transforming how modern organizations manage and engage their workforce. Through our flagship platform, Bob, we empower thousands of companies worldwide to streamline core HR, payroll, and people analytics in one intuitive, data-driven experience. Backed by a people-first culture and global teams, we’re building the future of work - one great employee experience at a time.<br /><br />As a Customer Experience Engineer (CXE), you will be the technical backbone of our customer experience - solving the toughest product and integration challenges while building the systems that stop them from happening again. Sitting at the intersection of Support, Product, and Engineering, you won&#39;t just close escalated tickets; you will dig into root causes, automate away manual friction, and elevate the technical bar across the entire CX team.<br /><br />What makes this role different:<br /><ul><li>Beyond reactive support: You own complex escalations end-to-end, using SQL, APIs, and logs to get to the real root cause—then partner with Product and R&amp;D to drive permanent fixes.</li><li>Builder mindset: You actively look for patterns behind recurring issues and build scripts, internal tools, and practical AI workflows to eliminate repetitive work.</li><li>Force multiplier: You share your deep expertise in Bob and its integrations to mentor CX Specialists and Seniors, helping frontline teams resolve issues faster and with more confidence.</li></ul><br />If you enjoy untangling tricky technical puzzles, thrive on turning one-off fixes into lasting improvements, and want your work to have a visible impact on both customers and internal teams, you&#39;ll fit right in.",
+      "requirements": "<strong>Technical Foundation</strong><br /><ul><li>B2B SaaS Support Experience: Strong hands-on background in technical support, support engineering, or a similar troubleshooting role (B2B SaaS preferred).</li><li>SQL &amp; Data Analysis: Practical SQL skills for investigating data, validating results, and interpreting queries.</li><li>APIs &amp; Integrations: Experience troubleshooting REST APIs, authentication, JSON, webhooks, and integrations using tools like Postman.</li><li>Logs &amp; Diagnostics: Proficiency investigating logs and using monitoring or debugging tools to isolate issues.</li></ul><br /><strong>Problem-Solving, Automation &amp; AI</strong><br /><ul><li>Structured Root-Cause Analysis: A methodical approach to debugging with the ability to investigate unfamiliar systems independently.</li><li>Automation &amp; Tooling: A track record of building practical scripts, tools, or automations that streamline technical workflows and reduce manual effort.</li><li>Prevention Mindset: You look beyond closing tickets—identifying what will stop an issue from recurring and taking ownership of driving that fix forward.</li><li>Practical AI Adoption: Hands-on experience using AI in recent work, with concrete examples of what you built, changed, or improved and the measurable impact it had.</li></ul><br /><strong>Collaboration &amp; Ownership<br /></strong><ul><li>Communication &amp; Follow-Through: Clear written and verbal communication, strong customer focus, and end-to-end ownership.</li><li>Cross-Functional Prioritization: Ability to juggle competing escalations while partnering effectively with Support, Customer Success, Product, and Engineering.</li></ul>",
+      "responsibilities": "<strong>Technical Escalations &amp; Investigation</strong><br /><ul><li>End-to-End Ownership: Own complex technical escalations from initial investigation through resolution and validation, keeping stakeholders informed on findings, next steps, and progress.</li><li>Deep Troubleshooting: Investigate issues across APIs, integrations, webhooks, and product configurations using SQL, logs, tracing, and internal tools.</li><li>Reproduction &amp; Bug Reporting: Reproduce reported behavior, isolate failures, and deliver clear evidence and actionable bug reports to Engineering.</li><li>Product &amp; R&amp;D Partnership: Collaborate with Product and R&amp;D to align on product issues, workarounds, and permanent fixes.</li></ul><br /><strong>Prevention, Automation &amp; AI</strong><br /><ul><li>Recurrence Prevention: Identify why issues repeat or escalate, and drive lasting improvements that prevent recurrence or enable earlier resolution by customers and frontline teams.</li><li>Tooling &amp; Automation: Build and maintain scripts, internal tools, automated checks, and debugging playbooks that reduce manual investigation and repeated escalations.</li><li>Practical AI Workflows: Apply AI to hands-on technical workflows—including log analysis, investigation, scripting, testing, and knowledge retrieval—validating outputs against evidence and sharing effective approaches with the team.</li><li>Impact Validation: Follow through on shipped improvements to verify they reduced recurrence, manual effort, or the need for CXE involvement.</li></ul><br /><strong>Enablement &amp; Product Expertise</strong><br /><ul><li>Mentoring &amp; Knowledge Sharing: Elevate the broader team by sharing technical knowledge with CX Specialists and Seniors through guidance, mentoring, and internal sessions.</li><li>Product Mastery &amp; Communication: Build deep expertise in Bob and its integrations, translating complex technical findings clearly for both technical and non-technical audiences.</li></ul>",
+      "benefits": "At HiBob, our people are at the heart of everything we do.<br /><br />We’re building a global village of ambitious, thoughtful, and talented Bobbers who want to do the best work of their careers. With a vibrant NYC office and remote teammates across the country, we’ve created an environment where people can be themselves, grow quickly, and make a real impact.<br /><br />Joining HiBob means working alongside exceptional people while being supported with competitive compensation, comprehensive benefits, and pre-IPO equity, including the perks below.<br /><br /> Ownership &amp; Financial<ul><li>Equity in a global, high-growth HR tech SaaS leader</li><li>401(k) with a 3% company match effective the month following your start date</li><li>$2,500 employee referral bonus </li></ul> Health &amp; Wellbeing<ul><li>Medical, dental, and vision coverage from day one</li><li>$1,920 annual wellness stipend to support your physical and mental wellbeing</li><li>Annual Headspace membership and expanded wellness benefits</li></ul>Workplace Flexibility<ul><li>Hybrid working model for Bobbers in the NY metro area</li><li>Temporary work from anywhere for up to 2 months per year (after 6 months)</li></ul>Work-Life Balance<ul><li>Generous paid time off and company holidays to rest, recharge, and enjoy</li><li>Bob Balance Days – 4 additional days within a calendar year - Enjoy a company-wide long weekend at the beginning of each quarter</li><li>Your birthday off — plus a special gift from us</li></ul>Work From Home<ul><li>Home office allowance to set up your ideal workspace</li></ul>Community &amp; Culture<ul><li>Two paid Social Impact days each year to give back to causes you care about</li><li>Frequent team and company social events, both in-person and virtual</li><li>Dog friendly office </li></ul><br />If this sounds like something you’ve been looking for, we’d love to have you. Come on, join our village!",
+      "sectionLabels": {},
+      "publishedAt": "2026-11-24T16:47:27.603777Z",
+      "workspaceTypeId": "hybrid",
+      "workspaceType": "Hybrid",
+      "payTransparencyMinSalary": 102000,
+      "payTransparencyMaxSalary": 130000,
+      "payTransparencySalaryCurrency": "USD",
+      "payTransparencySalaryPayPeriod": "Annual",
+      "payTransparencySalaryAdditionalInfo": "Benefits &amp; equity offered in addition to base salary.",
+      "hideLocationInformation": null,
+      "postingLocations": [
+        {
+          "sourceType": "site",
+          "locationId": 38344,
+          "name": "US",
+          "country": "United States",
+          "region": "NY",
+          "city": "New York",
+          "displayFormat": "name",
+          "displayValue": "US",
+          "showCity": true,
+          "showRegion": true
+        }
+      ]
+    },
+    {
+      "id": "3eda8396-7ba9-42bf-889c-8e586b7e105e",
+      "title": "Senior Product Manager, FP&A",
+      "departmentId": "265900851",
+      "department": "Tech",
+      "employmentTypeId": "Permanent",
+      "employmentType": "Permanent",
+      "siteId": 38344,
+      "site": "US",
+      "country": "United States",
+      "language": "en",
+      "description": "<strong><em>It’s an exciting time to join HiBob. Salesforce is leading a $166 million investment in the company, supporting our vision to bring trusted people context into the AI-powered enterprise. As we accelerate our product, technology, AI, and innovation roadmap, you’ll have the opportunity to help shape what comes next.</em></strong><br /><br />HiBob helps modern, mid-size businesses transform the way they manage people, giving HR and managers all they need to connect, engage, develop, and retain top talent. Since 2015, we&#39;ve achieved strong and consistent growth, powered by a global team building one of the most modern HR platforms in the market.<br />Our platform is intuitive, data-driven, and built for the way people work today: globally, remotely, and collaboratively. Companies around the world rely on Bob to create better employee experiences and drive business outcomes.<br /><br />As part of this evolution, HiBob is expanding into the Office of the CFO. The Finance Tech unit is building an AI-native FP&amp;A product from the ground up: planning, forecasting and modeling on top of the people and financial data our customers already trust Bob with.<br /><br />We&#39;re looking for a senior product manager to join the Finance Tech unit and help build HiBob&#39;s FP&amp;A product line. You&#39;ll own a core area of the product, such as planning and modeling, data management, or the agentic layer. You&#39;ll take it from early concept to customer value, working hands-on with engineering, design and data.<br />This is a greenfield role with broad scope. It needs strong product fundamentals, real curiosity about how finance teams work, and comfort building in an evolving space where AI is changing what planning software can be.<br /><br /><strong>East Coast location is strongly preferred, though we’re open to exceptional candidates based elsewhere in the U.S.</strong>",
+      "requirements": "<ul><li>6&#43; years of product management experience in B2B SaaS</li><li>Hands-on experience building planning, EPM, FP&amp;A, accounting or other finance products, or working in FP&amp;A yourself</li><li>Solid understanding of how finance teams plan, budget, forecast and model, including drivers, versions, scenarios and dimensions</li><li>Good technical understanding, and the ability to work closely with engineers on complex systems such as calculation engines, data models and integrations</li><li>Experience working on AI-powered products, preferably including GenAI or agents</li><li>Strong product thinking that balances user needs, business goals and technical constraints</li><li>Comfort prototyping your ideas, whether in Figma, with AI tools or in code</li><li>Strong communication skills and the ability to explain product decisions clearly</li></ul><strong>Strong advantage</strong><ul><li>Experience at a planning or EPM vendor, such as Anaplan, Adaptive, OneStream, Pigment, Vena, Prophix, Board or Jedox</li><li>Background as an FP&amp;A practitioner, implementation consultant or solution architect</li><li>Experience with data platforms, unified data models or ERP integrations</li><li>Experience building on or for MCP, LLM tooling or agent frameworks</li><li>Experience in domains that require high trust and reliability, such as HR, finance or security</li></ul>",
+      "responsibilities": "<strong>What You&#39;ll Do</strong><br /><ul><li>Own a key area of the FP&amp;A product end to end, from discovery and definition through launch and adoption</li><li>Define how plans, drivers, formulas and scenarios work in an AI-native planning experience</li><li>Partner closely with engineering on architecture and technical trade-offs, including the calculation engine, the data model and integrations</li><li>Design how agents help finance teams collaborate on budgets and forecasts, surface insights and keep plans reviewable by humans</li><li>Work with design to shape the planning UI, prototyping early and testing with real finance users</li><li>Turn insights from customers, the market and competitors into clear priorities</li><li>Work across HiBob&#39;s HR and finance products so FP&amp;A gets the full value of Bob&#39;s people data</li></ul><strong>What makes this role interesting</strong><ul><li>You&#39;ll help build a new product line from the ground up, on a platform with an existing customer base</li><li>You&#39;ll shape what AI-native FP&amp;A looks like, at a moment when the category is being redefined</li><li>You&#39;ll work on hard problems: modeling, data unification, and multiplayer AI with real governance</li><li>You&#39;ll join a small, senior, hands-on team where your decisions show up in the product quickly</li></ul>",
+      "benefits": "At HiBob, our people are at the heart of everything we do.<br /><br />We’re building a global village of ambitious, thoughtful, and talented Bobbers who want to do the best work of their careers. With a vibrant NYC office and remote teammates across the country, we’ve created an environment where people can be themselves, grow quickly, and make a real impact.<br />Joining HiBob means working alongside exceptional people while being supported with competitive compensation, comprehensive benefits, and pre-IPO equity, including the perks below.<br /><br /> Ownership &amp; Financial<ul><li>Equity in a global, high-growth HR tech SaaS leader</li><li>401(k) with a 3% company match effective the month following your start date</li><li>$2,500 employee referral bonus </li></ul> Health &amp; Wellbeing<ul><li>Medical, dental, and vision coverage from day one</li><li>$1,920 annual wellness stipend to support your physical and mental wellbeing</li><li>Annual Headspace membership and expanded wellness benefits</li></ul>Workplace Flexibility<ul><li>Hybrid working model for Bobbers in the NY metro area</li><li>Temporary work from anywhere for up to 2 months per year (after 6 months)</li></ul>Work-Life Balance<ul><li>Generous paid time off and company holidays to rest, recharge, and enjoy</li><li>Bob Balance Days – 4 additional days within a calendar year - Enjoy a company-wide long weekend at the beginning of each quarter</li><li>Your birthday off — plus a special gift from us</li></ul>Work From Home<ul><li>Home office allowance to set up your ideal workspace</li></ul>Community &amp; Culture<ul><li>Two paid Social Impact days each year to give back to causes you care about</li><li>Frequent team and company social events, both in-person and virtual</li><li>Dog friendly office </li></ul><br />If this sounds like something you’ve been looking for, we’d love to have you. Come on, join our village!",
+      "sectionLabels": {},
+      "publishedAt": "2026-11-13T13:42:46.489567Z",
+      "workspaceTypeId": "remote",
+      "workspaceType": "Remote",
+      "payTransparencyMinSalary": 165000,
+      "payTransparencyMaxSalary": 215000,
+      "payTransparencySalaryCurrency": "USD",
+      "payTransparencySalaryPayPeriod": "Annual",
+      "payTransparencySalaryAdditionalInfo": null,
+      "hideLocationInformation": null,
+      "postingLocations": [
+        {
+          "sourceType": "site",
+          "locationId": 38344,
+          "name": "US",
+          "country": "United States",
+          "region": "NY",
+          "city": "New York",
+          "displayFormat": "name",
+          "displayValue": "US",
+          "showCity": true,
+          "showRegion": true
+        }
+      ]
+    },
+    {
+      "id": "199d8269-5fd7-49f0-ac64-152d20cbaab2",
+      "title": "Join our DACH Talent Community (f/m/d)",
+      "departmentId": "262400883",
+      "department": "GTM",
+      "employmentTypeId": "Permanent",
+      "employmentType": "Permanent",
+      "siteId": 1930531,
+      "site": "Germany",
+      "country": "Germany",
+      "language": "en",
+      "description": "<span style=\"font-weight:700;\" id=\"isPasted\">About Us</span><p dir=\"ltr\"><span style=\"font-weight:400;\">HiBob helps modern, mid-size businesses transform the way they manage people, giving HR and managers all they need to connect, engage, develop, and retain top talent. Since 2015, we’ve achieved consecutive triple-digit year-over-year growth, all backed by our amazing team of Bobbers from across the globe, making us the choice HRIS of over 5,000 organizations.</span></p><br><p dir=\"ltr\"><span style=\"font-weight:400;\">Our HR platform is intuitive, data-driven, and built for the way people work today: globally, remotely, and collaboratively. Fast-growing companies across the globe rely upon Bob to help them create the best work experiences for their people.</span></p><br><span style=\"font-weight:700;\">Come and be you with us</span><p dir=\"ltr\"><span style=\"font-weight:400;\">Being a Bobber is all about being you. We want you to bring all parts of yourself to work, giving you the freedom and confidence to be the best you and do your best work. If that’s bubbly, shy, precise, funny, bold, kind, honest, brilliant, or anything in between, we’re waiting with open arms. Come join us.</span></p><br><span style=\"font-weight:700;\">About the opportunity</span><p dir=\"ltr\"><span style=\"font-weight:400;\">We are always excited to connect with exceptional talent across DACH. If you didn’t find the right role for you today, we would still love to hear from you.</span></p><br><p dir=\"ltr\"><span style=\"font-weight:400;\">Join our DACH Talent Community to be considered for future opportunities across our Go To Market organization, including roles in Sales, Business Development, Partner Management, Marketing, Sales Engineering, Account Management, Customer Success, and other commercial functions.</span></p><br><p dir=\"ltr\"><span style=\"font-weight:400;\">As part of your application, you’ll have the chance to tell us more about the type of role you’re looking for, your background, and your preferences so we can consider you for relevant future openings.</span></p>",
+      "requirements": "<ul id=\"isPasted\"><li dir=\"ltr\" style=\"font-weight:400;\" aria-level=\"1\"><p dir=\"ltr\" role=\"presentation\"><span style=\"font-weight:400;\">Experience in one or more Go To Market functions or roles, such as Account Executive, Business Development, Marketing, Sales Engineering, Account Management, Customer Success, Partnerships, or related commercial roles.</span></p></li><li dir=\"ltr\" style=\"font-weight:400;\" aria-level=\"1\"><p dir=\"ltr\" role=\"presentation\"><span style=\"font-weight:400;\">Experience in a B2B SaaS environment is preferred.</span></p></li><li dir=\"ltr\" style=\"font-weight:400;\" aria-level=\"1\"><p dir=\"ltr\" role=\"presentation\"><span style=\"font-weight:400;\">Strong communication and stakeholder management skills.</span></p></li><li dir=\"ltr\" style=\"font-weight:400;\" aria-level=\"1\"><p dir=\"ltr\" role=\"presentation\"><span style=\"font-weight:400;\">A proactive, curious, and resourceful mindset.</span></p></li><li dir=\"ltr\" style=\"font-weight:400;\" aria-level=\"1\"><p dir=\"ltr\" role=\"presentation\"><span style=\"font-weight:400;\">Ability to understand customer, market, or business needs and translate them into value-driven solutions, experiences, or outcomes.</span></p></li><li dir=\"ltr\" style=\"font-weight:400;\" aria-level=\"1\"><p dir=\"ltr\" role=\"presentation\"><span style=\"font-weight:400;\">Experience collaborating cross-functionally in fast-paced environments.</span></p></li><li dir=\"ltr\" style=\"font-weight:400;\" aria-level=\"1\"><p dir=\"ltr\" role=\"presentation\"><span style=\"font-weight:400;\">Fluency in German (C2) and English, both written and spoken.</span></p></li><li dir=\"ltr\" style=\"font-weight:400;\" aria-level=\"1\"><p dir=\"ltr\" role=\"presentation\"><span style=\"font-weight:400;\">Experience working in the DACH market.</span></p></li></ul>",
+      "responsibilities": "<ul id=\"isPasted\"><li dir=\"ltr\" style=\"font-weight:400;\" aria-level=\"1\"><p dir=\"ltr\" role=\"presentation\"><span style=\"font-weight:400;\">Drive growth across the DACH region through pipeline generation, revenue, customer adoption, retention, or expansion.</span></p></li><li dir=\"ltr\" style=\"font-weight:400;\" aria-level=\"1\"><p dir=\"ltr\" role=\"presentation\"><span style=\"font-weight:400;\">Build strong relationships with prospects, customers, and partners.</span></p></li><li dir=\"ltr\" style=\"font-weight:400;\" aria-level=\"1\"><p dir=\"ltr\" role=\"presentation\"><span style=\"font-weight:400;\">Deliver compelling outreach, campaigns, presentations, demos, proposals, or strategic conversations tailored to customer needs.</span></p></li><li dir=\"ltr\" style=\"font-weight:400;\" aria-level=\"1\"><p dir=\"ltr\" role=\"presentation\"><span style=\"font-weight:400;\">Partner cross-functionally to create excellent prospect and customer experiences.</span></p></li><li dir=\"ltr\" style=\"font-weight:400;\" aria-level=\"1\"><p dir=\"ltr\" role=\"presentation\"><span style=\"font-weight:400;\">Share market insights and customer feedback to help strengthen our go-to-market strategy.</span></p></li><li dir=\"ltr\" style=\"font-weight:400;\" aria-level=\"1\"><p dir=\"ltr\" role=\"presentation\"><span style=\"font-weight:400;\">Represent HiBob with energy, professionalism, and a strong understanding of our product and value proposition.</span></p></li></ul>",
+      "benefits": "<span style=\"font-weight:700;\" id=\"isPasted\">Why work with us</span><p dir=\"ltr\"><span style=\"font-weight:400;\">HiBob is a village filled with amazing people, and we’re especially proud of that. It’s a place where Bobbers can be themselves. We’re about fun, dreams, hopes, and ambition, just as much as we are about precision, growth, and top performance. Becoming a Bobber means you’ll receive competitive compensation, benefits, and pre-IPO equity alongside all of this:</span></p><ul><li dir=\"ltr\" style=\"font-weight:400;\" aria-level=\"1\"><p dir=\"ltr\" role=\"presentation\"><span style=\"font-weight:400;\">Company share options plan</span></p></li><li dir=\"ltr\" style=\"font-weight:400;\" aria-level=\"1\"><p dir=\"ltr\" role=\"presentation\"><span style=\"font-weight:400;\">We have a flexible hybrid working model</span></p></li><li dir=\"ltr\" style=\"font-weight:400;\" aria-level=\"1\"><p dir=\"ltr\" role=\"presentation\"><span style=\"font-weight:400;\">Pension scheme</span></p></li><li dir=\"ltr\" style=\"font-weight:400;\" aria-level=\"1\"><p dir=\"ltr\" role=\"presentation\"><span style=\"font-weight:400;\">30 days of annual leave per year, plus an extra day for your birthday</span></p></li><li dir=\"ltr\" style=\"font-weight:400;\" aria-level=\"1\"><p dir=\"ltr\" role=\"presentation\"><span style=\"font-weight:400;\">We also have company-wide long weekends four times a year. Each quarter, our Bob Balance Days mean all of us downing tools on a Friday to rest and recharge</span></p></li><li dir=\"ltr\" style=\"font-weight:400;\" aria-level=\"1\"><p dir=\"ltr\" role=\"presentation\"><span style=\"font-weight:400;\">Work from home allowance - to get your home office set up!</span></p></li><li dir=\"ltr\" style=\"font-weight:400;\" aria-level=\"1\"><p dir=\"ltr\" role=\"presentation\"><span style=\"font-weight:400;\">2 Community Days per year for volunteering</span></p></li><li dir=\"ltr\" style=\"font-weight:400;\" aria-level=\"1\"><p dir=\"ltr\" role=\"presentation\"><span style=\"font-weight:400;\">Awesome employee referral program - $2,500 for each successful referral&nbsp;</span></p></li><li dir=\"ltr\" style=\"font-weight:400;\" aria-level=\"1\"><p dir=\"ltr\" role=\"presentation\"><span style=\"font-weight:400;\">Temporary remote work from anywhere in the world for up to two months (after six months of employment)</span></p></li><li dir=\"ltr\" style=\"font-weight:400;\" aria-level=\"1\"><p dir=\"ltr\" role=\"presentation\"><span style=\"font-weight:400;\">Fun company and team social events (locally and virtually with our global teams)</span></p></li></ul><p dir=\"ltr\"><span style=\"font-weight:400;\">If this sounds like something you’ve been looking for, we’d love to have you. Come on, join our village!</span></p><p dir=\"ltr\"><span style=\"font-weight:700;\">Learn about our hybrid working model</span></p><br><span style=\"font-weight:700;\">BELONGING AT HIBOB</span><p dir=\"ltr\"><span style=\"font-weight:400;\">Our success depends on our people, and we want HiBob to be a workplace where everyone can feel a sense of belonging and thrive, so we’re committed to being proactive at all levels so that our workforce reflects the communities in which we live, work, and hire.</span></p><p dir=\"ltr\"><span style=\"font-weight:400;\">We are open to all talent. All qualified applicants will receive equal consideration for employment without regard to neurodiversity, race/ethnicity, colour, national origin, religion, gender, pregnancy, marital status, sexual orientation, gender identity/expression, age, disability, genetic information, military service, covered/protected veteran status or any other federal, state or local protected class* (*US only).</span></p>",
+      "sectionLabels": null,
+      "publishedAt": "2026-04-27T12:58:35.543141Z",
+      "workspaceTypeId": "hybrid",
+      "workspaceType": "Hybrid",
+      "payTransparencyMinSalary": null,
+      "payTransparencyMaxSalary": null,
+      "payTransparencySalaryCurrency": null,
+      "payTransparencySalaryPayPeriod": null,
+      "payTransparencySalaryAdditionalInfo": null,
+      "hideLocationInformation": null,
+      "postingLocations": []
+    },
+    {
+      "id": "ed7b5efc-f5d9-488f-b7a0-10e87d387b79",
+      "title": "Senior Backend Engineer - Payroll - EST",
+      "departmentId": "265900851",
+      "department": "Tech",
+      "employmentTypeId": "Permanent",
+      "employmentType": "Permanent",
+      "siteId": 38344,
+      "site": "US",
+      "country": "United States",
+      "language": "en",
+      "description": "<strong><em>It’s an exciting time to join HiBob. Salesforce is leading a $166 million investment in the company, supporting our vision to bring trusted people context into the AI-powered enterprise. As we accelerate our product, technology, AI, and innovation roadmap, you’ll have the opportunity to help shape what comes next.</em></strong><br /><br />As a Senior Backend Engineer on the team, you’ll have a key role in developing our Payroll product and its unique features, working closely with our Product team. You are passionate about software engineering and building a product end-to-end. You will be responsible for owning the dev cycle from the technical design, through coding and testing, to deployment and monitoring. We work in a true continuous delivery environment with fully automated QA processes on a microservices architecture, deploying to production dozens of times every day. <br /><br />As an agentic AI company, we’re building intelligent software that takes action to help customers get work done—and embracing AI in how we build it.<br /><br /><strong>Base salary for this role ranges from $170,000 - $220,000 per year plus benefits and stock options (ISOs).</strong><br /><br /><strong>Candidates must be physically located in the Eastern Time Zone to ensure sufficient working-hour overlap with our team in Europe and Israel.</strong>",
+      "requirements": "<ul><li><strong>Physically located in the Eastern Time Zone---we cannot consider applicants outside EDT at this time. </strong></li><li>Hands-on experience using AI coding tools to develop, test, and debug backend software, with the judgment to validate generated code for quality, security, and maintainability.</li><li>6&#43; years of professional experience as a software engineer, strongly emphasizing backend development.</li><li>Experience building <strong>customer-facing SaaS products </strong>from inception to launch with thousands of users.</li><li>Experience collaborating with product managers, exercising sound judgment on when to advocate strongly, and confidently navigating trade-offs and negotiations.</li><li>Experience with relational databases like PostgreSQL, MySQL, etc.</li><li>Excellent knowledge of software design and scalable architecture.</li><li>Experience with testing methodologies - unit-testing, TDD, mocking, etc.</li><li>Experience with AWS or an equivalent cloud platform.</li><li>Independent, fast learner, and excited about learning new technologies.</li><li>Proactive team player with a desire to impact our team, our product, and our customers.</li></ul><strong>The following is a big plus:</strong><br /><ul><li>Experience with Kotlin, Java, or Scala.</li><li>Experience developing a payroll/payments/HR product. </li></ul>",
+      "responsibilities": "<ul><li>Design, develop, and maintain highly scalable back-end systems for our Payroll product using a modern microservices architecture.</li><li>Collaborate with product managers, front-end engineers, and other stakeholders to implement new features and ensure alignment with the overall product roadmap.</li><li>Write clean, maintainable, and efficient code in Kotlin, Scala, or Java (or be eager to learn Kotlin).</li><li>Build and optimize APIs to support seamless integrations across our platform.</li><li>Participate in code reviews and provide constructive feedback to team members.</li><li>Take ownership of the full development cycle, including technical design, implementation, testing, deployment, and monitoring.</li><li>Work in a continuous delivery environment with automated QA processes to ensure robust and reliable releases.</li></ul>",
+      "benefits": "At HiBob, our people are at the heart of everything we do.<br /><br />We’re building a global village of ambitious, thoughtful, and talented Bobbers who want to do the best work of their careers. With a vibrant NYC office and remote teammates across the country, we’ve created an environment where people can be themselves, grow quickly, and make a real impact.<br />Joining HiBob means working alongside exceptional people while being supported with competitive compensation, comprehensive benefits, and pre-IPO equity, including the perks below.<br /><br /> Ownership &amp; Financial<ul><li>Equity in a global, high-growth HR tech SaaS leader</li><li>401(k) with a 3% company match effective the month following your start date</li><li>$2,500 employee referral bonus </li></ul> Health &amp; Wellbeing<ul><li>Medical, dental, and vision coverage from day one</li><li>$1,920 annual wellness stipend to support your physical and mental wellbeing</li><li>Annual Headspace membership and expanded wellness benefits</li></ul>Workplace Flexibility<ul><li>Hybrid working model for Bobbers in the NY metro area</li><li>Temporary work from anywhere for up to 2 months per year (after 6 months)</li></ul>Work-Life Balance<ul><li>Generous paid time off and company holidays to rest, recharge, and enjoy</li><li>Bob Balance Days – 4 additional days within a calendar year - Enjoy a company-wide long weekend at the beginning of each quarter</li><li>Your birthday off — plus a special gift from us</li></ul>Work From Home<ul><li>Home office allowance to set up your ideal workspace</li></ul>Community &amp; Culture<ul><li>Two paid Social Impact days each year to give back to causes you care about</li><li>Frequent team and company social events, both in-person and virtual</li><li>Dog friendly office </li></ul><p><br /></p>If this sounds like something you’ve been looking for, we’d love to have you. Come on, join our village!",
+      "sectionLabels": {
+        "benefits": "Job Benefits",
+        "description": "Job Description",
+        "requirements": "Job Requirements",
+        "responsibilities": "Job Responsibilities"
+      },
+      "publishedAt": "2026-10-12T16:30:29.764953Z",
+      "workspaceTypeId": "remote",
+      "workspaceType": "Remote",
+      "payTransparencyMinSalary": null,
+      "payTransparencyMaxSalary": null,
+      "payTransparencySalaryCurrency": null,
+      "payTransparencySalaryPayPeriod": null,
+      "payTransparencySalaryAdditionalInfo": null,
+      "hideLocationInformation": null,
+      "postingLocations": []
+    }
+  ],
+  "jobOpeningMetadata": [
+    {
+      "path": "/jobOpening/title",
+      "dataPath": "title",
+      "dataJsonPath": "/jobOpening/title",
+      "fieldType": {
+        "type": "text",
+        "typeData": {}
+      },
+      "isSortable": true,
+      "name": "Job title",
+      "displayOnCareerPages": true,
+      "isCalculated": false,
+      "isFormula": false,
+      "isHistorical": false,
+      "visibilityToggles": [],
+      "isDynamic": false,
+      "toggles": [],
+      "companyFeaturesOperator": null,
+      "operators": [
+        "text_equals",
+        "text_not_equals",
+        "text_contains",
+        "text_not_contains",
+        "exists",
+        "not_exists"
+      ],
+      "isFilterable": true,
+      "isContinuous": null,
+      "companyFeatures": [],
+      "isRequired": true,
+      "description": null,
+      "isCalculatedOnWrite": false,
+      "placeholder": "e.g., Customer Success Manager",
+      "isDisplayable": true,
+      "nonArchivable": false,
+      "formula": null,
+      "isPropertyEditable": {
+        "isSortable": false,
+        "displayOnCareerPages": false,
+        "isCalculated": false,
+        "isFormula": false,
+        "isDisplayable": true,
+        "isHistorical": true,
+        "visibilityToggles": false,
+        "isDynamic": false,
+        "toggles": false,
+        "companyFeaturesOperator": false,
+        "operators": false,
+        "isFilterable": true,
+        "isContinuous": true,
+        "companyFeatures": false,
+        "isRequired": false,
+        "description": true,
+        "isCalculatedOnWrite": false,
+        "nonArchivable": true,
+        "formula": true
+      }
+    },
+    {
+      "path": "/jobOpening/employmentType",
+      "dataPath": "employmentType",
+      "dataJsonPath": "/jobOpening/employmentType",
+      "fieldType": {
+        "type": "list",
+        "typeData": {
+          "listName": "payrollEmploymentType"
+        },
+        "listName": "payrollEmploymentType"
+      },
+      "isSortable": false,
+      "name": "Employment type",
+      "displayOnCareerPages": true,
+      "isCalculated": false,
+      "isFormula": false,
+      "isHistorical": false,
+      "visibilityToggles": [],
+      "isDynamic": false,
+      "toggles": [],
+      "companyFeaturesOperator": null,
+      "operators": [
+        "text_equals",
+        "text_not_equals",
+        "exists",
+        "not_exists"
+      ],
+      "isFilterable": true,
+      "isContinuous": null,
+      "companyFeatures": [],
+      "isRequired": true,
+      "description": null,
+      "isCalculatedOnWrite": false,
+      "placeholder": "Select",
+      "isDisplayable": true,
+      "nonArchivable": false,
+      "formula": null,
+      "isPropertyEditable": {
+        "isSortable": false,
+        "displayOnCareerPages": true,
+        "isCalculated": false,
+        "isFormula": false,
+        "isDisplayable": true,
+        "isHistorical": true,
+        "visibilityToggles": false,
+        "isDynamic": false,
+        "toggles": false,
+        "companyFeaturesOperator": false,
+        "operators": false,
+        "isFilterable": true,
+        "isContinuous": true,
+        "companyFeatures": false,
+        "isRequired": false,
+        "description": true,
+        "isCalculatedOnWrite": false,
+        "nonArchivable": true,
+        "formula": true
+      }
+    },
+    {
+      "path": "/jobOpening/department",
+      "dataPath": "department",
+      "dataJsonPath": "/jobOpening/department",
+      "fieldType": {
+        "type": "list",
+        "typeData": {
+          "listName": "department"
+        },
+        "listName": "department"
+      },
+      "isSortable": false,
+      "name": "Department",
+      "displayOnCareerPages": true,
+      "isCalculated": false,
+      "isFormula": false,
+      "isHistorical": false,
+      "visibilityToggles": [],
+      "isDynamic": false,
+      "toggles": [],
+      "companyFeaturesOperator": null,
+      "operators": [
+        "text_equals",
+        "text_not_equals",
+        "exists",
+        "not_exists"
+      ],
+      "isFilterable": true,
+      "isContinuous": null,
+      "companyFeatures": [],
+      "isRequired": true,
+      "description": null,
+      "isCalculatedOnWrite": false,
+      "placeholder": "Select",
+      "isDisplayable": true,
+      "nonArchivable": false,
+      "formula": null,
+      "isPropertyEditable": {
+        "isSortable": false,
+        "displayOnCareerPages": true,
+        "isCalculated": false,
+        "isFormula": false,
+        "isDisplayable": true,
+        "isHistorical": true,
+        "visibilityToggles": false,
+        "isDynamic": false,
+        "toggles": false,
+        "companyFeaturesOperator": false,
+        "operators": false,
+        "isFilterable": true,
+        "isContinuous": true,
+        "companyFeatures": false,
+        "isRequired": false,
+        "description": true,
+        "isCalculatedOnWrite": false,
+        "nonArchivable": true,
+        "formula": true
+      }
+    },
+    {
+      "path": "/jobOpening/siteId",
+      "dataPath": "siteId",
+      "dataJsonPath": "/jobOpening/siteId",
+      "fieldType": {
+        "type": "list_id",
+        "typeData": {
+          "listName": "site"
+        },
+        "listName": "site"
+      },
+      "isSortable": false,
+      "name": "Site",
+      "displayOnCareerPages": true,
+      "isCalculated": false,
+      "isFormula": false,
+      "isHistorical": false,
+      "visibilityToggles": [],
+      "isDynamic": false,
+      "toggles": [],
+      "companyFeaturesOperator": null,
+      "operators": [
+        "number_equals",
+        "number_not_equal",
+        "exists",
+        "not_exists"
+      ],
+      "isFilterable": true,
+      "isContinuous": null,
+      "companyFeatures": [],
+      "isRequired": true,
+      "description": null,
+      "isCalculatedOnWrite": false,
+      "placeholder": "Select",
+      "isDisplayable": true,
+      "nonArchivable": false,
+      "formula": null,
+      "isPropertyEditable": {
+        "isSortable": false,
+        "displayOnCareerPages": false,
+        "isCalculated": false,
+        "isFormula": false,
+        "isDisplayable": true,
+        "isHistorical": true,
+        "visibilityToggles": false,
+        "isDynamic": false,
+        "toggles": false,
+        "companyFeaturesOperator": false,
+        "operators": false,
+        "isFilterable": true,
+        "isContinuous": true,
+        "companyFeatures": false,
+        "isRequired": false,
+        "description": true,
+        "isCalculatedOnWrite": false,
+        "nonArchivable": true,
+        "formula": true
+      }
+    }
+  ]
+}

@@ -35,6 +35,7 @@ export const companyListServices = {
   gem: { name: 'Gem' },
   zohorecruit: { name: 'Zoho Recruit' },
   nodi: { name: 'Nodi' },
+  hibob: { name: 'HiBob' },
 } as const
 
 export type CompanyListService = keyof typeof companyListServices
@@ -200,6 +201,13 @@ export type ZohoRecruitCompanySource = Entry & {
  */
 export type NodiCompanySource = Entry & { service: 'nodi' }
 
+/**
+ * A company list on HiBob (HB-R01). `company` is the company's identifier
+ * on HiBob, e.g. `join-tangem`, which names its careers host
+ * `<company>.careers.hibob.com` and is sent with the read of its list.
+ */
+export type HiBobCompanySource = Entry & { service: 'hibob' }
+
 export type CompanySource =
   | LeverCompanySource
   | AshbyCompanySource
@@ -218,6 +226,7 @@ export type CompanySource =
   | GemCompanySource
   | ZohoRecruitCompanySource
   | NodiCompanySource
+  | HiBobCompanySource
 
 /**
  * The source id `<service>-<company identifier>`, e.g. `lever-1inch`. Ashby

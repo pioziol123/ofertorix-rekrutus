@@ -1,0 +1,536 @@
+{
+  "filterGroups": {
+    "departments": [
+      {
+        "serverId": "268074400",
+        "value": "Android Team"
+      },
+      {
+        "serverId": "268074388",
+        "value": "Blockchain Team"
+      },
+      {
+        "serverId": "268074408",
+        "value": "Design Team"
+      },
+      {
+        "serverId": "268074413",
+        "value": "FP&A"
+      },
+      {
+        "serverId": "268074421",
+        "value": "Grow Stream Team"
+      },
+      {
+        "serverId": "268074410",
+        "value": "Java Team"
+      },
+      {
+        "serverId": "268074395",
+        "value": "Marketing Team"
+      },
+      {
+        "serverId": "268074389",
+        "value": "Production Team"
+      },
+      {
+        "serverId": "268074393",
+        "value": "QA Team"
+      },
+      {
+        "serverId": "268074407",
+        "value": "Regional Team"
+      },
+      {
+        "serverId": "268074418",
+        "value": "Security Team"
+      },
+      {
+        "serverId": "268074409",
+        "value": "Social Media & Community"
+      },
+      {
+        "serverId": "268074396",
+        "value": "Tangem Wallet"
+      },
+      {
+        "serverId": "268074391",
+        "value": "iOS Team"
+      }
+    ],
+    "sites": [
+      {
+        "serverId": "2599373",
+        "value": "Remote"
+      }
+    ],
+    "jobTypes": [
+      {
+        "serverId": "Permanent",
+        "value": "Permanent"
+      },
+      {
+        "serverId": "Contractor",
+        "value": "Contractor"
+      }
+    ],
+    "workspaceTypes": [
+      {
+        "serverId": "remote",
+        "value": "Remote"
+      },
+      {
+        "serverId": "on_site",
+        "value": "On site"
+      }
+    ],
+    "cities": [
+      {
+        "serverId": "Zug",
+        "value": "Zug"
+      }
+    ],
+    "regions": [],
+    "countries": [
+      {
+        "serverId": "Switzerland",
+        "value": "Switzerland"
+      }
+    ]
+  },
+  "jobAdDetails": [
+    {
+      "id": "3d9b428f-cb49-49ae-aa10-08116df134b0",
+      "title": "Android Developer",
+      "departmentId": "268074400",
+      "department": "Android Team",
+      "employmentTypeId": "Permanent",
+      "employmentType": "Permanent",
+      "siteId": 2599373,
+      "site": "Remote",
+      "country": "Switzerland",
+      "language": "en",
+      "description": "Tangem is a high-tech company in the blockchain sector was founded in 2017, headquartered in Zug, Switzerland, with branches in North America, Eastern Europe, and APAC.<br id=\"isPasted\">Tangem started with the idea of bringing digital assets to the masses using a unique combination of a smartcard-based hardware wallet and mobile applications. Company owns and promotes the technology of hardware cold-wallet for digital assets with secure and simple UX in 220 countries today. Our customers enjoy setup time within 1 minute with the ultimate security level for digital assets on their wallet. Tangem solutions offer multi-support of a growing number of thousands of tokens by a single wallet. SBI Crypto Investment Ltd., the digital asset venture investment company wholly owned by SBI Holdings Inc., has invested $15 million into Tangem in 2019 for mass adoption of blockchain technology.",
+      "requirements": "<ul id=\"isPasted\"><li>Experience in a similar position from 5+ years;</li><li>Strong knowledge of Kotlin;</li><li>Understanding of multithreading and asynchronous programming principles, experience with Coroutines and Kotlin Flow;</li><li>Strong knowledge and experience with Jetpack Compose;</li><li>Good knowledge of Android SDK and Jetpack libraries;</li><li>Experience with refactoring legacy code;</li><li>Understanding of SOLID principles;</li><li>Understanding of security principles of mobile applications;</li><li>Understanding of modern architectural patterns (MVVM, MVI) and the differences between them, functional programming principles.</li></ul>",
+      "responsibilities": "<ul id=\"isPasted\"><li>Development of Tangem's core mobile application;</li><li>Working with company public libraries (SDK);</li><li>Participate in the discussion of technical requirements, design and development of new functionality;</li><li>Writing unit tests.</li></ul>",
+      "benefits": "<ul id=\"isPasted\"><li>Stability, development, participation in the future unicorn's growth;</li><li>Remote work from anywhere in the world, with a schedule aligned with GMT+3;</li><li>Competitive salary in EURO/USDT;</li><li>Unlimited vacation;</li><li>Birthday presents;</li><li>Compensation for the purchase of necessary technical devices for the work.</li></ul>",
+      "sectionLabels": {},
+      "publishedAt": "2026-09-29T12:48:12.852709Z",
+      "workspaceTypeId": "remote",
+      "workspaceType": "Remote",
+      "payTransparencyMinSalary": null,
+      "payTransparencyMaxSalary": null,
+      "payTransparencySalaryCurrency": null,
+      "payTransparencySalaryPayPeriod": null,
+      "payTransparencySalaryAdditionalInfo": null,
+      "hideLocationInformation": null,
+      "postingLocations": []
+    },
+    {
+      "id": "d27cae9a-a688-482b-b96f-9f89db48f4c2",
+      "title": "Head of Design",
+      "departmentId": "268074408",
+      "department": "Design Team",
+      "employmentTypeId": "Contractor",
+      "employmentType": "Contractor",
+      "siteId": 2599373,
+      "site": "Remote",
+      "country": "Switzerland",
+      "language": "en",
+      "description": "Tangem is a high-tech company in the blockchain sector, founded in 2017 and headquartered in Zug, Switzerland, with branches in North America, Eastern Europe, and APAC.<br /><br />Tangem started with the idea of bringing digital assets to the masses through a unique combination of a smartcard-based hardware wallet and mobile applications. Today, Tangem provides secure and simple self-custody solutions to customers in more than 220 countries, supporting thousands of digital assets in a single wallet.<br /><br />We are looking for an experienced <strong>Head of Design</strong> to lead and optimize Tangem’s multidisciplinary design team across digital products, brand, marketing, and physical experiences. This is a strategic and operational leadership role, focused on team management, organizational structure, process optimization, resource planning, budget efficiency, and accountability. The key objective is to build a scalable, high-performing design organization that consistently delivers quality results on time and within budget, rather than focusing on hands-on creative direction.<br /><br />",
+      "requirements": "<ul><li><strong>8–10&#43; years</strong><strong> of experience in design managemen</strong>t, with a proven track record of leading large, multidisciplinary teams of 15–20&#43; people.</li><li>Extensive experience building, restructuring, and scaling design organizations.</li><li><strong>Proven experience managing multiple design disciplines, including digital products, marketing, branding, and physical product design.</strong></li><li>Strong people management skills, including hiring, performance management, and developing team leads.</li><li>Expertise in resource planning, process optimization, operational efficiency, and budget management.</li><li>Experience establishing clear accountability, quality standards, and performance metrics.</li><li>Excellent leadership, organizational, and cross-functional communication skills.</li></ul>",
+      "responsibilities": "<ul><li>Lead and manage a multidisciplinary design team of 15–20&#43; people across UX/UI, web, marketing, social media, events, merchandise, physical cards, and packaging.</li><li>Own team performance, delivery timelines, quality standards, and budget.</li><li>Build an effective organizational structure with clear roles, responsibilities, and accountability.</li><li>Oversee resource allocation, workload distribution, hiring, and team development.</li><li>Ensure effective collaboration between design, product, marketing, and other departments.</li></ul><br />Key Objectives<ul><li>Audit the current team structure, processes, workload, competencies, and costs.</li><li>Reorganize and optimize the design function to improve efficiency and accountability.</li><li>Establish clear workflows, planning, prioritization, and quality control processes.</li><li>Identify skill gaps, eliminate inefficiencies, and optimize budget allocation.</li><li>Build a scalable, high-performing design organization with predictable delivery and measurable results.</li></ul>",
+      "benefits": "<ul><li>Stability, development, participation in the future unicorn&#39;s growth;</li><li>Remote work from anywhere in the world, excluding Russia and Belarus, with a schedule aligned with GMT&#43;3;</li><li>Competitive salary in EURO/USDT;</li><li>Unlimited Paid Time Off;</li><li>Birthday presents;</li><li>Compensation for the purchase of necessary technical devices for the work.</li></ul>",
+      "sectionLabels": {
+        "benefits": "What we offer:",
+        "requirements": "Requirements",
+        "responsibilities": "Responsibilities"
+      },
+      "publishedAt": "2026-10-19T15:09:09.776460Z",
+      "workspaceTypeId": "remote",
+      "workspaceType": "Remote",
+      "payTransparencyMinSalary": null,
+      "payTransparencyMaxSalary": null,
+      "payTransparencySalaryCurrency": null,
+      "payTransparencySalaryPayPeriod": null,
+      "payTransparencySalaryAdditionalInfo": null,
+      "hideLocationInformation": null,
+      "postingLocations": []
+    },
+    {
+      "id": "fe4008a6-3055-44d8-8069-7d7dcb8dc860",
+      "title": "System Analyst (Investment & Growth Products)",
+      "departmentId": "268074421",
+      "department": "Grow Stream Team",
+      "employmentTypeId": "Contractor",
+      "employmentType": "Contractor",
+      "siteId": 2599373,
+      "site": "Remote",
+      "country": "Switzerland",
+      "language": "en",
+      "description": "Tangem is a high-tech company in the blockchain sector was founded in 2017, headquartered in Zug, Switzerland, with branches in North America, Eastern Europe, and APAC.<br /><br />Tangem started with the idea of bringing digital assets to the masses using a unique combination of a smartcard-based hardware wallet and mobile applications. Company owns and promotes the technology of hardware cold-wallet for digital assets with secure and simple UX in 220 countries today. Our customers enjoy setup time within 1 minute with the ultimate security level for digital assets on their wallet. Tangem solutions offer multi-support of a growing number of thousands of tokens by a single wallet. SBI Crypto Investment Ltd., the digital asset venture investment company wholly owned by SBI Holdings Inc., has invested $15 million into Tangem in 2019 for mass adoption of blockchain technology.<br /><br />Design and specify new features across Tangem’s growth product stack including swaps, on-ramp/off-ramp, staking, and yield. Translate business and product requirements into clear system specifications that enable efficient development and reliable integrations with third-party providers.<br /><br />Current Technology Stack: Node.JS, Nest.JS, JS/TS, Kotlin, TypeORM, PostgreSQL, AWS, React, NextJs, SCSS, Java, iOS (SwiftUI/Combine/async/await), Android (Kotlin, Coroutines)<br /><br />",
+      "requirements": "<ul><li>Strong experience as a System Analyst, Product Analyst, or Technical Product Specialist.</li><li>Experience working in financial services, fintech, crypto wallets, exchanges, or trading platforms is a strong advantage.</li><li>Strong system analysis skills including requirements definition, process mapping, and system architecture understanding.</li><li>Ability to document complex business logic clearly for engineering teams.</li><li>Experience specifying integrations with external APIs and third-party services.</li><li>Familiarity with mobile application environments and product flows.</li><li>Working knowledge of SQL and ability to perform basic data queries.</li><li>Strong interest in crypto and blockchain products.</li><li>Interest in AI tools and automation for product development and documentation workflows.</li><li>Excellent English communication skills.</li><li>Strong cross-team coordination skills and ability to work closely with product and engineering teams.</li></ul><em><strong>Nice to have:<br /></strong></em><ul><li>Proven expertise in executing spot trading, managing perpetual futures, and diverse investment mechanisms across crypto and traditional markets.</li><li>Deep knowledge of Web3 mechanics, NFTs, and digital asset tokenomics.</li></ul><br />",
+      "responsibilities": "<ul><li>Translate product ideas and business requirements into detailed system specifications and task descriptions for engineering teams.</li><li>Design end-to-end feature logic across frontend, backend, and integrations with external providers.</li><li>Define API interactions, data structures, and integration requirements with swap providers, fiat rails, staking protocols, and other third-party services.</li><li>Document business processes, system flows, and feature logic using structured methodologies and diagramming tools.</li><li>Support development teams during implementation, clarify requirements, and ensure alignment between product intent and delivered functionality.</li><li>Work closely with product leadership to validate feature concepts and ensure technical feasibility before development begins.</li><li>Contribute to UI and UX design discussions with focus on clear product flows and logical system behavior.</li><li>Analyze existing system processes and propose improvements to increase reliability, automation, and scalabilityю</li><li>Assist in defining data requirements and support reporting logic where SQL or analytical queries are required.</li></ul>",
+      "benefits": "<ul><li>Stability, development, participation in the future unicorn&#39;s growth.</li><li>Remote work from anywhere in the world, with a schedule aligned with GMT&#43;3.</li><li>Competitive salary in EUR/USDT.</li><li>Unlimited vacation.</li><li>Birthday presents.</li><li>Compensation for the purchase of necessary technical devices for the work.</li><li>Paid sick leaves.</li></ul>",
+      "sectionLabels": {
+        "benefits": "Benefits",
+        "description": "System Analyst (Investment & Growth Products)",
+        "requirements": "Requirements",
+        "responsibilities": "Responsibilities"
+      },
+      "publishedAt": "2026-09-11T11:41:23.746173Z",
+      "workspaceTypeId": "remote",
+      "workspaceType": "Remote",
+      "payTransparencyMinSalary": null,
+      "payTransparencyMaxSalary": null,
+      "payTransparencySalaryCurrency": null,
+      "payTransparencySalaryPayPeriod": null,
+      "payTransparencySalaryAdditionalInfo": null,
+      "hideLocationInformation": null,
+      "postingLocations": []
+    },
+    {
+      "id": "57a4a7da-27a4-4622-9a80-bba253efc4aa",
+      "title": "Private Wealth & Digital Assets Lead — US",
+      "departmentId": "268074389",
+      "department": "Production Team",
+      "employmentTypeId": "Contractor",
+      "employmentType": "Contractor",
+      "siteId": 2599373,
+      "site": "Remote",
+      "country": "Switzerland",
+      "language": "en",
+      "description": "We are looking for a senior US financial-services professional to lead a focused market research and strategy project.<br id=\"isPasted\">We do not want to start with a predefined product or business model. The first objective is to understand how professional clients currently manage digital assets, what problems they face, where existing solutions fall short, and whether there is a meaningful commercial opportunity for Tangem.<br>Based on this research, the person will define who we should target, what we should build, how we should go to market, and how Tangem can monetize the opportunity.",
+      "requirements": "1. Market Research &amp; Customer Discovery<br id=\"isPasted\"><ul><li>Interview family offices, HNWs, RIAs, wealth managers, corporate treasuries, custodians, and other relevant players</li><li>Understand current digital-asset custody, security, governance, recovery, and reporting processes</li><li>Map existing solutions and competitors</li><li>Identify unmet needs, purchasing behavior, and willingness to adopt self-custody or hybrid models</li><li>Prioritize the most attractive customer segments, use cases, potential partners, and pilot customers</li></ul>2. Product &amp; Business Strategy<br>Based on the findings:<br><ul><li>Define priority customer segments and use cases</li><li>Develop Tangem's value proposition and positioning</li><li>Identify required product capabilities and integrations</li><li>Recommend an MVP / pilot</li><li>Define regulatory and operational considerations</li><li>Build an initial go-to-market strategy</li></ul>Potential requirements could include multi-user approvals, permissions, transaction controls, audit trails, recovery, reporting, and integrations — but these should be validated through research rather than assumed upfront.<br>3. Monetization &amp; P&amp;L<br><ul><li>Identify and validate potential revenue models</li><li>Define pricing and packaging</li><li>Assess customer willingness to pay</li><li>Estimate market and revenue potential</li><li>Define required product, sales, operational, and support investments</li><li>Build an initial P&amp;L, including revenue, margins, costs, and break-even scenarios</li><li>Define commercial KPIs and investment required to launch and scale</li></ul>",
+      "responsibilities": "We are looking for someone with senior experience in private wealth, family offices, RIAs, institutional digital assets, custody, corporate treasury, private banking, or WealthTech / FinTech.<br id=\"isPasted\">The ideal candidate should have a strong US industry network, experience in customer discovery and new business development, and the ability to translate market insights into product strategy, commercial model, and P&amp;L.",
+      "benefits": "The project should result in:<br id=\"isPasted\"><ol><li>Market and customer research with prioritized segments and use cases</li><li>Recommended product / MVP and value proposition</li><li>Go-to-market and partnership strategy</li><li>Monetization and pricing model</li><li>Potential pilot customer and partner pipeline</li><li>Financial model and P&amp;L</li><li>Final go / no-go recommendation and launch roadmap</li></ol>",
+      "sectionLabels": {
+        "benefits": "Key Deliverables",
+        "description": "The Role",
+        "requirements": "Key responsibilities",
+        "responsibilities": "Ideal Background",
+        "payTransparencySalary": "What we offer"
+      },
+      "publishedAt": "2026-10-01T13:05:52.586146Z",
+      "workspaceTypeId": "remote",
+      "workspaceType": "Remote",
+      "payTransparencyMinSalary": null,
+      "payTransparencyMaxSalary": null,
+      "payTransparencySalaryCurrency": null,
+      "payTransparencySalaryPayPeriod": null,
+      "payTransparencySalaryAdditionalInfo": "<ul id=\"isPasted\"><li>Stability, growth, participation in shaping the future unicorn.</li><li>Remote work from any location.</li><li>Competitive salary in EURO/USDT.</li><li>Unlimited vacation.</li><li>Compensation for the purchase of necessary technical devices for the work.</li></ul>",
+      "hideLocationInformation": null,
+      "postingLocations": []
+    },
+    {
+      "id": "f6cc0a9c-d1b1-4391-ac5f-c29797914f7b",
+      "title": "Social Media Content Manager",
+      "departmentId": "268074409",
+      "department": "Social Media & Community",
+      "employmentTypeId": "Contractor",
+      "employmentType": "Contractor",
+      "siteId": 2599373,
+      "site": "Remote",
+      "country": "Switzerland",
+      "language": "en",
+      "description": "<strong>Tangem</strong> is a high-tech company in the blockchain sector was founded in 2017, headquartered in Zug, Switzerland, with branches in North America, Eastern Europe, and APAC.<br /><br /><strong>Tangem</strong> started with the idea of bringing digital assets to the masses using a unique combination of a smartcard-based hardware wallet and mobile applications. Company owns and promotes the technology of hardware cold-wallet for digital assets with secure and simple UX in 220 countries today. Our customers enjoy setup time within 1 minute with the ultimate security level for digital assets on their wallet. Tangem solutions offer multi-support of a growing number of thousands of tokens by a single wallet. SBI Crypto Investment Ltd., the digital asset venture investment company wholly owned by SBI Holdings Inc., has invested $15 million into Tangem in 2019 for mass adoption of blockchain technology.<br /><br />You’ll turn product updates and company priorities into posts people actually stop scrolling for, every day, across our Store, Grow and Spend content streams. X is your main stage, and Crypto Twitter is where you already spend your time.<br /><br />This is a hands-on role. You come up with the ideas, write the posts, brief the designers, ship on time, look at what worked, and do it better next week. You report directly to the Head of Social and get real ownership: routine content goes live on your judgment.",
+      "requirements": "<ul><li>4&#43; years of hands-on social media work where you personally wrote and published content daily</li><li>X is your home platform: you understand how posts, replies, quotes and threads spread there</li><li>Exceptional English copywriting: short, sharp, native-sounding, with strong hooks</li><li>You live in Crypto Twitter and know its culture, its key accounts and its memes</li><li>You use AI tools in your daily work and can show exactly how they make you faster</li><li>Ownership: you suggest what to post, not only how to post it, and you deliver without reminders</li><li>Comfortable writing creatively inside brand and compliance guidelines</li><li>Organized enough to run several streams, designers and deadlines at once</li><li>A habit of looking at your own numbers and changing what you do because of them</li></ul><br />The right person enjoys writing, shipping and improving content every day.",
+      "responsibilities": "<ul><li>Daily content. The content calendar across all our channels: X, Instagram, LinkedIn, Telegram, Discord, Reddit, TikTok, Facebook and YouTube. Ideally, you build a distinct content line for each platform, starting with the priority ones: X, Instagram and LinkedIn. You write and edit posts from idea to publication and keep a steady publishing rhythm.</li><li>Editorial judgment. You don’t wait for detailed briefs. You understand our priorities, suggest what we should post, find the right angle and push back on weak ideas.</li><li>Product into content. Turning product updates, new features, partnerships and co-branded launches into posts that work as social content first, with Tangem’s advantages built in naturally rather than as ads.</li><li>Reactive content and trends. Watching crypto news, memes and conversations every day, spotting where Tangem belongs, and shipping within hours, not days.</li><li>Production. Writing briefs for designers and video editors, keeping tasks on schedule, and handling scheduling and publishing.</li><li>Performance. Weekly reviews with the Head of Social: what worked, why, and which formats and hooks to test next.</li><li>AI-first workflow. Using AI tools and our connected systems (Notion, Jira, Slack, Buffer, Google Workspace, AI assistants and other MCP-connected tools) to cut repetitive work and speed up the path from task to published post.</li><li>Brand and compliance. Keeping Tangem’s tone of voice and following our content guidelines, including rules for regulated products.</li></ul>",
+      "benefits": "<ul><li>Content ownership. Runs 90% of regular content by day 90 (month 1: 40%, month 2: 70%). 80% of posts go live without Head of Social rewrites</li><li>Growth and reactive content. 6&#43; new formats tested, each with a written result. Reactive posts on relevant trends within 3 hours. X engagement rate above the current level.</li><li>Analytics. Weekly reviews, 2 monthly reports with recommendations.</li><li>AI and workflow. Workflow audit by day 30, 2 AI improvements live with before and after time per task.</li></ul>",
+      "sectionLabels": {
+        "benefits": "Success Metrics:",
+        "description": "About the role",
+        "requirements": "What we’re looking for",
+        "responsibilities": "What you’ll own",
+        "payTransparencySalary": "Nice to have"
+      },
+      "publishedAt": "2026-11-25T15:56:24.674284Z",
+      "workspaceTypeId": "on_site",
+      "workspaceType": "On site",
+      "payTransparencyMinSalary": null,
+      "payTransparencyMaxSalary": null,
+      "payTransparencySalaryCurrency": null,
+      "payTransparencySalaryPayPeriod": null,
+      "payTransparencySalaryAdditionalInfo": "<ul><li>Experience in crypto wallets, fintech or consumer tech</li><li>A solid understanding of self-custody</li><li>Organic posts or accounts you grew that you can show us, with numbers</li><li>Basic meme, image or short video editing skills</li><li>Experience automating content workflows or connecting tools through integrations</li></ul><br /><strong>The team<br /></strong><br />You’ll join Tangem’s Social &amp; Community team and report to the Head of Social, who sets the direction and priorities. You turn them into daily content.<br />You’ll work alongside leads for community, ambassadors and creators, with in-house designers and video editors, and with product teams who bring you what’s new. The team is fully remote and works across time zones.",
+      "hideLocationInformation": null,
+      "postingLocations": [
+        {
+          "sourceType": "site",
+          "locationId": 2599373,
+          "name": "Remote",
+          "country": "Switzerland",
+          "region": null,
+          "city": "Zug",
+          "displayFormat": "name",
+          "displayValue": "Remote",
+          "showCity": true,
+          "showRegion": true
+        }
+      ]
+    },
+    {
+      "id": "9ddd3d02-e6a1-4245-b5f5-ddfa00e1f45a",
+      "title": "Senior Kotlin/Java Developer",
+      "departmentId": "268074410",
+      "department": "Java Team",
+      "employmentTypeId": "Contractor",
+      "employmentType": "Contractor",
+      "siteId": 2599373,
+      "site": "Remote",
+      "country": "Switzerland",
+      "language": "en",
+      "description": "We are looking for a Senior Kotlin/Java Backend Engineer who will play a key role in designing system architecture, building APIs, and delivering impactful product features. You will work closely with experienced engineers to shape the technical direction of our platform and ensure we maintain high standards of quality, reliability, and performance.<br><br><strong>About the project&nbsp;</strong><br>Tangem Pay is a next-generation payment solution that enables users to spend cryptocurrency directly via a virtual Visa card anywhere cards are accepted. The product is already live in production, designed to scale across regions, currencies, and regulatory environments, and serves as a bridge between self-custodial crypto assets and real-world financial payments.",
+      "requirements": "<ul><li>Excellent knowledge of&nbsp;Kotlin/Java;</li><li>Strong experience working as a Backend Engineer&nbsp;in production environments;</li><li>Solid understanding of&nbsp;software architecture, design principles, and common patterns;</li><li>Hands-on experience with&nbsp;CI/CD pipelines&nbsp;and modern development workflows;</li><li>Familiarity with cloud-native application development;</li><li>Strong communication and collaboration skills;</li><li>Experience in fintech or payment systems is a strong plus.</li></ul><br><strong>Tech Stack:</strong><br><ul><li>Languages:&nbsp;Kotlin, Java;</li><li>Frameworks:&nbsp;Spring Boot;</li><li>Infrastructure:&nbsp;AWS, Kubernetes;</li><li>Monitoring &amp; Observability:&nbsp;Grafana, Prometheus, Jaeger;</li><li>Databases &amp; Storage:&nbsp;PostgreSQL, Redis;</li><li>Messaging:&nbsp;Kafka;</li><li>ORM / Tools:&nbsp;JOOQ, Liquibase;</li><li>Build Systems: Gradle, Maven.</li></ul>",
+      "responsibilities": "<ul><li>Design and implement resilient, scalable, and high-performance backend services;</li><li>Develop clean, maintainable, and extensible Kotlin/Java code;</li><li>Build and maintain financial and payment-related services;</li><li>Collaborate with product, DevOps, and engineering teams to deliver end-to-end solutions;</li><li>Participate in code reviews, architecture discussions, and technical decision-making;</li><li>Continuously improve system reliability, observability, and performance.</li></ul><br><strong>Why Join Us:</strong><br><ul><li>Work alongside a team of highly skilled professionals;</li><li>Build products using a modern, thoughtfully selected tech stack;</li><li>Minimal bureaucracy and fast decision-making;</li><li>Real ownership: directly influence the product, architecture, and business outcomes;</li><li>Opportunity to grow technically and shape the future of our platform.</li></ul><br>",
+      "benefits": "<ul><li>Stability, development, participation in the future unicorn's growth;</li><li>Remote work from anywhere in the world, with a schedule aligned with GMT+3;</li><li>Competitive salary in&nbsp;EUR/USDT;</li><li>Unlimited vacation;</li><li>Birthday presents;</li><li>Compensation for the purchase of necessary technical devices for the work;</li><li>Paid sick leave.</li></ul>",
+      "sectionLabels": {},
+      "publishedAt": "2026-09-29T14:31:28.348066Z",
+      "workspaceTypeId": "remote",
+      "workspaceType": "Remote",
+      "payTransparencyMinSalary": null,
+      "payTransparencyMaxSalary": null,
+      "payTransparencySalaryCurrency": null,
+      "payTransparencySalaryPayPeriod": null,
+      "payTransparencySalaryAdditionalInfo": null,
+      "hideLocationInformation": null,
+      "postingLocations": []
+    }
+  ],
+  "jobOpeningMetadata": [
+    {
+      "path": "/jobOpening/title",
+      "dataPath": "title",
+      "dataJsonPath": "/jobOpening/title",
+      "fieldType": {
+        "type": "text",
+        "typeData": {}
+      },
+      "isSortable": true,
+      "name": "Job title",
+      "displayOnCareerPages": true,
+      "isCalculated": false,
+      "isFormula": false,
+      "isHistorical": false,
+      "visibilityToggles": [],
+      "isDynamic": false,
+      "toggles": [],
+      "companyFeaturesOperator": null,
+      "operators": [
+        "text_equals",
+        "text_not_equals",
+        "text_contains",
+        "text_not_contains",
+        "exists",
+        "not_exists"
+      ],
+      "isFilterable": true,
+      "isContinuous": null,
+      "companyFeatures": [],
+      "isRequired": true,
+      "description": null,
+      "isCalculatedOnWrite": false,
+      "placeholder": "e.g., Customer Success Manager",
+      "isDisplayable": true,
+      "nonArchivable": false,
+      "formula": null,
+      "isPropertyEditable": {
+        "isSortable": false,
+        "displayOnCareerPages": false,
+        "isCalculated": false,
+        "isFormula": false,
+        "isDisplayable": true,
+        "isHistorical": true,
+        "visibilityToggles": false,
+        "isDynamic": false,
+        "toggles": false,
+        "companyFeaturesOperator": false,
+        "operators": false,
+        "isFilterable": true,
+        "isContinuous": true,
+        "companyFeatures": false,
+        "isRequired": false,
+        "description": true,
+        "isCalculatedOnWrite": false,
+        "nonArchivable": true,
+        "formula": true
+      }
+    },
+    {
+      "path": "/jobOpening/employmentType",
+      "dataPath": "employmentType",
+      "dataJsonPath": "/jobOpening/employmentType",
+      "fieldType": {
+        "type": "list",
+        "typeData": {
+          "listName": "payrollEmploymentType"
+        },
+        "listName": "payrollEmploymentType"
+      },
+      "isSortable": false,
+      "name": "Employment type",
+      "displayOnCareerPages": true,
+      "isCalculated": false,
+      "isFormula": false,
+      "isHistorical": false,
+      "visibilityToggles": [],
+      "isDynamic": false,
+      "toggles": [],
+      "companyFeaturesOperator": null,
+      "operators": [
+        "text_equals",
+        "text_not_equals",
+        "exists",
+        "not_exists"
+      ],
+      "isFilterable": true,
+      "isContinuous": null,
+      "companyFeatures": [],
+      "isRequired": true,
+      "description": null,
+      "isCalculatedOnWrite": false,
+      "placeholder": "Select",
+      "isDisplayable": true,
+      "nonArchivable": false,
+      "formula": null,
+      "isPropertyEditable": {
+        "isSortable": false,
+        "displayOnCareerPages": true,
+        "isCalculated": false,
+        "isFormula": false,
+        "isDisplayable": true,
+        "isHistorical": true,
+        "visibilityToggles": false,
+        "isDynamic": false,
+        "toggles": false,
+        "companyFeaturesOperator": false,
+        "operators": false,
+        "isFilterable": true,
+        "isContinuous": true,
+        "companyFeatures": false,
+        "isRequired": false,
+        "description": true,
+        "isCalculatedOnWrite": false,
+        "nonArchivable": true,
+        "formula": true
+      }
+    },
+    {
+      "path": "/jobOpening/department",
+      "dataPath": "department",
+      "dataJsonPath": "/jobOpening/department",
+      "fieldType": {
+        "type": "list",
+        "typeData": {
+          "listName": "department"
+        },
+        "listName": "department"
+      },
+      "isSortable": false,
+      "name": "Department",
+      "displayOnCareerPages": true,
+      "isCalculated": false,
+      "isFormula": false,
+      "isHistorical": false,
+      "visibilityToggles": [],
+      "isDynamic": false,
+      "toggles": [],
+      "companyFeaturesOperator": null,
+      "operators": [
+        "text_equals",
+        "text_not_equals",
+        "exists",
+        "not_exists"
+      ],
+      "isFilterable": true,
+      "isContinuous": null,
+      "companyFeatures": [],
+      "isRequired": true,
+      "description": null,
+      "isCalculatedOnWrite": false,
+      "placeholder": "Select",
+      "isDisplayable": true,
+      "nonArchivable": false,
+      "formula": null,
+      "isPropertyEditable": {
+        "isSortable": false,
+        "displayOnCareerPages": true,
+        "isCalculated": false,
+        "isFormula": false,
+        "isDisplayable": true,
+        "isHistorical": true,
+        "visibilityToggles": false,
+        "isDynamic": false,
+        "toggles": false,
+        "companyFeaturesOperator": false,
+        "operators": false,
+        "isFilterable": true,
+        "isContinuous": true,
+        "companyFeatures": false,
+        "isRequired": false,
+        "description": true,
+        "isCalculatedOnWrite": false,
+        "nonArchivable": true,
+        "formula": true
+      }
+    },
+    {
+      "path": "/jobOpening/siteId",
+      "dataPath": "siteId",
+      "dataJsonPath": "/jobOpening/siteId",
+      "fieldType": {
+        "type": "list_id",
+        "typeData": {
+          "listName": "site"
+        },
+        "listName": "site"
+      },
+      "isSortable": false,
+      "name": "Site",
+      "displayOnCareerPages": true,
+      "isCalculated": false,
+      "isFormula": false,
+      "isHistorical": false,
+      "visibilityToggles": [],
+      "isDynamic": false,
+      "toggles": [],
+      "companyFeaturesOperator": null,
+      "operators": [
+        "number_equals",
+        "number_not_equal",
+        "exists",
+        "not_exists"
+      ],
+      "isFilterable": true,
+      "isContinuous": null,
+      "companyFeatures": [],
+      "isRequired": true,
+      "description": null,
+      "isCalculatedOnWrite": false,
+      "placeholder": "Select",
+      "isDisplayable": true,
+      "nonArchivable": false,
+      "formula": null,
+      "isPropertyEditable": {
+        "isSortable": false,
+        "displayOnCareerPages": false,
+        "isCalculated": false,
+        "isFormula": false,
+        "isDisplayable": true,
+        "isHistorical": true,
+        "visibilityToggles": false,
+        "isDynamic": false,
+        "toggles": false,
+        "companyFeaturesOperator": false,
+        "operators": false,
+        "isFilterable": true,
+        "isContinuous": true,
+        "companyFeatures": false,
+        "isRequired": false,
+        "description": true,
+        "isCalculatedOnWrite": false,
+        "nonArchivable": true,
+        "formula": true
+      }
+    }
+  ]
+}
