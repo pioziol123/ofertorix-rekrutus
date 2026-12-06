@@ -104,7 +104,8 @@ export const titleOf = (job: Job): string => String(job.job)
  * in the given order and as often as given. With recorded jobs only, it is
  * the recorded page trimmed to them; with none, it is the recorded page
  * with every category left without a job, and a job of another id goes
- * into the category "Development", both built pages
+ * into the category "Development", both built pages; with another build
+ * number than the recorded one, it is a built site update
  * (ASSUMPTION(oferty-pracy-amk.30/ASM-1)).
  */
 export function listPage(

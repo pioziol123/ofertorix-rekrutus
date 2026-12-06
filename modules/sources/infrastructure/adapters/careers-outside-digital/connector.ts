@@ -46,7 +46,8 @@ export const outsideDigitalLayoutChanged =
  * ad come from one separate read under the build number, handed to the
  * batch store in batches as they are read (CO-R05). A read answered 404 is
  * tried once more under the build number of a fresh read of the careers
- * page, which then serves the remaining ads; a second failure, another
+ * page, which then serves the remaining ads; that fresh read fails as the
+ * first read of the page does. A second failure of the ad, another
  * answer than 200 or a body without the details is a failed read that
  * skips the ad and makes the sync incomplete (CL-R08). Any other failure of
  * a request (no answer after the retries, a body over 20 MB, a
@@ -65,8 +66,29 @@ export function createOutsideDigitalCareersConnector(
   )
   const get = (url: URL, accept: string, signal: AbortSignal) =>
     request(url, { headers: { accept }, redirect: 'manual' }, signal)
-  const readList = (signal: AbortSignal) =>
-    get(new URL(outsideDigitalCareersPage), 'text/html', signal)
+  /**
+   * One read of the careers page: HTTP 404 is the missing list, any other
+   * status other than 200 a connector error, and a page without the list a
+   * changed layout (CO-R04, CL-R10).
+   */
+  const readCareersPage = async (
+    signal: AbortSignal,
+  ): Promise<OutsideDigitalList> => {
+    const response = await get(
+      new URL(outsideDigitalCareersPage),
+      'text/html',
+      signal,
+    )
+    if (response.status === 404)
+      throw new ConnectorError(outsideDigitalNotFound)
+    if (response.status !== 200)
+      throw new ConnectorError(
+        `Outside Digital careers page HTTP ${response.status}`,
+      )
+    const list = readOutsideDigitalList(response.body.toString('utf8'))
+    if (!list) throw new ConnectorError(outsideDigitalLayoutChanged)
+    return list
+  }
   return {
     name: companySourceId(entry),
     infersUnavailabilityFromAbsence: true,
@@ -80,33 +102,8 @@ export function createOutsideDigitalCareersConnector(
     async fetch(parameters, onBatch, signal) {
       throwIfAborted(signal)
       checkScope(parameters, entry)
-      const response = await readList(signal)
-      if (response.status === 404)
-        throw new ConnectorError(outsideDigitalNotFound)
-      if (response.status !== 200)
-        throw new ConnectorError(
-          `Outside Digital careers page HTTP ${response.status}`,
-        )
-      const list = readOutsideDigitalList(response.body.toString('utf8'))
-      if (!list) throw new ConnectorError(outsideDigitalLayoutChanged)
+      const list = await readCareersPage(signal)
       let buildId = list.buildId
-      /**
-       * The build number of a fresh read of the careers page, or null when
-       * that read gives none: then the ad whose read answered 404 counts as
-       * a failed read (ASSUMPTION(oferty-pracy-amk.30/ASM-2)).
-       */
-      const freshBuildId = async (
-        signal: AbortSignal,
-      ): Promise<string | null> => {
-        // ASSUMPTION(oferty-pracy-amk.17/ASM-2): the HTTP helper's own
-        // errors of this read end the fetch, as for any read of an ad.
-        const fresh = await readList(signal)
-        if (fresh.status !== 200) return null
-        const page: OutsideDigitalList | null = readOutsideDigitalList(
-          fresh.body.toString('utf8'),
-        )
-        return page?.buildId ?? null
-      }
       const tally = createCompanyListTally({ filtered: false })
       await readListedAdsOneByOne(
         list.jobs.map((job) =>
@@ -128,14 +125,11 @@ export function createOutsideDigitalCareersConnector(
             // old one answers 404, so the ad is read once more under the
             // build number of a fresh read of the careers page, which then
             // serves the remaining ads.
-            const fresh = await freshBuildId(signal)
-            // ASSUMPTION(oferty-pracy-amk.30/ASM-2): no build number from the
-            // fresh read is a failed read of this ad.
-            if (fresh === null)
-              throw new AdReadFailedError(
-                'Outside Digital careers page gave no new build number',
-              )
-            buildId = fresh
+            // The fresh read is the list request sent again, so it fails
+            // as the first one does: a missing list, another status or a
+            // changed layout ends the fetch with a connector error (CO-R04,
+            // CL-R10).
+            buildId = (await readCareersPage(signal)).buildId
             read = await readDetails(buildId)
           }
           if (read.status !== 200)

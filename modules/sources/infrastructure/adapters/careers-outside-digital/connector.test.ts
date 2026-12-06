@@ -285,6 +285,10 @@ describe('Outside Digital reads under a changed build number (CO-AC05)', () => {
    * update; every later read of it gives the recorded one, under which the
    * site answers the reads of ads.
    */
+  // ASSUMPTION(oferty-pracy-amk.30/ASM-1): the recorded page given first
+  // with an old build number and then with `fresh`, as a site update would
+  // give it; the reads under another build number than the recorded one
+  // are answered the site's recorded 404.
   const staleThenFresh = (chosen: Job[], fresh = recordedBuildId) => {
     let lists = 0
     return {
@@ -302,6 +306,7 @@ describe('Outside Digital reads under a changed build number (CO-AC05)', () => {
   }
 
   it('reads an ad answered "not found" once more under the build number of a fresh read of the page, stores it, and the sync is complete', async () => {
+    // ASSUMPTION(oferty-pracy-amk.30/ASM-1): a built site update.
     const stale = staleThenFresh([sales, head, marketing])
     const { ads, result, requests } = await sync(stale.answer)
     expect(requests).toEqual([
@@ -323,6 +328,7 @@ describe('Outside Digital reads under a changed build number (CO-AC05)', () => {
   })
 
   it('skips an ad whose second read fails too, and the sync is incomplete', async () => {
+    // ASSUMPTION(oferty-pracy-amk.30/ASM-1): a built site update.
     // The fresh page gives the same old build number again.
     const stale = staleThenFresh([sales, head], 'oldBuild123')
     const { ads, result, requests } = await sync(stale.answer)
@@ -362,27 +368,53 @@ describe('Outside Digital reads under a changed build number (CO-AC05)', () => {
     })
   })
 
-  it('counts the ad as failed when the fresh read of the page gives no build number, and reads the others (ASSUMPTION(oferty-pracy-amk.30/ASM-2))', async () => {
-    let lists = 0
-    const { ads, result, requests } = await sync(() => ({
-      list: () => {
-        lists++
-        if (lists === 1) return new Response(listPage([sales, head], 'old'))
-        // ASSUMPTION(oferty-pracy-amk.30/ASM-1): the fresh page answered
-        // with a server error, then without its data block.
-        return lists <= 4
-          ? new Response('', { status: 500 })
-          : new Response(pageWithoutData())
-      },
-      ads: recorded.ads,
-    }))
-    // The server error is retried twice (CL-R11).
-    expect(requests.filter((url) => url === pageUrl)).toHaveLength(1 + 3 + 1)
-    expect(ads).toEqual([])
-    expect(result).toMatchObject({
-      complete: false,
-      diagnostics: { failed: 2, stored: 0 },
-    })
+  it('fails the sync as the first read of the page does when the fresh read of the page is answered otherwise than 200 or without the list (CO-R04, CL-R10)', async () => {
+    const cases: [() => Response, string | ConnectorError][] = [
+      // ASSUMPTION(oferty-pracy-amk.30/ASM-1): the fresh page answered the
+      // site's recorded 404 page of another address.
+      [recordedNotFound, new ConnectorError(outsideDigitalNotFound)],
+      [
+        () => new Response('', { status: 500 }),
+        new ConnectorError('Outside Digital careers page HTTP 500'),
+      ],
+      // ASSUMPTION(oferty-pracy-amk.30/ASM-1): the fresh page without its
+      // data block.
+      [
+        () => new Response(pageWithoutData()),
+        new ConnectorError(outsideDigitalLayoutChanged),
+      ],
+    ]
+    for (const [fresh, error] of cases) {
+      let lists = 0
+      const onBatch = vi.fn()
+      const service = outsideDigitalSite(() => ({
+        list: () => {
+          lists++
+          // ASSUMPTION(oferty-pracy-amk.30/ASM-1): the recorded page with
+          // an old build number, as before a site update.
+          return lists === 1
+            ? new Response(listPage([sales, head], 'oldBuild123'))
+            : fresh()
+        },
+        ads: recorded.ads,
+      }))
+      const connector = createOutsideDigitalCareersConnector(outsideDigital, {
+        fetch: service.fetch,
+        sleep: async () => {},
+      })
+      await expect(
+        connector.fetch(
+          connector.scopeParameters(),
+          onBatch,
+          new AbortController().signal,
+        ),
+      ).rejects.toThrow(error)
+      // The first ad's read and the fresh read of the page; no ad after it.
+      expect(service.requests.filter((url) => url !== pageUrl)).toEqual([
+        readUrl(sales, 'oldBuild123'),
+      ])
+      expect(onBatch).not.toHaveBeenCalled()
+    }
   })
 })
 
@@ -428,7 +460,8 @@ describe('Outside Digital completeness', () => {
         sales,
         fullstack,
       ],
-      // The read of the fourth ad answered with the site's recorded 404.
+      // ASSUMPTION(oferty-pracy-amk.30/ASM-1): the read of the fourth ad
+      // answered with the site's recorded 404 of an ad it does not have.
       ads: { ...recorded.ads, [idOf(fullstack)]: recordedNotFound },
     })
     expect(ads.map((ad) => ad.externalId).sort()).toEqual(
@@ -746,7 +779,7 @@ describe('Outside Digital failures (CL-AC11)', () => {
     await expect(deferred.fetched).rejects.toThrow(RetryDeferredError)
   })
 
-  it('ends the fetch when the fresh read of the page after a 404 gets no answer (ASSUMPTION(oferty-pracy-amk.17/ASM-2))', async () => {
+  it('ends the fetch when the fresh read of the page after a 404 gets no answer, as a list request does', async () => {
     let lists = 0
     const service = outsideDigitalSite(() => ({
       list: [sales, head],

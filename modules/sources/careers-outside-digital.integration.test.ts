@@ -282,6 +282,10 @@ integration('the Outside Digital careers page on a real database', () => {
    * update, and every later read of it gives `fresh`; the site answers the
    * reads of ads under the recorded build number only.
    */
+  // ASSUMPTION(oferty-pracy-amk.30/ASM-1): the recorded page given first
+  // with an old build number and then with `fresh`, as a site update would
+  // give it; the reads under another build number than the recorded one
+  // are answered the site's recorded 404.
   const staleThenFresh = (chosen: Job[], fresh: string): SiteAnswer => {
     let lists = 0
     return {
@@ -296,6 +300,7 @@ integration('the Outside Digital careers page on a real database', () => {
   }
 
   it('CO-AC05: an ad whose read answers "not found" is stored after a fresh read of the page gives a new build number, and the sync is complete', async () => {
+    // ASSUMPTION(oferty-pracy-amk.30/ASM-1): a built site update.
     site.answer = staleThenFresh([a, b], recordedBuildId)
     const run = await syncList()
     expect(requests).toEqual([
@@ -313,6 +318,7 @@ integration('the Outside Digital careers page on a real database', () => {
   })
 
   it('CO-AC05: an ad whose second read fails too is skipped and the sync is incomplete', async () => {
+    // ASSUMPTION(oferty-pracy-amk.30/ASM-1): a built site update.
     site.answer = listing(a, b)
     await syncList()
     requests = []
@@ -399,7 +405,8 @@ integration('the Outside Digital careers page on a real database', () => {
         a,
         d,
       ],
-      // The read of the fourth ad answered with the site's recorded 404,
+      // ASSUMPTION(oferty-pracy-amk.30/ASM-1): the read of the fourth ad
+      // answered with the site's recorded 404 of an ad it does not have,
       // also after a fresh read of the page.
       ads: { ...recorded.ads, [idOf(d)]: recordedNotFound },
     }
