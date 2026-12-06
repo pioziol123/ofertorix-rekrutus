@@ -399,16 +399,25 @@ integration('the Outside Digital careers page on a real database', () => {
       list: [
         a,
         // ASSUMPTION(oferty-pracy-amk.30/ASM-1): a job built from a
-        // recorded one without its title.
+        // recorded one without its title on the list.
         builtJob(c, { without: ['job'] }),
         // ASSUMPTION(oferty-pracy-amk.30/ASM-1): a recorded job listed twice.
         a,
         d,
       ],
-      // ASSUMPTION(oferty-pracy-amk.30/ASM-1): the read of the fourth ad
-      // answered with the site's recorded 404 of an ad it does not have,
-      // also after a fresh read of the page.
-      ads: { ...recorded.ads, [idOf(d)]: recordedNotFound },
+      ads: {
+        ...recorded.ads,
+        // ASSUMPTION(oferty-pracy-amk.30/ASM-1): the recorded read of the
+        // ad without a title on the list, with an empty name.
+        [idOf(c)]: builtRead(recorded.ads[idOf(c)]!, (details) => ({
+          ...details,
+          name: '',
+        })),
+        // ASSUMPTION(oferty-pracy-amk.30/ASM-1): the read of the fourth ad
+        // answered with the site's recorded 404 of an ad it does not have,
+        // also after a fresh read of the page.
+        [idOf(d)]: recordedNotFound,
+      },
     }
     const run = await syncList()
     expect(run.status).toBe('partial')

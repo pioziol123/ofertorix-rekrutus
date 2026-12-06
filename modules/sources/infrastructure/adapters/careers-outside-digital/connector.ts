@@ -6,7 +6,7 @@ import {
   AdReadFailedError,
   createCompanyListRequest,
   createCompanyListTally,
-  readListedAdsOneByOne,
+  readAdsOneByOne,
   type CompanyListTransport,
 } from '../company-list/company-list.ts'
 import {
@@ -42,8 +42,11 @@ export const outsideDigitalLayoutChanged =
  * empty list (CL-R09). A page without that block, its build number or its
  * categories fails the sync with a message saying the layout changed, and
  * HTTP 404 is the missing list (CL-R10, CO-R04); any other status other
- * than 200 ends the fetch with a connector error. The details of each valid
- * ad come from one separate read under the build number, handed to the
+ * than 200 ends the fetch with a connector error. The details of each job
+ * with an identifier come from one separate read under the build number,
+ * also when the list gives the job no title, since the title is the
+ * details' `name` before the list's; a job whose list title says it is no
+ * job ad is not read (CL-R13). The read ads are handed to the
  * batch store in batches as they are read (CO-R05). A read answered 404 is
  * tried once more under the build number of a fresh read of the careers
  * page, which then serves the remaining ads; that fresh read fails as the
@@ -105,12 +108,26 @@ export function createOutsideDigitalCareersConnector(
       const list = await readCareersPage(signal)
       let buildId = list.buildId
       const tally = createCompanyListTally({ filtered: false })
-      await readListedAdsOneByOne(
+      const reading = new Set<string>()
+      await readAdsOneByOne(
         list.jobs.map((job) =>
           translateOutsideDigitalJob(job, entry.companyName),
         ),
         async (ad, signal) => {
           const id = ad.jobOfferKey.trim()
+          // The title is the details' `name`, or the list's when that is
+          // empty (design CO, stored content), so a job is read whenever
+          // its id can stand in an address, also without a title on the
+          // list, and the tally decides on the read ad's title (CL-R08).
+          // A job without such an id is handed over as listed and rejected;
+          // one whose list title already says it is no job ad is skipped
+          // without a read (CL-R13).
+          if (!id || (ad.title && !tally.admits(ad))) return ad
+          if (reading.has(id)) {
+            tally.repeated()
+            return null
+          }
+          reading.add(id)
           const readDetails = (build: string) =>
             get(outsideDigitalAdRead(build, id), 'application/json', signal)
           // ASSUMPTION(oferty-pracy-amk.17/ASM-2): only an answer other than

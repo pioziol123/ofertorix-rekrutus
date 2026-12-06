@@ -448,21 +448,48 @@ describe('Outside Digital completeness', () => {
     })
   })
 
+  it('CO-R03: reads a job the list gives no title and stores it under the name its details give', async () => {
+    const { ads, result, requests } = await sync({
+      // ASSUMPTION(oferty-pracy-amk.30/ASM-1): a job built from a recorded
+      // one without its title on the list.
+      list: [builtJob(head, { without: ['job'] }), backend],
+      ads: recorded.ads,
+    })
+    expect(requests).toEqual([pageUrl, readUrl(head), readUrl(backend)])
+    expect(ads.map((ad) => [ad.externalId, ad.content.title])).toEqual([
+      [idOf(head), titleOf(head)],
+      [idOf(backend), titleOf(backend)],
+    ])
+    expect(result).toMatchObject({
+      complete: true,
+      diagnostics: { rejected: 0, stored: 2 },
+    })
+  })
+
   it('CL-AC08: skips an ad without a title, a repeated ad and an ad whose read fails, stores the others once and reports incomplete', async () => {
     const { ads, result } = await sync({
       list: [
         sales,
         // ASSUMPTION(oferty-pracy-amk.30/ASM-1): a job built from a
-        // recorded one without its title.
+        // recorded one without its title on the list.
         builtJob(head, { without: ['job'] }),
         backend,
         // ASSUMPTION(oferty-pracy-amk.30/ASM-1): a recorded job listed twice.
         sales,
         fullstack,
       ],
-      // ASSUMPTION(oferty-pracy-amk.30/ASM-1): the read of the fourth ad
-      // answered with the site's recorded 404 of an ad it does not have.
-      ads: { ...recorded.ads, [idOf(fullstack)]: recordedNotFound },
+      ads: {
+        ...recorded.ads,
+        // ASSUMPTION(oferty-pracy-amk.30/ASM-1): the recorded read of the
+        // ad without a title on the list, with an empty name.
+        [idOf(head)]: builtRead(recorded.ads[idOf(head)]!, (d) => ({
+          ...d,
+          name: '',
+        })),
+        // ASSUMPTION(oferty-pracy-amk.30/ASM-1): the read of the fourth ad
+        // answered with the site's recorded 404 of an ad it does not have.
+        [idOf(fullstack)]: recordedNotFound,
+      },
     })
     expect(ads.map((ad) => ad.externalId).sort()).toEqual(
       [sales, backend].map(idOf).sort(),

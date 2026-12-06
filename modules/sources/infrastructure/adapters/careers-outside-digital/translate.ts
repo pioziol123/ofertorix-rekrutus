@@ -88,8 +88,10 @@ export const outsideDigitalAdRead = (buildId: string, id: string): URL =>
 /**
  * Translates one listed job into stored ad content without its details
  * (CO-R03): the identifier, the link, the list's title and city. The
- * identifier is empty and the title null when the entry gives none, so the
- * shared tally rejects it before its details are read. The company name is
+ * identifier is empty and the title null when the entry gives none; a job
+ * without an identifier is rejected before any read, and one without a
+ * title is read and rejected only when its details give no `name` either.
+ * The company name is
  * the entry's; the work mode, working time, salary and expiry date stay
  * unknown.
  */
