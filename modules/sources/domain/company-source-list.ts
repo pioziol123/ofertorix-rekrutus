@@ -2,6 +2,7 @@ import type {
   AshbyCompanySource,
   BambooHrCompanySource,
   BreezyHrCompanySource,
+  CareersPageCompanySource,
   ComeetCompanySource,
   CompanySource,
   GemCompanySource,
@@ -24,7 +25,7 @@ import type {
 /**
  * The entries of the list of company sources (CL-R01, L1-R01, AS-R01,
  * GH-R01, BH-R01, TT-R01, WK-R01, RC-R01, WD-R01,
- * RP-R01, JZ-R01, BZ-R01, PS-R01, CM-R01, PP-R01, GM-R01, ZH-R01, ND-R01, HB-R01, LC-R01).Adding a company on a service with a connector is a new entry here and needs no
+ * RP-R01, JZ-R01, BZ-R01, PS-R01, CM-R01, PP-R01, GM-R01, ZH-R01, ND-R01, HB-R01, LC-R01, CS-R02). Adding a company on a service with a connector is a new entry here and needs no
  * other change; a withdrawn company is disabled, not removed (CL-R12).
  */
 const lever = (
@@ -181,6 +182,17 @@ const hibob = (company: string, companyName: string): HiBobCompanySource => ({
 
 const lucca = (company: string, companyName: string): LuccaCompanySource => ({
   service: 'lucca',
+  company,
+  companyName,
+  enabled: true,
+})
+
+/** A company's own careers page with a connector of its own (CS-R02). */
+const careersPage = (
+  company: CareersPageCompanySource['company'],
+  companyName: string,
+): CareersPageCompanySource => ({
+  service: 'careers',
   company,
   companyName,
   enabled: true,
@@ -420,4 +432,5 @@ export const companySources: readonly CompanySource[] = [
   nodi('dlocal', 'dLocal'),
   hibob('join-tangem', 'Tangem'),
   lucca('tremau', 'Tremau'),
+  careersPage('skyro', 'Skyro'),
 ]

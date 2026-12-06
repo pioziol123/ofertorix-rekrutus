@@ -5,6 +5,7 @@ import {
 import { createAshbyConnector } from '../ashby/connector.ts'
 import { createBambooHrConnector } from '../bamboohr/connector.ts'
 import { createBreezyHrConnector } from '../breezyhr/connector.ts'
+import { createSkyroCareersConnector } from '../careers-skyro/connector.ts'
 import { createComeetConnector } from '../comeet/connector.ts'
 import type { SourceConnector } from '../connector.ts'
 import { createGemConnector } from '../gem/connector.ts'
@@ -77,6 +78,12 @@ export function createCompanyListConnectors(
         return createHiBobConnector(entry, transport)
       case 'lucca':
         return createLuccaConnector(entry, transport)
+      case 'careers':
+        // A careers page has a connector made for it alone (CS).
+        switch (entry.company) {
+          case 'skyro':
+            return createSkyroCareersConnector(entry, transport)
+        }
     }
   })
 }
