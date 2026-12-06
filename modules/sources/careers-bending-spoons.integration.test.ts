@@ -86,8 +86,8 @@ const pageUrl = 'https://jobs.bendingspoons.com/'
 
 integration('the Bending Spoons careers page on a real database', () => {
   const suffix = randomUUID().replaceAll('-', '')
-  const schema = `cb_bending_spoons_${suffix}`
-  const queueSchema = `cb_bending_spoons_q_${suffix}`
+  const schema = `cb_bspoons_${suffix}`
+  const queueSchema = `cb_bspoons_q_${suffix}`
   const previousQueueSchema = process.env.PG_BOSS_SCHEMA
   let admin: Pool
   let pool: Pool
