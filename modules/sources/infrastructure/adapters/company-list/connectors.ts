@@ -12,6 +12,7 @@ import { createGreenhouseConnector } from '../greenhouse/connector.ts'
 import { createHiBobConnector } from '../hibob/connector.ts'
 import { createJazzHrConnector } from '../jazzhr/connector.ts'
 import { createLeverConnector } from '../lever/connector.ts'
+import { createLuccaConnector } from '../lucca/connector.ts'
 import { createNodiConnector } from '../nodi/connector.ts'
 import { createPersonioConnector } from '../personio/connector.ts'
 import { createPinpointConnector } from '../pinpoint/connector.ts'
@@ -74,6 +75,8 @@ export function createCompanyListConnectors(
         return createNodiConnector(entry, transport)
       case 'hibob':
         return createHiBobConnector(entry, transport)
+      case 'lucca':
+        return createLuccaConnector(entry, transport)
     }
   })
 }

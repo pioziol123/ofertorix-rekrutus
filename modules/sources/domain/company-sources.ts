@@ -36,6 +36,7 @@ export const companyListServices = {
   zohorecruit: { name: 'Zoho Recruit' },
   nodi: { name: 'Nodi' },
   hibob: { name: 'HiBob' },
+  lucca: { name: 'Lucca' },
 } as const
 
 export type CompanyListService = keyof typeof companyListServices
@@ -208,6 +209,13 @@ export type NodiCompanySource = Entry & { service: 'nodi' }
  */
 export type HiBobCompanySource = Entry & { service: 'hibob' }
 
+/**
+ * A company list on Lucca (LC-R01). `company` is the company's path on
+ * Lucca's job board, e.g. `tremau`, whose page
+ * `https://jobs.world.luccasoftware.com/<company>` lists its ads.
+ */
+export type LuccaCompanySource = Entry & { service: 'lucca' }
+
 export type CompanySource =
   | LeverCompanySource
   | AshbyCompanySource
@@ -227,6 +235,7 @@ export type CompanySource =
   | ZohoRecruitCompanySource
   | NodiCompanySource
   | HiBobCompanySource
+  | LuccaCompanySource
 
 /**
  * The source id `<service>-<company identifier>`, e.g. `lever-1inch`. Ashby
