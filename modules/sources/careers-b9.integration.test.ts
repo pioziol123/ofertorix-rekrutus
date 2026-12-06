@@ -230,6 +230,9 @@ integration('the B9 careers page on a real database', () => {
     const perSync = [pageUrl, ...items.map(adUrl)]
     expect(sent).toEqual(perSync)
     expect(requests).toEqual(perSync)
+    // ASSUMPTION(oferty-pracy-amk.31/ASM-3): the recorded page's item
+    // without a link is no entry, so both syncs of the five linked ads are
+    // complete.
     expect([panel.status, plain.status]).toEqual(['complete', 'complete'])
     expect(Object.keys(await availability()).sort()).toEqual(
       items.map(idOf).sort(),

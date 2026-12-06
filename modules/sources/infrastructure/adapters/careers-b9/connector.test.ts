@@ -156,6 +156,8 @@ describe('B9 careers page read', () => {
     })
     expect(requests).toEqual([pageUrl, ...linked.map(adUrl)])
     expect(ads.map((ad) => ad.externalId)).toEqual(linked.map(slugOf))
+    // ASSUMPTION(oferty-pracy-amk.31/ASM-3): the recorded item without a
+    // link is no entry, so the page gives five entries and is complete.
     expect(result).toMatchObject({
       complete: true,
       diagnostics: { received: 5, stored: 5, failed: 0 },
@@ -272,6 +274,9 @@ describe('B9 ad content', () => {
       'Paid Traffic Marketing Manager (Google, TikTok, Meta, ASA)',
     )
     expect(stored.content.title).toBe('Paid Traffic Marketing Manager')
+    // ASSUMPTION(oferty-pracy-amk.31/ASM-2): the sections are the page's
+    // `section` elements opening with an h2, without "Interested?" and
+    // "Other openings".
     expect(record.page.sections.map((s) => s.heading)).toEqual([
       'About B9',
       'About the role',
