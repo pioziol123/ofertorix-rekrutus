@@ -200,6 +200,7 @@ async function readCategory(
   get: (url: URL) => Promise<{ status: number; body: Buffer }>,
 ): Promise<{ slugs: string[]; pages: number }> {
   const slugs: string[] = []
+  let total = 0
   for (let page = 1; ; page++) {
     const response = await get(remocateCategoryUrl(category, page))
     if (
@@ -210,14 +211,17 @@ async function readCategory(
       throw new ConnectorError(remocateListNotFound)
     // ASSUMPTION(oferty-pracy-amk.23/ASM-2): remocate answers a page past
     // the end of a category with its 404 page, so a 404 after a full page
-    // is the end of the category, a page listing no ad.
-    if (response.status === 404 && page > 1) return { slugs, pages: page - 1 }
+    // is the end of the category, a page listing no ad, once the pages read
+    // hold as many ads as the first page counted; any other 404 fails.
+    if (response.status === 404 && page > 1 && slugs.length >= total)
+      return { slugs, pages: page - 1 }
     if (response.status !== 200)
       throw new ConnectorError(`remocate HTTP ${response.status}`)
     const listed = readRemocateCategoryPage(response.body.toString('utf8'))
     if (listed === null) throw new ConnectorError(remocateUnexpectedShape)
-    slugs.push(...listed)
-    if (listed.length < remocatePageSize) return { slugs, pages: page }
+    if (page === 1) total = listed.total
+    slugs.push(...listed.slugs)
+    if (listed.slugs.length < remocatePageSize) return { slugs, pages: page }
   }
 }
 

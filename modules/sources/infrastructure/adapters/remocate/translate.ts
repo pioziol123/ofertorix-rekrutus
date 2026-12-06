@@ -45,25 +45,32 @@ function slugOf(address: string): string | null {
   }
 }
 
+const jobsFound = /\b(\d[\d,]*) jobs? found\b/
+
 /**
  * A category page: the slug of each ad it lists, in its order, repeats
- * included, or null for a page without the list. The list is the page's
- * section that counts the jobs found ("93 jobs found", "0 jobs found");
- * each ad of it is a link to its page `/jobs/{slug}`.
+ * included, and the number of jobs the category holds as the page counts
+ * them, or null for a page without the list. The list is the page's section
+ * that counts the jobs found ("93 jobs found", "0 jobs found"); each ad of
+ * it is a link to its page `/jobs/{slug}`.
  */
-export function readRemocateCategoryPage(html: string): string[] | null {
+export function readRemocateCategoryPage(
+  html: string,
+): { slugs: string[]; total: number } | null {
   const page = readablePage(html)
   const list = findElements(page, (element) => element.name === 'section')
     .reverse()
-    .find((section) => /\b\d[\d,]* jobs? found\b/.test(textOf(section.inner)))
+    .find((section) => jobsFound.test(textOf(section.inner)))
   if (!list) return null
-  return findElements(
+  const total = Number(
+    jobsFound.exec(textOf(list.inner))![1]!.replaceAll(',', ''),
+  )
+  const slugs = findElements(
     list.inner,
     (element) =>
-      element.name === 'a' &&
-      adPath.test(element.attributes.href ?? '') &&
-      !/^https?:/.test(element.attributes.href ?? ''),
+      element.name === 'a' && adPath.test(element.attributes.href ?? ''),
   ).map((link) => adPath.exec(link.attributes.href!)![1]!)
+  return { slugs, total }
 }
 
 /** The `JobPosting` block of an ad page as remocate gives it. */

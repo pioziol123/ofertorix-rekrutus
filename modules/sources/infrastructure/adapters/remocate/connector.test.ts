@@ -15,6 +15,7 @@ import {
   remocateService,
   sitemapMarks,
   slugsOf,
+  withJobsFound,
   type RemocateAnswers,
 } from '../../../../../tests/fixtures/remocate/recorded.ts'
 import { projectSourceAd } from '../../../domain/ad-projection.ts'
@@ -235,9 +236,14 @@ describe('the remocate read', () => {
   it('RM-R04: a category of one full page ends at the 404 remocate answers past the end, complete (ASSUMPTION(oferty-pracy-amk.23/ASM-2))', async () => {
     const { requests, result, stored } = await sync(
       recorded({
-        // Development's recorded page 15 as its only page: page 2 answers
-        // remocate's recorded 404 page past the end.
-        categories: { development: [dev15], qa: [qa5], manager: [manager21] },
+        // Development's recorded page 15 as its only page, counting 20 jobs
+        // (ASSUMPTION(oferty-pracy-amk.23/ASM-1)): page 2 answers remocate's
+        // recorded 404 page past the end.
+        categories: {
+          development: [withJobsFound(dev15, 20)],
+          qa: [qa5],
+          manager: [manager21],
+        },
       }),
     )
     expect(requests).toContain(categoryUrl('development', 2))
@@ -246,6 +252,18 @@ describe('the remocate read', () => {
       diagnostics: { categories: { development: { pages: 1, ads: 20 } } },
     })
     expect(stored).toHaveLength(29)
+  })
+
+  it('RM-R04: a 404 after a full page before the category counted its jobs fails the sync (ASSUMPTION(oferty-pracy-amk.23/ASM-2))', async () => {
+    // Development's recorded page 15, counting 999 jobs, as its only page:
+    // page 2 answers remocate's recorded 404 page.
+    await expect(
+      sync(
+        recorded({
+          categories: { development: [dev15], qa: [qa5], manager: [manager21] },
+        }),
+      ),
+    ).rejects.toThrow(new ConnectorError('remocate HTTP 404'))
   })
 
   it('RM-R06: an empty QA category makes the sync incomplete and the other ads are stored', async () => {

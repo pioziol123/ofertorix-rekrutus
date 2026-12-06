@@ -127,6 +127,17 @@ export function categoryPage(
   return page.replace(list.inner, listed.join(''))
 }
 
+/**
+ * A category page with the number of jobs it counts replaced
+ * (ASSUMPTION(oferty-pracy-amk.23/ASM-1)).
+ */
+export function withJobsFound(page: string, total: number): string {
+  const count =
+    /(<span class="font-medium text-slate-700">)[\d,]+(<\/span> <!-- -->jobs)/
+  if (!count.test(page)) throw new Error('no count of jobs found')
+  return page.replace(count, `$1${total}$2`)
+}
+
 /** The `JobPosting` script of a recorded ad page, as recorded, and its block. */
 function postingScript(page: string): {
   script: string
