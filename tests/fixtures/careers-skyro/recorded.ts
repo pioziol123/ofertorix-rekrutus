@@ -4,7 +4,10 @@ import { readFileSync } from 'node:fs'
  * Pages recorded from Skyro's careers page
  * `https://www.skyro.io/career-and-culture` on 2026-12-06.
  *
- * - `page.html`: the page answered with HTTP 200, trimmed to its data. The
+ * Each page is kept as one JSON string, so formatting the repository leaves
+ * the recorded HTML as it is.
+ *
+ * - `page.json` (`page`): the page answered with HTTP 200, trimmed to its data. The
  *   page is built by Next.js, whose data arrives as flight rows in
  *   `self.__next_f.push([1, "…"])` scripts. Every element but those scripts
  *   is left out, and of the page's 150 rows only 43 are kept, each as
@@ -15,7 +18,7 @@ import { readFileSync } from 'node:fs'
  *   and the 40 text chunks the vacancies' descriptions refer to. The kept
  *   rows are given in pushes of 20 000 characters, cut anywhere as the
  *   recorded pushes are.
- * - `not-found.html`: the whole page answered with HTTP 404 to an address
+ * - `other-pages.json` (`notFound`): the whole page answered with HTTP 404 to an address
  *   of the site that does not exist (`/career-and-culture-nope`), "404:
  *   This page could not be found."
  */
@@ -35,14 +38,18 @@ const html = (body: string, status = 200) =>
   })
 
 /** The recorded careers page, trimmed. */
-export const recordedPageHtml = (): string => file('page.html')
+export const recordedPageHtml = (): string =>
+  (JSON.parse(file('page.json')) as { page: string }).page
 
 /** The recorded careers page answered as recorded (HTTP 200). */
 export const recordedPage = (): Response => html(recordedPageHtml())
 
 /** Skyro's recorded answer to an address it does not have (HTTP 404). */
 export const recordedNotFound = (): Response =>
-  html(file('not-found.html'), 404)
+  html(
+    (JSON.parse(file('other-pages.json')) as { notFound: string }).notFound,
+    404,
+  )
 
 type Row = { id: string; raw: string }
 
@@ -121,7 +128,7 @@ function dataRow(rows: readonly Row[]): { index: number; value: unknown } {
     if (!row.raw.includes('"open-roles","vacancies":[')) continue
     return { index, value: JSON.parse(row.raw.slice(row.id.length + 1)) }
   }
-  throw new Error('No list of open roles in page.html')
+  throw new Error('No list of open roles in page.json')
 }
 
 const jsonRow = (id: string, value: unknown): Row => ({
@@ -138,7 +145,7 @@ export function recordedVacancies(): Vacancy[] {
 /** One recorded vacancy by the start of its `documentId`. */
 export function recordedVacancy(id: string): Vacancy {
   const vacancy = recordedVacancies().find((v) => v.documentId.startsWith(id))
-  if (!vacancy) throw new Error(`No vacancy ${id} in page.html`)
+  if (!vacancy) throw new Error(`No vacancy ${id} in page.json`)
   return vacancy
 }
 
