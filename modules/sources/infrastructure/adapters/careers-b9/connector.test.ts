@@ -242,6 +242,9 @@ describe('B9 ad content', () => {
   it('C9-AC02: gives one description for two answers of a page whose call to apply Cloudflare writes otherwise (ASSUMPTION(oferty-pracy-amk.31/ASM-2))', async () => {
     const page = recorded.ads[slugOf(lead)]!
     expect(page).toContain('email-protection#')
+    // ASSUMPTION(oferty-pracy-amk.31/ASM-1): a second answer built from the
+    // recorded page with other e-mail codes, as Cloudflare writes them anew
+    // in every answer (seen on two reads of 2026-12-06).
     const other = page.replaceAll(/email-protection#[0-9a-f]+/g, (m) =>
       m.replace(/[0-9a-f]{6}$/, '000000'),
     )
