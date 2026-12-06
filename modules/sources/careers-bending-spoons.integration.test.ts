@@ -219,7 +219,7 @@ integration('the Bending Spoons careers page on a real database', () => {
     expect(read.every((ad) => ad.company === 'Bending Spoons')).toBe(true)
   })
 
-  it('CB-AC02: an ad stored from the recorded page reads through the read of current ads with the fields of CB-R03', async () => {
+  it('CB-AC02: an ad stored from the recorded page reads through the read of current ads with the fields of CB-R03 (ASSUMPTION(oferty-pracy-amk.28/ASM-2))', async () => {
     await syncList()
     const read = await ads()
     const byId = (id: string) => read.find((ad) => ad.url?.endsWith(`/${id}`))!

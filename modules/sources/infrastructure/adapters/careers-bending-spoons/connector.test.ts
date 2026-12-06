@@ -169,7 +169,7 @@ describe('Bending Spoons careers page read', () => {
 })
 
 describe('Bending Spoons ad content (CB-AC02)', () => {
-  it('gives each field of CB-R03 through the read of current ads', async () => {
+  it('gives each field of CB-R03 through the read of current ads (ASSUMPTION(oferty-pracy-amk.28/ASM-2))', async () => {
     const ad = await readRecorded('65893b45')
     expect(ad).toMatchObject({
       id: '65893b45cc0b3cab8f5473a7',
@@ -187,7 +187,7 @@ describe('Bending Spoons ad content (CB-AC02)', () => {
     })
   })
 
-  it('gives the description of four parts: the summary, then the responsibilities, requirements and what the company offers under their headings', async () => {
+  it('gives the description of four parts: the summary, then the responsibilities, requirements and what the company offers under their headings (ASSUMPTION(oferty-pracy-amk.28/ASM-2))', async () => {
     const { description } = await readRecorded('65893b45')
     const parts = description.split('\n\n')
     expect(parts[0]).toMatch(
@@ -214,7 +214,7 @@ describe('Bending Spoons ad content (CB-AC02)', () => {
     expect(description).not.toMatch(/<[a-z/!]/i)
   })
 
-  it('stores the description in HTML as the page gives it, its lists as list items', async () => {
+  it('stores the description in HTML as the page gives it, its lists as list items (ASSUMPTION(oferty-pracy-amk.28/ASM-2))', async () => {
     const position = recordedPosition('65893b45')
     const { ads } = await sync(recordedPage)
     const ad = ads.find((a) => a.externalId === position.id)!
@@ -253,7 +253,7 @@ describe('Bending Spoons ad content (CB-AC02)', () => {
     expect(ad.description).toBe('Requirements\nR&D\nOnly text')
   })
 
-  it('gives the work mode remote for an ad allowing remote work, the office for one with offices only, and none otherwise', async () => {
+  it('gives the work mode remote for an ad allowing remote work, the office for one with offices only, and none otherwise (ASSUMPTION(oferty-pracy-amk.28/ASM-2))', async () => {
     const remote = await readRecorded('6a7997d9')
     expect(remote).toMatchObject({
       title: 'Legal counsel, US',
@@ -289,7 +289,7 @@ describe('Bending Spoons ad content (CB-AC02)', () => {
       ).toMatchObject({ mode: null, locations: [] })
   })
 
-  it('leaves empty and repeated locations out', async () => {
+  it('leaves empty and repeated locations out (ASSUMPTION(oferty-pracy-amk.28/ASM-2))', async () => {
     // ASSUMPTION(oferty-pracy-amk.28/ASM-1): a position built from a recorded one.
     const remote = recordedPosition('6a7997d9')
     const ad = await readOne(
