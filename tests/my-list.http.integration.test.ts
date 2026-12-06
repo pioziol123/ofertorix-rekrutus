@@ -76,8 +76,13 @@ integration('Moja lista and the application details over HTTP (T2)', () => {
     })
   const start = (offerId: string, target: string) =>
     post(`/api/offers/${offerId}/application`, { target })
-  const move = (offerId: string, expected: string, target: string) =>
-    post(`/api/applications/${offerId}/stage`, { expected, target })
+  // A stage change is timed to the millisecond and changes of one
+  // millisecond have no fixed order, so each move starts a few
+  // milliseconds after the change before it.
+  const move = async (offerId: string, expected: string, target: string) => {
+    await new Promise((resolve) => setTimeout(resolve, 5))
+    return post(`/api/applications/${offerId}/stage`, { expected, target })
+  }
   const saveNote = (offerId: string, note: unknown) =>
     post(`/api/applications/${offerId}/note`, { note })
   const application = async (offerId: string) => {
