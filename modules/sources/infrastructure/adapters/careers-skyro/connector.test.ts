@@ -87,7 +87,11 @@ async function readOne(vacancy: Vacancy, texts?: Record<string, string>) {
 
 describe('the source catalogue: Skyro careers page', () => {
   it('CS-AC01: holds "Skyro · strona kariery" with the identifier careers-skyro, enabled', () => {
-    expect(companySources.filter((e) => e.service === 'careers')).toEqual([
+    expect(
+      companySources.filter(
+        (e) => e.service === 'careers' && e.company === 'skyro',
+      ),
+    ).toEqual([
       {
         service: 'careers',
         company: 'skyro',
@@ -111,7 +115,7 @@ describe('the source catalogue: Skyro careers page', () => {
     expect(sourceConnectors.get('careers-skyro').name).toBe('careers-skyro')
     expect(
       sourceConnectors.names().filter((name) => name.startsWith('careers-')),
-    ).toEqual(['careers-skyro'])
+    ).toContain('careers-skyro')
     const names = sourceConnectors.names()
     expect(new Set(names).size).toBe(names.length)
   })

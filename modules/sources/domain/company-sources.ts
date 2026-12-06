@@ -218,14 +218,14 @@ export type HiBobCompanySource = Entry & { service: 'hibob' }
 export type LuccaCompanySource = Entry & { service: 'lucca' }
 
 /**
- * A company's own careers page (CS-R02), read by a connector made for that
+ * A company's own careers page (CS-R02, CB-R02), read by a connector made for that
  * page alone, so `company` names the page as well as the company and is one
  * of the pages with a connector. Its source id is `careers-<company>`, e.g.
  * `careers-skyro`, and its display name "<company name> · strona kariery".
  */
 export type CareersPageCompanySource = Entry & {
   service: 'careers'
-  company: 'skyro'
+  company: 'skyro' | 'bending-spoons'
 }
 
 export type CompanySource =
