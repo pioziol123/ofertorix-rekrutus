@@ -155,6 +155,8 @@ export function translateOutsideDigitalAd(
   return {
     ...listed,
     title: text(details.name) ?? listed.title,
+    // ASSUMPTION(oferty-pracy-amk.30/ASM-3): the `description` field alone;
+    // the titled parts in `skills` stay in the original record.
     description:
       typeof details.description === 'string' ? details.description : '',
     locations: city.length ? city : listed.locations,

@@ -129,6 +129,8 @@ export function createOutsideDigitalCareersConnector(
             // build number of a fresh read of the careers page, which then
             // serves the remaining ads.
             const fresh = await freshBuildId(signal)
+            // ASSUMPTION(oferty-pracy-amk.30/ASM-2): no build number from the
+            // fresh read is a failed read of this ad.
             if (fresh === null)
               throw new AdReadFailedError(
                 'Outside Digital careers page gave no new build number',
