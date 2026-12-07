@@ -202,6 +202,11 @@ integration('the B9 careers page on a real database', () => {
   )
   const [a, b, c] = items as [string, string, string]
   const idOf = slugOf
+  /** The recorded position without a link to its own page (C9-R06). */
+  const unlinked = itemsOf(recorded.list).find(
+    (item) => !item.includes('href='),
+  )!
+  const unlinkedKey = 'list:credit-risk-analyst-b9-advance'
 
   it('CL-AC03: the history, the source health and the panel include the enabled list with its display name', async () => {
     const history = await readSyncHistory({ period: 'all' })
@@ -230,16 +235,55 @@ integration('the B9 careers page on a real database', () => {
     const perSync = [pageUrl, ...items.map(adUrl)]
     expect(sent).toEqual(perSync)
     expect(requests).toEqual(perSync)
-    // ASSUMPTION(oferty-pracy-amk.31/ASM-3): the recorded page's item
-    // without a link is no entry, so both syncs of the five linked ads are
-    // complete.
     expect([panel.status, plain.status]).toEqual(['complete', 'complete'])
     expect(Object.keys(await availability()).sort()).toEqual(
-      items.map(idOf).sort(),
+      [...items.map(idOf), unlinkedKey].sort(),
     )
     const read = await ads()
-    expect(read).toHaveLength(5)
+    expect(read).toHaveLength(6)
     expect(read.every((ad) => ad.company === 'B9')).toBe(true)
+  })
+
+  it('C9-AC05: a sync of the recorded careers page is complete and stores six ads, the position without its own page linked to the careers page, with the sentence C9-R06 gives, and no page requested for it', async () => {
+    const answered = new Set([pageUrl, ...items.map(adUrl)])
+    const unexpected: string[] = []
+    vi.stubGlobal('fetch', (input: URL | RequestInfo, init?: RequestInit) => {
+      const url = String(input)
+      requests.push(url)
+      if (!answered.has(url)) {
+        unexpected.push(url)
+        throw new Error(`unexpected request ${url}`)
+      }
+      return b9Site(() => site.answer).fetch(input, init)
+    })
+    expect(titleOf(unlinked)).toBe('Credit Risk Analyst – B9 Advance℠')
+    const run = await syncList()
+    expect(unexpected).toEqual([])
+    expect(requests).toEqual([pageUrl, ...items.map(adUrl)])
+    expect(run.status).toBe('complete')
+    expect(run.diagnostics).toMatchObject({ received: 6, stored: 6 })
+    const read = await ads()
+    expect(read).toHaveLength(6)
+    const ad = read.find((ad) => ad.title === titleOf(unlinked))!
+    expect(ad).toMatchObject({
+      company: 'B9',
+      source: name,
+      url: pageUrl,
+      locations: [],
+      mode: null,
+      hours: null,
+      salaries: [],
+      seniority: null,
+      published: null,
+      validTo: null,
+    })
+    expect(ad.description).toMatch(
+      /^Firma nie opublikowała osobnej strony tego ogłoszenia; opis pochodzi z listy stanowisk na stronie kariery\.\s+2\+ years of experience in consumer lending, cash advance, EWA, payday lending, or fintech analytics\. Advanced Excel, SQL skills\.$/,
+    )
+    const keys = Object.keys(await availability())
+    expect(keys).toContain(unlinkedKey)
+    expect(items.map(idOf)).not.toContain(unlinkedKey)
+    expect(new Set(keys).size).toBe(6)
   })
 
   it("C9-AC02: an ad stored from the recorded list and ad page reads through the read of current ads with the title, link, description of the page's sections, company B9 and every other field unknown (ASSUMPTION(oferty-pracy-amk.31/ASM-2))", async () => {

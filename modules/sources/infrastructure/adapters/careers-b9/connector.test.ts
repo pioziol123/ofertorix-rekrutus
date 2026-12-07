@@ -148,32 +148,95 @@ describe('B9 careers page read', () => {
     expect(hash(scoped)).toBe(hash(connector.scopeParameters()))
   })
 
-  it('C9-R04, C9-R05: reads the recorded careers page once and the page of each of its five linked ads once, and stores them, complete', async () => {
+  it('C9-R04, C9-R05, C9-R06: reads the recorded careers page once and the page of each of its five linked ads once, and stores the six positions, complete', async () => {
     expect(linked).toHaveLength(5)
     const { ads, result, requests } = await sync({
       list: recorded.list,
       ads: recorded.ads,
     })
     expect(requests).toEqual([pageUrl, ...linked.map(adUrl)])
-    expect(ads.map((ad) => ad.externalId)).toEqual(linked.map(slugOf))
-    // ASSUMPTION(oferty-pracy-amk.31/ASM-3): the recorded item without a
-    // link is no entry, so the page gives five entries and is complete.
+    expect(ads.map((ad) => ad.externalId)).toEqual([
+      ...linked.map(slugOf),
+      'list:credit-risk-analyst-b9-advance',
+    ])
     expect(result).toMatchObject({
       complete: true,
-      diagnostics: { received: 5, stored: 5, failed: 0 },
+      diagnostics: { received: 6, rejected: 0, stored: 6, failed: 0 },
     })
   })
+})
 
-  it('reads no entry from the recorded item that shows a title without a link to an ad page, and the sync stays complete (ASSUMPTION(oferty-pracy-amk.31/ASM-3))', async () => {
+describe('B9 position without its own page (C9-R06)', () => {
+  const unlinked = items.find((item) => !item.includes('href='))!
+
+  it('C9-AC05: stores the recorded position without a link from the list alone, linked to the careers page, without requesting an ad page', async () => {
     expect(items).toHaveLength(6)
-    const unlinked = items.find((item) => !item.includes('href='))!
     expect(titleOf(unlinked)).toBe('Credit Risk Analyst – B9 Advance℠')
     const { ads, result, requests } = await sync(answer(unlinked, support))
     expect(requests).toEqual([pageUrl, adUrl(support)])
-    expect(ads.map((ad) => ad.content.title)).toEqual(['Support Engineer'])
     expect(result).toMatchObject({
       complete: true,
-      diagnostics: { received: 1, rejected: 0, stored: 1 },
+      diagnostics: { received: 2, rejected: 0, stored: 2, failed: 0 },
+    })
+    const stored = ads.find((ad) => ad.content.title !== 'Support Engineer')!
+    expect(stored.externalId).toBe('list:credit-risk-analyst-b9-advance')
+    expect(stored.externalId).not.toBe(slugOf(support))
+    expect(stored.externalId).toContain(':')
+    expect(stored.content.description).toBe(
+      '<p>Firma nie opublikowała osobnej strony tego ogłoszenia; opis pochodzi z listy stanowisk na stronie kariery.</p>\n' +
+        '<p class="mt-1.5 text-sm leading-relaxed text-navy-soft">2+ years of experience in consumer lending, cash advance, EWA, payday lending, or fintech analytics. Advanced Excel, SQL skills.</p>',
+    )
+    expect(stored.content.sourceRecord).toEqual({
+      listing: {
+        title: 'Credit Risk Analyst – B9 Advance℠',
+        teaser:
+          '2+ years of experience in consumer lending, cash advance, EWA, payday lending, or fintech analytics. Advanced Excel, SQL skills.',
+      },
+    })
+    expect(read(stored)).toMatchObject({
+      id: 'list:credit-risk-analyst-b9-advance',
+      title: 'Credit Risk Analyst – B9 Advance℠',
+      company: 'B9',
+      source: 'B9 · strona kariery',
+      url: 'https://bnine.com/careers',
+      locations: [],
+      mode: null,
+      hours: null,
+      seniority: null,
+      published: null,
+      salaries: [],
+      validTo: null,
+    })
+    expect(read(stored).description).toMatch(
+      /^Firma nie opublikowała osobnej strony tego ogłoszenia; opis pochodzi z listy stanowisk na stronie kariery\.\s+2\+ years of experience in consumer lending/,
+    )
+  })
+
+  it('CL-R08: rejects a position without a link and with an empty title, and the sync is incomplete', async () => {
+    // ASSUMPTION(oferty-pracy-amk.31/ASM-1): the recorded position without
+    // a link with its title emptied.
+    const untitled = unlinked.replace(/(<h3[^>]*>)[^<]*/, '$1')
+    expect(untitled).not.toBe(unlinked)
+    const { ads, result, requests } = await sync(answer(untitled, support))
+    expect(requests).toEqual([pageUrl, adUrl(support)])
+    expect(ads.map((ad) => ad.content.title)).toEqual(['Support Engineer'])
+    expect(result).toMatchObject({
+      complete: false,
+      diagnostics: { received: 2, rejected: 1, stored: 1 },
+    })
+  })
+
+  it('CL-R08: stores once two positions without a link with the same title, and the sync is incomplete', async () => {
+    // ASSUMPTION(oferty-pracy-amk.31/ASM-1): the recorded position without
+    // a link listed twice.
+    const { ads, result, requests } = await sync(answer(unlinked, unlinked))
+    expect(requests).toEqual([pageUrl])
+    expect(ads.map((ad) => ad.externalId)).toEqual([
+      'list:credit-risk-analyst-b9-advance',
+    ])
+    expect(result).toMatchObject({
+      complete: false,
+      diagnostics: { received: 2, duplicated: 1, stored: 1 },
     })
   })
 })

@@ -13,8 +13,9 @@ import { readFileSync } from 'node:fs'
  *   `h2` "Open positions" is followed by a `ul` of six items: five link to
  *   an ad page `/careers/{slug}` with an `h3` title and a `p` teaser, and
  *   one, "Credit Risk Analyst – B9 Advance℠", shows a title and a teaser
- *   without a link; and the page of each linked ad (`ads`), keyed by its
- *   slug, each answered with HTTP 200. Each ad page has its `h1`, its
+ *   without a link (a position without its own page, C9-R06); and the
+ *   page of each linked ad (`ads`), keyed by its slug, each answered with
+ *   HTTP 200. Each ad page has its `h1`, its
  *   sections (a `section` opening with an `h2`: four to six, e.g. "Key
  *   qualifications", "What we offer"), then the call to apply under the
  *   `h2` "Interested?", whose e-mail links Cloudflare writes differently in
@@ -114,7 +115,7 @@ export function pageWithoutHeading(): string {
 
 /**
  * An item built from a recorded one (ASSUMPTION(oferty-pracy-amk.31/ASM-1)):
- * with another slug or title, or without its title or link.
+ * with another slug or title, or without its title.
  */
 export function builtItem(
   base: string,
@@ -122,7 +123,6 @@ export function builtItem(
     slug?: string
     title?: string
     withoutTitle?: boolean
-    withoutLink?: boolean
   },
 ): string {
   let item = base
@@ -137,7 +137,6 @@ export function builtItem(
       (_, open: string) => `${open}${escape(changes.title!)}`,
     )
   if (changes.withoutTitle) item = item.replace(/<h3[^>]*>[^<]*<\/h3>/, '')
-  if (changes.withoutLink) item = item.replace(/\s+href="[^"]*"/, '')
   if (item === base) throw new Error('nothing changed')
   return item
 }

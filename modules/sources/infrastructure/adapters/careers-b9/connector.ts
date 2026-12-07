@@ -18,6 +18,7 @@ import {
 import {
   b9CareersPage,
   b9Origin,
+  isB9ListedOnlyKey,
   readB9Ad,
   readB9List,
   translateB9Ad,
@@ -36,13 +37,14 @@ export const b9LayoutChanged =
  * scope (CL-R04); the schedule requests it and a complete sync marks absent
  * ads unavailable (CL-R05, CL-R06). The list comes in one read of the
  * careers page: each item of the list after the heading "Open positions"
- * that links to an ad page is one ad, and a heading without such items is
- * the empty list (CL-R09). A page without that heading fails the sync with
- * a message saying the layout changed, and HTTP 404 is the missing list
- * (CL-R10, C9-R04); any other status other than 200 ends the fetch with a
- * connector error. The description of each valid ad comes from one read of
- * its own page, handed to the batch store in batches as the pages are read
- * (C9-R05): an answer other than 200, the site's redirect back to the list
+ * is one ad, and a heading without items is the empty list (CL-R09). An
+ * item without a link to its own page is an ad read from the list alone,
+ * for which no page is requested (C9-R06). A page without that heading
+ * fails the sync with a message saying the layout changed, and HTTP 404 is
+ * the missing list (CL-R10, C9-R04); any other status other than 200 ends
+ * the fetch with a connector error. The description of each other valid ad
+ * comes from one read of its own page, handed to the batch store in batches
+ * as the pages are read (C9-R05): an answer other than 200, the site's redirect back to the list
  * among them, or a page without its `h1` is a failed read that skips the ad
  * and makes the sync incomplete (CL-R08); any other failure of a read (no
  * answer after the retries, a body over 20 MB, a `Retry-After` beyond the
@@ -86,6 +88,7 @@ export function createB9CareersConnector(
           translateB9Listing(listing, entry.companyName),
         ),
         async (ad, signal) => {
+          if (isB9ListedOnlyKey(ad.jobOfferKey)) return ad
           if (typeof ad.url !== 'string')
             throw new AdReadFailedError('B9 ad without a link')
           // ASSUMPTION(oferty-pracy-amk.17/ASM-2): only an answer other than

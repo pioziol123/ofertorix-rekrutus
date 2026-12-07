@@ -14,16 +14,22 @@ export const b9CareersPage = new URL('/careers', b9Origin)
 
 /**
  * One entry of the section "Open positions" (recorded on 2026-12-06): an
- * `li` of the list after the heading holding a link `/careers/{slug}`, with
- * the text of the link's `h3` (the title) and of its `p` (the teaser). The
- * slug is empty when the link does not name an ad page of the site; a part
- * the entry does not give is null.
+ * `li` of the list after the heading, with the text of its `h3` (the title)
+ * and of its `p` (the teaser). An entry linking to `/careers/{slug}` holds
+ * them in the link; its slug is empty when the link does not name an ad page
+ * of the site. An entry without such a link is a position listed without its
+ * own page (C9-R06): it has no slug and no link, and keeps its `p` as given.
+ * A part the entry does not give is null.
  */
 export type B9Listing = {
   slug: string
   link: string | null
   title: string | null
   teaser: string | null
+  /** Whether the entry has no link to an ad page (C9-R06). */
+  listedOnly: boolean
+  /** The entry's `p` as given, for an entry without a link; else null. */
+  teaserHtml: string | null
 }
 
 /** One section of an ad page: the text of its `h2` and the HTML after it. */
@@ -34,14 +40,11 @@ export type B9AdPage = { h1: string; sections: B9Section[] }
 
 /**
  * The entries of the section "Open positions": the `li` elements of the
- * first `ul` between the `h2` "Open positions" and the next `h2`, each
- * holding a link to `/careers/…`. Null when the page has no such heading:
- * the page layout changed (C9-R04). A heading followed by no `ul`, or by a
- * `ul` holding no such link, is the empty list.
- *
- * An item of that list without a link to `/careers/…` is not an entry: it
- * is not read and does not make the sync incomplete
- * (ASSUMPTION(oferty-pracy-amk.31/ASM-3)).
+ * first `ul` between the `h2` "Open positions" and the next `h2`. Null when
+ * the page has no such heading: the page layout changed (C9-R04). A heading
+ * followed by no `ul`, or by a `ul` holding no `li`, is the empty list. An
+ * item without a link to `/careers/…` is an entry read from the list alone
+ * (C9-R06).
  */
 export function readB9List(html: string): B9Listing[] | null {
   const page = readablePage(html)
@@ -54,27 +57,34 @@ export function readB9List(html: string): B9Listing[] | null {
   const section = next < 0 ? after : after.slice(0, next)
   const list = findElement(section, (e) => e.name === 'ul')
   if (!list) return []
-  return findElements(list.inner, (e) => e.name === 'li').flatMap((item) => {
+  return findElements(list.inner, (e) => e.name === 'li').map((item) => {
     const anchor = findElement(
       item.inner,
       (e) => e.name === 'a' && isCareersHref(e.attributes.href),
     )
-    // ASSUMPTION(oferty-pracy-amk.31/ASM-3): an item without a link to an
-    // ad page is no entry of the list.
-    if (!anchor) return []
-    const link = adLink(anchor.attributes.href)
+    const holder = anchor ? anchor.inner : item.inner
     const part = (name: string) => {
-      const element = findElement(anchor.inner, (e) => e.name === name)
+      const element = findElement(holder, (e) => e.name === name)
       return element ? textOf(element.inner) || null : null
     }
-    return [
-      {
-        slug: link ? link.pathname.slice('/careers/'.length) : '',
-        link: link?.href ?? null,
+    if (!anchor)
+      return {
+        slug: '',
+        link: null,
         title: part('h3'),
         teaser: part('p'),
-      },
-    ]
+        listedOnly: true,
+        teaserHtml: /<p\b[^>]*>[\s\S]*?<\/p\s*>/i.exec(item.inner)?.[0] ?? null,
+      }
+    const link = adLink(anchor.attributes.href)
+    return {
+      slug: link ? link.pathname.slice('/careers/'.length) : '',
+      link: link?.href ?? null,
+      title: part('h3'),
+      teaser: part('p'),
+      listedOnly: false,
+      teaserHtml: null,
+    }
   })
 }
 
@@ -109,23 +119,44 @@ export function readB9Ad(html: string): B9AdPage | null {
   return { h1: title, sections }
 }
 
+/** The sentence opening the description of a position without its page. */
+export const b9ListedOnlyNote =
+  'Firma nie opublikowała osobnej strony tego ogłoszenia; opis pochodzi z listy stanowisk na stronie kariery.'
+
+/** The key prefix of a position without its page; a slug never holds `:`. */
+const listedOnlyPrefix = 'list:'
+
+/** Whether a key is that of a position without its own page (C9-R06). */
+export const isB9ListedOnlyKey = (key: string): boolean =>
+  key.startsWith(listedOnlyPrefix)
+
 /**
- * Translates one entry into stored ad content without the description
- * (C9-R03): the slug as the identifier, the link and the list's title. The
- * identifier is empty and the title null when the entry gives none, so the
- * shared tally rejects it before its page is read. The company name is the
- * entry's; every other field stays unknown.
+ * Translates one entry into stored ad content (C9-R03). An entry with a
+ * link: the slug as the identifier, the link and the list's title, without
+ * the description, which its page gives; the identifier is empty and the
+ * title null when the entry gives none, so the shared tally rejects it
+ * before its page is read. An entry without a link (C9-R06) is complete
+ * from the list: the key `list:` followed by its title made into a slug, the
+ * careers page as its link, and the description opening with the sentence
+ * saying the company published no page of its own, followed by the list's
+ * `p` as given; without a title it is an ad without a title (CL-R08). The
+ * company name is the entry's; every other field stays unknown.
  */
 export function translateB9Listing(
   listing: B9Listing,
   companyName: string,
 ): AdContent {
+  const listedOnly = listing.listedOnly
   return {
-    jobOfferKey: listing.slug,
-    url: listing.link,
+    jobOfferKey: listedOnly
+      ? listedOnlyPrefix + slugOfTitle(listing.title ?? '')
+      : listing.slug,
+    url: listedOnly ? b9CareersPage.href : listing.link,
     title: listing.title,
     company: companyName,
-    description: '',
+    description: listedOnly
+      ? `<p>${b9ListedOnlyNote}</p>\n${listing.teaserHtml ?? ''}`.trim()
+      : '',
     locations: [],
     isRemote: null,
     isHybrid: null,
@@ -138,6 +169,18 @@ export function translateB9Listing(
     qualificationUnknown: [],
     sourceRecord: { listing: { title: listing.title, teaser: listing.teaser } },
   }
+}
+
+/**
+ * A title made into a key: lowercased, each run of characters other than
+ * `a`–`z` and `0`–`9` replaced by one hyphen, leading and trailing hyphens
+ * dropped.
+ */
+function slugOfTitle(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
 }
 
 /**
