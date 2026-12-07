@@ -5,6 +5,7 @@ import {
   immigramSite,
   itemsOf,
   listPage,
+  pageWithChangedLists,
   pageWithoutBlock,
   pageWithoutItemsOrMarker,
   recordedAdNotFound,
@@ -513,6 +514,50 @@ describe('Immigram completeness', () => {
       expect(onBatch).not.toHaveBeenCalled()
     }
   })
+
+  it.each([
+    // ASSUMPTION(oferty-pracy-amk.34/ASM-1): pages built from the recorded
+    // one; the site was never seen with another layout of its lists.
+    [
+      'one list only, showing the "no items" marker',
+      () => pageWithChangedLists('onlyPromoted', listPage([])),
+    ],
+    [
+      'the promoted list showing the marker and the regular list renamed',
+      () =>
+        pageWithChangedLists('regularRenamed', listPage([pr, copywriter], [])),
+    ],
+    [
+      "the promoted list's items renamed beside the regular list's cards",
+      () => pageWithChangedLists('promotedItemsRenamed'),
+    ],
+    [
+      "the regular list renamed beside the promoted list's card",
+      () => pageWithChangedLists('regularRenamed'),
+    ],
+  ])(
+    'CL-AC08, CL-AC09: a page with %s fails, saying the layout changed, and reads no ad (ASSUMPTION(oferty-pracy-amk.34/ASM-4))',
+    async (_, page) => {
+      const body = page()
+      const service = immigramSite(() => ({
+        list: () => new Response(body),
+        ads: recorded.ads,
+      }))
+      const onBatch = vi.fn()
+      const connector = createImmigramCareersConnector(immigram, {
+        fetch: service.fetch,
+      })
+      await expect(
+        connector.fetch(
+          connector.scopeParameters(),
+          onBatch,
+          new AbortController().signal,
+        ),
+      ).rejects.toThrow(new ConnectorError(immigramLayoutChanged))
+      expect(service.requests).toEqual([pageUrl])
+      expect(onBatch).not.toHaveBeenCalled()
+    },
+  )
 
   it('CL-AC10: the careers page answered "not found" fails with a message that the list was not found', async () => {
     // ASSUMPTION(oferty-pracy-amk.34/ASM-1): the careers page answered the

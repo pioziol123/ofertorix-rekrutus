@@ -52,13 +52,23 @@ export type ImmigramAdPage = {
 }
 
 /**
+ * The two collection lists of the open-positions block, in page order
+ * (CI-R04, design CI): the promoted list, then the regular one, each a
+ * Webflow collection list `.w-dyn-list` with its recorded class.
+ */
+const collectionLists = [
+  'section_career-vacancies_promote',
+  'section_career-vacancies_list',
+] as const
+
+/**
  * The cards of the careers page, one per item of the open-positions block's
- * collection lists, promoted then regular, an ad shown in both lists once
- * (CI-R04). Null when the page has no open-positions block, or when no list
- * holds an item and not every list shows the site's "no items" marker: the
- * page layout changed. Every list showing that marker and no item is the
- * empty list (CL-R09). An item without its card link has no link, so the
- * shared tally rejects it and the sync is incomplete.
+ * promoted and regular lists, an ad shown in both lists once (CI-R04).
+ * Null when the page layout changed: the page has no open-positions block,
+ * the block does not hold both lists, or a list holds neither an item nor
+ * the site's "no items" marker. Both lists showing that marker and no item
+ * is the empty list (CL-R09). An item without its card link has no link, so
+ * the shared tally rejects it and the sync is incomplete.
  */
 export function readImmigramList(html: string): ImmigramCard[] | null {
   const page = readablePage(html)
@@ -67,24 +77,28 @@ export function readImmigramList(html: string): ImmigramCard[] | null {
     (e) => e.attributes.id === 'career_open-position',
   )
   if (!block) return null
-  const lists = findElements(block.inner, (e) => hasClass(e, 'w-dyn-list'))
-  const cards = lists.flatMap((list, index) =>
-    findElements(list.inner, (e) => hasClass(e, 'w-dyn-item')).map((item) =>
-      readCard(item, index),
+  // ASSUMPTION(oferty-pracy-amk.34/ASM-4): the list is read only when the
+  // block holds both the promoted and the regular list and each one holds
+  // items or shows the "no items" marker; a missing or renamed list, or a
+  // list whose items lost their class, is a changed layout, so the ads of a
+  // list the connector cannot read never become unavailable, and only both
+  // lists showing the marker is the empty list.
+  const lists = collectionLists.map((name) =>
+    findElements(
+      block.inner,
+      (e) => hasClass(e, name) && hasClass(e, 'w-dyn-list'),
     ),
   )
-  if (!cards.length) {
-    // ASSUMPTION(oferty-pracy-amk.34/ASM-4): a block whose lists hold no
-    // item is the empty list only when every list shows the site's "no
-    // items" marker; any other block without items is a changed layout, so
-    // a renamed list or item never reads as an empty list that would mark
-    // every ad unavailable.
-    const empty =
-      lists.length > 0 &&
-      lists.every((list) =>
-        findElement(list.inner, (e) => hasClass(e, 'w-dyn-empty')),
-      )
-    return empty ? [] : null
+  if (lists.some((found) => found.length !== 1)) return null
+  const cards: ImmigramCard[] = []
+  for (const [index, [list]] of lists.entries()) {
+    const items = findElements(list!.inner, (e) => hasClass(e, 'w-dyn-item'))
+    if (
+      !items.length &&
+      !findElement(list!.inner, (e) => hasClass(e, 'w-dyn-empty'))
+    )
+      return null
+    cards.push(...items.map((item) => readCard(item, index)))
   }
   return oneCardPerAd(cards)
 }

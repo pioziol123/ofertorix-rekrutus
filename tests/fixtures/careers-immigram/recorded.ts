@@ -149,6 +149,39 @@ export function pageWithoutItemsOrMarker(renamed = false): string {
 }
 
 /**
+ * A careers page whose lists changed, as a changed layout would give it
+ * (ASSUMPTION(oferty-pracy-amk.34/ASM-1)), built from `page` (by default
+ * the recorded page): `onlyPromoted` leaves out the regular list;
+ * `regularRenamed` renames the regular list's class `w-dyn-list`;
+ * `promotedItemsRenamed` renames the promoted list's items' class
+ * `w-dyn-item`.
+ */
+export function pageWithChangedLists(
+  change: 'onlyPromoted' | 'regularRenamed' | 'promotedItemsRenamed',
+  page = recordedPages().list,
+): string {
+  const regular = page.indexOf(regularOpen)
+  const end = page.lastIndexOf('</div></body>')
+  let changed = page
+  if (change === 'onlyPromoted')
+    changed = `${page.slice(0, regular)}${page.slice(end)}`
+  if (change === 'regularRenamed')
+    changed = page.replace(
+      regularOpen,
+      '<div class="section_career-vacancies_list w-dyn-collection">',
+    )
+  if (change === 'promotedItemsRenamed')
+    changed = `${page
+      .slice(0, regular)
+      .replaceAll(
+        'class="w-dyn-item"',
+        'class="w-dyn-entry"',
+      )}${page.slice(regular)}`
+  if (changed === page) throw new Error('nothing changed')
+  return changed
+}
+
+/**
  * An item built from a recorded one (ASSUMPTION(oferty-pracy-amk.34/ASM-1)):
  * with its slug or title replaced, or without its title or its link.
  */

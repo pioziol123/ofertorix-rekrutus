@@ -19,6 +19,7 @@ import {
   itemsOf,
   immigramSite,
   listPage,
+  pageWithChangedLists,
   pageWithoutBlock,
   pageWithoutItemsOrMarker,
   recordedNotFound,
@@ -345,19 +346,33 @@ integration('the Immigram careers page on a real database', () => {
     })
   })
 
-  it('CL-AC09: lists holding no card without the "no items" marker fail the sync and the ads stay available (ASSUMPTION(oferty-pracy-amk.34/ASM-4))', async () => {
-    site.answer = listing(a, b)
+  it('CL-AC08, CL-AC09: a page whose lists cannot both be read fails the sync, saying the layout changed, and every ad stays available (ASSUMPTION(oferty-pracy-amk.34/ASM-4))', async () => {
+    site.answer = listing(a, b, c)
     await syncList()
-    // ASSUMPTION(oferty-pracy-amk.34/ASM-1): the recorded page with its
-    // items' class renamed.
-    site.answer = { list: pageWithoutItemsOrMarker(true), ads: recorded.ads }
-    const run = await syncList()
-    expect(run.status).toBe('failed')
-    expect(run.error).toMatch(/layout changed/)
-    expect(await availability()).toEqual({
-      [slugOf(a)]: 'available',
-      [slugOf(b)]: 'available',
-    })
+    // ASSUMPTION(oferty-pracy-amk.34/ASM-1): pages built from the recorded
+    // one: items renamed in both lists; one list only, showing the "no
+    // items" marker; the promoted list showing the marker and the regular
+    // list renamed; the promoted list's items renamed beside the regular
+    // list's cards; the regular list renamed beside the promoted list's card.
+    const pages = [
+      pageWithoutItemsOrMarker(true),
+      pageWithChangedLists('onlyPromoted', listPage([])),
+      pageWithChangedLists('regularRenamed', listPage([b, c], [])),
+      pageWithChangedLists('promotedItemsRenamed'),
+      pageWithChangedLists('regularRenamed'),
+    ]
+    for (const page of pages) {
+      site.answer = { list: page, ads: recorded.ads }
+      const run = await syncList()
+      expect(run.status).toBe('failed')
+      expect(run.error).toMatch(/layout changed/)
+      expect(run.markedUnavailable).toBeNull()
+      expect(await availability()).toEqual({
+        [slugOf(a)]: 'available',
+        [slugOf(b)]: 'available',
+        [slugOf(c)]: 'available',
+      })
+    }
   })
 
   it('CL-AC05: on a schedule day the schedule requests the enabled list once, and none when it is disabled', async () => {
