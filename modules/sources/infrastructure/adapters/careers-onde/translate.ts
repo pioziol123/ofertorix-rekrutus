@@ -14,7 +14,7 @@ export const ondeOrigin = new URL('https://onde.app')
 export const ondeCareersPage = new URL('/careers', ondeOrigin)
 
 /**
- * One item `li.vacancies__item` of the careers page's list `ul.vacancies`
+ * One item `li` of the careers page's list `ul.vacancies`, whatever its class
  * (recorded on 2026-12-07): the slug and the absolute link of its
  * `a.vacancies__link-item` (`/careers/{slug}`), and the text of the link's
  * `.vacancies__title`. A part the item does not give is null.
@@ -38,9 +38,11 @@ export type OndeAdPage = {
 }
 
 /**
- * The items of the careers page, one per `li.vacancies__item` of the list
- * `ul.vacancies`. Null when the page holds no such list: the page layout
- * changed (CN-R04). A list without items is the empty list (CL-R09).
+ * The items of the careers page, one per `li` of the list `ul.vacancies`,
+ * whatever its class. Null when the page holds no such list: the page layout
+ * changed (CN-R04). Only a list holding no `li` is the empty list (CL-R09);
+ * an `li` without `a.vacancies__link-item` has no link, so the shared tally
+ * rejects it and the sync is incomplete.
  */
 export function readOndeList(html: string): OndeListing[] | null {
   const page = readablePage(html)
@@ -49,10 +51,7 @@ export function readOndeList(html: string): OndeListing[] | null {
     (e) => e.name === 'ul' && hasClass(e, 'vacancies'),
   )
   if (!list) return null
-  return findElements(
-    list.inner,
-    (e) => e.name === 'li' && hasClass(e, 'vacancies__item'),
-  ).map((item) => {
+  return findElements(list.inner, (e) => e.name === 'li').map((item) => {
     const anchor = findElement(
       item.inner,
       (e) => e.name === 'a' && hasClass(e, 'vacancies__link-item'),

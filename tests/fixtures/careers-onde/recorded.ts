@@ -100,6 +100,27 @@ export function pageWithoutList(): string {
 }
 
 /**
+ * The recorded careers page with its items' classes renamed
+ * (ASSUMPTION(oferty-pracy-amk.33/ASM-1)), as a changed layout of the items
+ * would give it: `renamed` names the classes to rename, each
+ * `vacancies__…` class becoming `jobs__…`. The list `ul.vacancies` keeps
+ * every recorded item.
+ */
+export function pageWithRenamedItems(
+  renamed: readonly string[] = ['item', 'link-item', 'title', 'description'],
+): string {
+  const page = recordedPages().list
+  let changed = page
+  for (const name of renamed)
+    changed = changed.replaceAll(
+      new RegExp(`\\bvacancies__${name}\\b(?!-)`, 'g'),
+      `jobs__${name}`,
+    )
+  if (changed === page) throw new Error('nothing changed')
+  return changed
+}
+
+/**
  * An item built from a recorded one (ASSUMPTION(oferty-pracy-amk.33/ASM-1)):
  * with its slug or title replaced, or without its title or its link.
  */

@@ -34,8 +34,8 @@ export const ondeLayoutChanged =
  * alone. Ignores the scope a request carries, so every sync is the same
  * scope (CL-R04); the schedule requests it and a complete sync marks absent
  * ads unavailable (CL-R05, CL-R06). The list comes in one read of the
- * careers page: each `li.vacancies__item` of `ul.vacancies` is one ad, and
- * a list without items is the empty list (CL-R09). A page without that list
+ * careers page: each `li` of `ul.vacancies` is one ad, whatever its class,
+ * and only a list holding no `li` is the empty list (CL-R09). A page without that list
  * fails the sync with a message saying the layout changed, and HTTP 404 is
  * the missing list (CL-R10, CN-R04); any other status other than 200 ends
  * the fetch with a connector error. The description of each ad with a link

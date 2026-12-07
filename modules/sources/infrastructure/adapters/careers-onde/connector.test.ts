@@ -6,6 +6,7 @@ import {
   listPage,
   ondeSite,
   pageWithoutList,
+  pageWithRenamedItems,
   recordedAdNotFound,
   recordedNotFound,
   recordedPages,
@@ -421,6 +422,37 @@ describe('Onde completeness', () => {
       complete: true,
       diagnostics: { received: 0, stored: 0 },
     })
+  })
+
+  it('CL-AC09, CN-AC04: a list whose items lost their classes is not the empty list: the sync is not complete and stores no ad', async () => {
+    // ASSUMPTION(oferty-pracy-amk.33/ASM-1): the recorded page with its
+    // items' classes renamed; the site was never seen with other classes.
+    const renamed = pageWithRenamedItems()
+    expect(renamed).not.toMatch(/vacancies__/)
+    expect(renamed).toMatch(/<ul\s+class="careers-hiring__items vacancies"/)
+    expect(itemsOf(renamed)).toHaveLength(items.length)
+    const { ads, result, requests } = await sync({
+      list: () => new Response(renamed),
+      ads: recorded.ads,
+    })
+    expect(ads).toEqual([])
+    expect(requests).toEqual([pageUrl])
+    expect(result.complete).toBe(false)
+  })
+
+  it('CL-AC09: an item is read whatever the class of its li', async () => {
+    // ASSUMPTION(oferty-pracy-amk.33/ASM-1): the recorded page with only its
+    // items' li class renamed.
+    const renamed = pageWithRenamedItems(['item'])
+    expect(renamed).not.toMatch(/vacancies__item\b(?!-)/)
+    const { ads, result } = await sync({
+      list: () => new Response(renamed),
+      ads: recorded.ads,
+    })
+    expect(ads.map((a) => a.externalId).sort()).toEqual(
+      items.map(slugOf).sort(),
+    )
+    expect(result.complete).toBe(true)
   })
 
   it('CL-AC10: the careers page answered "not found" fails with a message that the list was not found', async () => {
