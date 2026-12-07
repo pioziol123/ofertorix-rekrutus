@@ -31,37 +31,89 @@ export function readScalableSolutionsVacancies(html: string): unknown[] | null {
   } catch {
     return null
   }
-  if (!isRecord(props) || !('vacancies' in props)) return null
-  const vacancies = decodeAstro(props.vacancies)
+  if (!isRecord(props)) return null
+  const encoded = props.vacancies
+  // Only an array, Astro's type 1, is a list of vacancies.
+  if (!Array.isArray(encoded) || encoded[0] !== 1) return null
+  const vacancies = decodeAstro(encoded)
   return Array.isArray(vacancies) ? vacancies : null
 }
 
 /** A value Astro's encoding of island props cannot give. */
 const undecodable = Symbol('undecodable')
 
+/** Each item decoded, or undecodable when one of them is. */
+function decodeItems(value: unknown): unknown[] | typeof undecodable {
+  if (!Array.isArray(value)) return undecodable
+  const items = value.map((item) => {
+    const decoded = decodeAstro(item)
+    // An undefined item of an array stands as null, as in JSON.
+    return decoded === undefined ? null : decoded
+  })
+  return items.includes(undecodable) ? undecodable : items
+}
+
+const isNumbers = (value: unknown): value is number[] =>
+  Array.isArray(value) && value.every((n) => typeof n === 'number')
+
 /**
- * One value of Astro's `[type, value]` encoding of island props: type 0 is
- * the value itself, an object's values each encoded in turn; type 1 an
- * array whose items are each encoded. Any other type or shape does not
- * decode.
+ * One value of Astro's `[type, value]` encoding of island props, as Astro's
+ * serializer writes it (`astro/dist/runtime/server/serialize.js`), decoded
+ * into a value the original record can hold as JSON:
+ * - 0 the value itself, an object's values each encoded in turn, and `[0]`
+ *   alone an undefined value, left out of its object;
+ * - 1 an array, each item encoded;
+ * - 2 a RegExp, 6 a BigInt and 7 a URL, written as their text, kept as it;
+ * - 3 a Date, written as its ISO text, kept as it;
+ * - 4 a Map, written as its encoded [key, value] pairs, and 5 a Set, written
+ *   as its encoded items, each kept as the array of what it holds;
+ * - 8 to 10 typed arrays, written as their numbers, kept as them;
+ * - 11 Infinity, written 1 or -1, kept as the text "Infinity" or
+ *   "-Infinity", which JSON has no number for.
+ * Any other type number, a pair of another length or a value of another
+ * shape than its type's does not decode.
  */
 function decodeAstro(encoded: unknown): unknown {
-  if (!Array.isArray(encoded) || encoded.length !== 2) return undecodable
+  if (!Array.isArray(encoded)) return undecodable
+  if (encoded.length === 1 && encoded[0] === 0) return undefined
+  if (encoded.length !== 2) return undecodable
   const [type, value] = encoded as [unknown, unknown]
-  if (type === 1) {
-    if (!Array.isArray(value)) return undecodable
-    const items = value.map(decodeAstro)
-    return items.includes(undecodable) ? undecodable : items
+  switch (type) {
+    case 0: {
+      if (Array.isArray(value)) return undecodable
+      if (!isRecord(value)) return value
+      const entries = Object.entries(value).map(
+        ([key, item]) => [key, decodeAstro(item)] as const,
+      )
+      if (entries.some(([, item]) => item === undecodable)) return undecodable
+      return Object.fromEntries(
+        entries.filter(([, item]) => item !== undefined),
+      )
+    }
+    case 1:
+    case 5:
+      return decodeItems(value)
+    case 4: {
+      const pairs = decodeItems(value)
+      return pairs !== undecodable &&
+        pairs.every((pair) => Array.isArray(pair) && pair.length === 2)
+        ? pairs
+        : undecodable
+    }
+    case 2:
+    case 3:
+    case 6:
+    case 7:
+      return typeof value === 'string' ? value : undecodable
+    case 8:
+    case 9:
+    case 10:
+      return isNumbers(value) ? value : undecodable
+    case 11:
+      return value === 1 ? 'Infinity' : value === -1 ? '-Infinity' : undecodable
+    default:
+      return undecodable
   }
-  if (type !== 0) return undecodable
-  if (Array.isArray(value)) return undecodable
-  if (!isRecord(value)) return value
-  const entries = Object.entries(value).map(
-    ([key, item]) => [key, decodeAstro(item)] as const,
-  )
-  return entries.some(([, item]) => item === undecodable)
-    ? undecodable
-    : Object.fromEntries(entries)
 }
 
 /**

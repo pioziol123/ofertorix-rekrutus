@@ -1,8 +1,11 @@
 import { describe, expect, it, vi } from 'vitest'
 import {
   builtVacancy,
+  encodedVacancy,
   careersPageUrl,
   pageWith,
+  pageWithComponent,
+  pageWithProps,
   pageWithoutIsland,
   recordedNotFound,
   recordedPage,
@@ -187,25 +190,116 @@ describe('Scalable Solutions page decoding', () => {
     )
   })
 
-  it('reads no list from a page without the island, with props that do not decode or without a vacancies array', () => {
-    const island = (props: string) =>
-      `<astro-island component-export="JobListing" props="${props}"></astro-island>`
-    for (const page of [
-      '<html><body>Vacancies</body></html>',
-      '<astro-island component-export="Header" props="{&quot;vacancies&quot;:[1,[]]}"></astro-island>',
-      island('{&quot;vacancies&quot;:'),
-      island('{&quot;lang&quot;:[0,&quot;en&quot;]}'),
-      island('{&quot;vacancies&quot;:[0,{}]}'),
-      island(
-        '{&quot;vacancies&quot;:[1,[[0,{&quot;name&quot;:&quot;raw&quot;}]]]}',
+  it("reads a vacancy value of each of Astro's other types as the text or numbers Astro writes for it", async () => {
+    const vacancy = recordedVacancy('service-desk-specialist')
+    // ASSUMPTION(oferty-pracy-amk.32/ASM-1): a recorded vacancy, encoded as
+    // Astro encodes it, with values of types the recorded page does not show.
+    const encoded = encodedVacancy(vacancy, {
+      publishedAt: [3, '2026-12-01T09:30:00.000Z'],
+      updatedAt: [3, '2026-12-02T10:00:00.000Z'],
+      link: [7, 'https://scalablesolutions.io/careers'],
+      pattern: [2, '^dev'],
+      count: [6, '12345678901234567890'],
+      tags: [
+        5,
+        [
+          [0, 'remote'],
+          [0, 'backend'],
+        ],
+      ],
+      labels: [
+        4,
+        [
+          [
+            1,
+            [
+              [0, 'team'],
+              [0, 'core'],
+            ],
+          ],
+        ],
+      ],
+      bytes: [8, [1, 2, 3]],
+      wide: [9, [300]],
+      wider: [10, [70000]],
+      limit: [11, 1],
+      floor: [11, -1],
+      order: [0],
+    })
+    const { ads, result } = await sync(() => pageWith([encoded]))
+    expect(result.complete).toBe(true)
+    expect(ads).toHaveLength(1)
+    expect(ads[0]!.content.validFrom).toBe('2026-12-01T09:30:00.000Z')
+    expect(read(ads[0]!).published).toBe('2026-12-01T09:30:00.000Z')
+    expect(ads[0]!.content.sourceRecord).toEqual({
+      ...Object.fromEntries(
+        Object.entries(vacancy).filter(([key]) => key !== 'order'),
       ),
-      island('{&quot;vacancies&quot;:[1,[[3,&quot;2026-12-07&quot;]]]}'),
-      island('[1,[]]'),
-    ])
-      expect(readScalableSolutionsVacancies(page)).toBeNull()
+      publishedAt: '2026-12-01T09:30:00.000Z',
+      updatedAt: '2026-12-02T10:00:00.000Z',
+      link: 'https://scalablesolutions.io/careers',
+      pattern: '^dev',
+      count: '12345678901234567890',
+      tags: ['remote', 'backend'],
+      labels: [['team', 'core']],
+      bytes: [1, 2, 3],
+      wide: [300],
+      wider: [70000],
+      limit: 'Infinity',
+      floor: '-Infinity',
+    })
+  })
+
+  it('reads no list from a page without the island, with props that are no JSON or without a vacancies array', async () => {
     expect(
-      readScalableSolutionsVacancies(island('{&quot;vacancies&quot;:[1,[]]}')),
+      readScalableSolutionsVacancies(await pageWithoutIsland().text()),
+    ).toBeNull()
+    // ASSUMPTION(oferty-pracy-amk.32/ASM-1): the recorded page with its
+    // island renamed, or its props replaced.
+    for (const page of [
+      pageWithComponent('Header'),
+      pageWithProps('{"vacancies":'),
+      pageWithProps('{"lang":[0,"en"]}'),
+      pageWithProps('{"vacancies":[0,{}]}'),
+      pageWithProps('{"vacancies":[5,[]]}'),
+      pageWithProps('[1,[]]'),
+    ])
+      expect(readScalableSolutionsVacancies(await page.text())).toBeNull()
+    // ASSUMPTION(oferty-pracy-amk.32/ASM-1): the recorded page with every
+    // vacancy left out.
+    expect(
+      readScalableSolutionsVacancies(
+        await pageWithProps('{"vacancies":[1,[]]}').text(),
+      ),
     ).toEqual([])
+  })
+
+  it("reads no list when a vacancy holds a value outside Astro's encoding", async () => {
+    const vacancy = recordedVacancy('service-desk-specialist')
+    // ASSUMPTION(oferty-pracy-amk.32/ASM-1): the recorded page with one
+    // recorded vacancy holding a value Astro's serializer never writes.
+    for (const outside of [
+      [12, 'x'],
+      [3, '2026-12-01', 'extra'],
+      [0, ['raw', 'array']],
+      [3, 20261201],
+      [8, ['a']],
+      [11, 0],
+      [4, [[0, 'not a pair']]],
+      'raw',
+    ])
+      expect(
+        readScalableSolutionsVacancies(
+          await pageWith([
+            encodedVacancy(vacancy, { publishedAt: outside }),
+          ]).text(),
+        ),
+      ).toBeNull()
+    // ASSUMPTION(oferty-pracy-amk.32/ASM-1): a raw object under type 0, its
+    // values not encoded.
+    expect(
+      readScalableSolutionsVacancies(await pageWith([[0, vacancy]]).text()),
+    ).toBeNull()
   })
 })
 
@@ -329,10 +423,12 @@ describe('Scalable Solutions completeness', () => {
     )
     expect(scalableSolutionsLayoutChanged).toMatch(/layout changed/)
     // ASSUMPTION(oferty-pracy-amk.32/ASM-1): the recorded page with one
-    // vacancy written outside Astro's encoding.
-    await expect(
-      sync(() => pageWith([a, [0, b], [7, 'https://example.com']])),
-    ).rejects.toThrow(new ConnectorError(scalableSolutionsLayoutChanged))
+    // vacancy written outside Astro's encoding: a raw object under type 0,
+    // its values not encoded, or a value of a type number Astro has not.
+    for (const outside of [[0, b], encodedVacancy(b, { name: [12, 'x'] })])
+      await expect(sync(() => pageWith([a, outside]))).rejects.toThrow(
+        new ConnectorError(scalableSolutionsLayoutChanged),
+      )
   })
 
   it('CL-AC08: skips a vacancy without a title and a repeated vacancy, stores the others once and reports incomplete', async () => {

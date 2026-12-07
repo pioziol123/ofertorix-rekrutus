@@ -143,6 +143,42 @@ export function pageWith(vacancies: readonly unknown[]): Response {
   )
 }
 
+/**
+ * The recorded page with its island's props attribute holding `props`, a
+ * JSON text written as given, in place of the recorded props; every other
+ * part stays as recorded (ASSUMPTION(oferty-pracy-amk.32/ASM-1)).
+ */
+export function pageWithProps(props: string): Response {
+  const { page, start, end } = propsAttribute()
+  return html(page.slice(0, start) + escapeAttribute(props) + page.slice(end))
+}
+
+/**
+ * The recorded page with its island's component renamed, so it holds no
+ * `JobListing` island (ASSUMPTION(oferty-pracy-amk.32/ASM-1)).
+ */
+export function pageWithComponent(name: string): Response {
+  return html(
+    recordedPageHtml().replace(
+      'component-export="JobListing"',
+      `component-export="${name}"`,
+    ),
+  )
+}
+
+/**
+ * A recorded vacancy encoded as Astro encodes it, with the given fields
+ * replaced by values given already encoded, for values the recorded page
+ * does not show (ASSUMPTION(oferty-pracy-amk.32/ASM-1)).
+ */
+export function encodedVacancy(
+  base: Vacancy,
+  encodedChanges: Record<string, unknown>,
+): [0, Record<string, unknown>] {
+  const [, fields] = encodeAstro(base) as [0, Record<string, unknown>]
+  return [0, { ...fields, ...encodedChanges }]
+}
+
 /** The recorded page with its `JobListing` island removed (CC-AC04). */
 export function pageWithoutIsland(): Response {
   const page = recordedPageHtml()
