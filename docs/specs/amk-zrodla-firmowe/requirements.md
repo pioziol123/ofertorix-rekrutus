@@ -1047,9 +1047,10 @@ The application syncs the ads on B9's own careers page as one source, read by a 
 | --- | --- |
 | C9-R01 | Superseded (owner, 2026-12-03): the task does not check the site's terms of use; that check is item 61 of the collection task `oferty-pracy-sz5`. |
 | C9-R02 | The list of company sources holds one entry: B9, read from its careers page at bnine.com, with the identifier `careers-b9` and the display name "B9 · strona kariery", enabled. (owner, 2026-11-27) |
-| C9-R03 | An ad from B9 carries: the title; the link to the ad's page on the site; the description made of the ad page's sections; the company name B9. The locations, work mode, working time, salary, experience level, publication date and expiry date are unknown: the page gives the salary and work mode only as text in the description, which is not read (CL-R07). (owner, 2026-11-27) |
+| C9-R03 | An ad from B9 carries: the title; the link to the ad's page on the site; the description made of the ad page's sections; the company name B9; a listed position without its own page carries what C9-R06 gives instead. The locations, work mode, working time, salary, experience level, publication date and expiry date are unknown: the page gives the salary and work mode only as text in the description, which is not read (CL-R07). (owner, 2026-11-27) |
 | C9-R04 | The list comes in one read of the careers page, with no filter (CL-R04). The section "Open positions" with no ad in it is an empty list (CL-R09); the page answering "not found" is a missing list (CL-R10). A page that answers but has no section "Open positions" gives a failed sync whose message says the page layout changed, and the known ads keep their availability. |
 | C9-R05 | An ad's description comes from one read of the ad's own page (CL-R08): a failed read skips that ad and makes the sync incomplete. An ad page that redirects the request back to the list counts as a failed read. |
+| C9-R06 | A position in the section "Open positions" with a title but no link to its own page is an ad, read from the list alone, and does not make the sync incomplete. Its key is made from its title and can never equal the key of an ad with its own page; its link is the careers page; its description opens with the sentence "Firma nie opublikowała osobnej strony tego ogłoszenia; opis pochodzi z listy stanowisk na stronie kariery." followed by the position's short text on the list. No ad page is read for it. A changed title, or a page added later, gives a new ad, and the earlier one becomes unavailable after a complete sync (CL-R06). Such a position without a title is an ad without a title under CL-R08. (owner, 2026-12-07) |
 
 ### Acceptance criteria
 
@@ -1059,6 +1060,7 @@ The application syncs the ads on B9's own careers page as one source, read by a 
 | C9-AC02 | C9-R03 | Each field of an ad stored from the recorded list and ad page, read through the application's read of current ads, has the value C9-R03 names: title, link, description with the page's sections, company B9, and every other field unknown. | Automated test |
 | C9-AC03 | C9-R01 | Superseded (owner, 2026-12-03): the task does not check the site's terms of use; that check is item 61 of the collection task `oferty-pracy-sz5`. | None |
 | C9-AC04 | C9-R04, C9-R05 | A recorded page without the section "Open positions" gives a failed sync whose message says the page layout changed, and the stored ads stay available; an ad page answered by a redirect to the list skips that ad and the sync is incomplete. | Automated test on a real database |
+| C9-AC05 | C9-R06 | A sync of the careers page recorded on 2026-12-06 is complete and stores six ads; "Credit Risk Analyst – B9 Advance℠" has the careers page as its link, a description that opens with the sentence C9-R06 gives followed by its text on the list, and a key unlike any ad page's; no ad page is requested for it. | Automated test on a real database |
 
 Company list criteria for B9: CL-AC01, CL-AC03 to CL-AC13 (CL-AC08 with one failed read of an ad page). CL-AC02 does not apply: the connector serves this page only. Shared criteria: SH-AC01, SH-AC02, SH-AC03.
 
@@ -1068,6 +1070,8 @@ Company list criteria for B9: CL-AC01, CL-AC03 to CL-AC13 (CL-AC08 with one fail
 - Observed on 2026-11-27: 5 ads, each with its own page; the site's robots file and sitemap answered with a bot-protection refusal while the pages answered normally; fragility high. A missing ad page redirects to the list.
 - Open, does not block: the robots rules could not be read. If the bot protection starts refusing the pages as well, every sync fails and the known ads keep their availability.
 - The empty form of the section "Open positions" was not seen on 2026-11-27.
+- Observed on 2026-12-06 and again on 2026-12-07: six positions, of which "Credit Risk Analyst – B9 Advance℠" has a title and a short text but no link and no page of its own; the five others have their pages.
+- Confirmed by the owner on 2026-12-07 (C9-R06): a position without its own page is stored from the list, with a sentence in its description saying so, so the owner gets it and the sync stays complete. The rule holds for B9 only; the other connectors keep rejecting a listed entry without a link under CL-R08. The link is the careers page, so the person can find the position there and apply; with no link they could not. Discarded: skipping the position under CL-R08, which would leave every B9 sync incomplete and mark no B9 ad unavailable while the position stands; ignoring it without a word, which hides a position from the owner while the sync claims the list was fully checked.
 
 <a id="cc"></a>
 

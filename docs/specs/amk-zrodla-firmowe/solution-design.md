@@ -1235,23 +1235,23 @@ Covers [C9](requirements.md#c9). Adds the B9 careers page connector and its entr
 
 ### Contract: the read (Agreed, response shape Observed)
 
-- **List request.** `GET https://bnine.com/careers`. Static HTML (Astro): an `h2` with the text "Open positions" followed by a `ul` whose `li > a[href^="/careers/"]` each hold an `h3` title and a `p` teaser.
+- **List request.** `GET https://bnine.com/careers`. Static HTML (Astro): an `h2` with the text "Open positions" followed by a `ul` whose `li > a[href^="/careers/"]` each hold an `h3` title and a `p` teaser. Observed on 2026-12-06: an `li` may hold the `h3` and `p` without the link, in a `div`; it is an entry read from the list alone ([C9-R06](requirements.md#c9)).
 - **Empty list.** The heading with a `ul` holding no such link, or with no `ul` (not observed).
 - **Missing list.** HTTP 404 (not observed).
 - **Layout changed.** No `h2` "Open positions": a connector error whose message says the page layout changed.
-- **Ad request.** `GET https://bnine.com/careers/{slug}` per ad, redirects not followed. Fields used: `h1`, then each `h2` and the content up to the next `h2` (paragraphs and `ul li`). A 302 to `/careers`, any other non-200 answer or a page without `h1` is a failed read of that ad.
+- **Ad request.** `GET https://bnine.com/careers/{slug}` per ad with a link, redirects not followed; an entry without a link is not requested. Fields used: `h1`, then each `h2` and the content up to the next `h2` (paragraphs and `ul li`). A 302 to `/careers`, any other non-200 answer or a page without `h1` is a failed read of that ad.
 - Ads are handed to the batch store in batches as their pages are read.
 
 ### Contract: stored content (Agreed)
 
 | Field | Value |
 | --- | --- |
-| `jobOfferKey`, external id | `{slug}`. |
-| URL | `https://bnine.com/careers/{slug}`. |
+| `jobOfferKey`, external id | `{slug}`. An entry without a link: `list:` followed by its `h3` text lowercased, each run of characters other than `a`–`z` and `0`–`9` replaced by one hyphen, leading and trailing hyphens dropped (`list:credit-risk-analyst-b9-advance`). A slug never holds `:`, so the two cannot meet; two entries without a link and with the same key are a repeated ad under CL-R08, and an empty `h3` is an ad without a title. |
+| URL | `https://bnine.com/careers/{slug}`; an entry without a link: `https://bnine.com/careers`. |
 | `title` | The list's `h3` text. |
-| `description` | The ad page's sections from the first `h2` on, each `h2` as a heading line, HTML as given. |
+| `description` | The ad page's sections from the first `h2` on, each `h2` as a heading line, HTML as given. An entry without a link: `<p>Firma nie opublikowała osobnej strony tego ogłoszenia; opis pochodzi z listy stanowisk na stronie kariery.</p>` followed by the list's `p` as given. |
 | `locations`, `isRemote`, `isHybrid`, `contractTime`, `experienceLevel`, `validFrom`, `validTo`, `salaries` | Empty or null. |
-| `sourceRecord` | The list's title and teaser and the page's `h1` and sections. |
+| `sourceRecord` | The list's title and teaser and the page's `h1` and sections; an entry without a link: the list's title and teaser. |
 
 ### Verification
 
@@ -1261,6 +1261,7 @@ Covers [C9](requirements.md#c9). Adds the B9 careers page connector and its entr
 | C9-AC02 | Unit tests of the translation over the recorded list and an ad page, read through the projection. |
 | C9-AC03 | None: superseded by the owner on 2026-12-03 (the terms of use are not checked in this task). |
 | C9-AC04 | Integration tests through the worker's job with the heading removed, and with an injected 302 for one ad page. |
+| C9-AC05 | An integration test through the worker's job over the list recorded on 2026-12-06, with the five ad pages recorded and every other ad page request failing the test. |
 
 <a id="cc"></a>
 
