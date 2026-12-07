@@ -453,6 +453,8 @@ integration('the B9 careers page on a real database', () => {
                 link: adUrl(item),
                 title: titleOf(item),
                 teaser: null,
+                listedOnly: false,
+                teaserHtml: null,
               },
               'Test',
             ),
