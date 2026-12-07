@@ -9,6 +9,7 @@ import { createB9CareersConnector } from '../careers-b9/connector.ts'
 import { createBendingSpoonsCareersConnector } from '../careers-bending-spoons/connector.ts'
 import { createJetBiCareersConnector } from '../careers-jet-bi/connector.ts'
 import { createOutsideDigitalCareersConnector } from '../careers-outside-digital/connector.ts'
+import { createScalableSolutionsCareersConnector } from '../careers-scalable-solutions/connector.ts'
 import { createSkyroCareersConnector } from '../careers-skyro/connector.ts'
 import { createComeetConnector } from '../comeet/connector.ts'
 import type { SourceConnector } from '../connector.ts'
@@ -83,7 +84,7 @@ export function createCompanyListConnectors(
       case 'lucca':
         return createLuccaConnector(entry, transport)
       case 'careers':
-        // A careers page has a connector made for it alone (CS, CB, CJ, CO, C9).
+        // A careers page has a connector made for it alone (CS, CB, CJ, CO, C9, CC).
         switch (entry.company) {
           case 'skyro':
             return createSkyroCareersConnector(entry, transport)
@@ -95,6 +96,8 @@ export function createCompanyListConnectors(
             return createOutsideDigitalCareersConnector(entry, transport)
           case 'b9':
             return createB9CareersConnector(entry, transport)
+          case 'scalable-solutions':
+            return createScalableSolutionsCareersConnector(entry, transport)
         }
     }
   })
