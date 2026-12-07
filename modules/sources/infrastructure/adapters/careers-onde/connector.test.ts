@@ -46,6 +46,7 @@ const adUrl = (item: string) => `${site}/careers/${slugOf(item)}`
 
 const recorded = recordedPages()
 const items = itemsOf(recorded.list)
+// ASSUMPTION(oferty-pracy-amk.33/ASM-2): items are found by their title element.
 const byTitle = (title: string) => items.find((i) => titleOf(i) === title)!
 
 /** Tags "Full-time". */
@@ -171,10 +172,12 @@ describe('Onde careers page read', () => {
 })
 
 describe('Onde ad content', () => {
-  it('CN-AC02: gives each field of CN-R03 of a recorded ad through the read of current ads, every other field unknown', async () => {
+  it('CN-AC02: gives each field of CN-R03 of a recorded ad through the read of current ads, every other field unknown (ASSUMPTION(oferty-pracy-amk.33/ASM-2))', async () => {
     const { ad, stored } = await readOne(devops)
     expect(ad).toMatchObject({
       id: 'senior-devops-engineer',
+      // ASSUMPTION(oferty-pracy-amk.33/ASM-2): the title is the list link's title element,
+      // without the tagline the link also shows.
       title: 'Senior DevOps Engineer',
       company: 'Onde',
       source: 'Onde · strona kariery',
@@ -215,15 +218,19 @@ describe('Onde ad content', () => {
     expect(ad.description).not.toMatch(/<[a-z/]/)
   })
 
-  it('CN-AC02: keeps the title, the tags in page order and the description as the original record, not the HTML pages', async () => {
+  it('CN-AC02: keeps the title, the tags in page order and the description as the original record, not the HTML pages (ASSUMPTION(oferty-pracy-amk.33/ASM-2))', async () => {
     const { stored } = await readOne(devops)
     expect(stored.content.sourceRecord).toEqual({
+      // ASSUMPTION(oferty-pracy-amk.33/ASM-2): the title is the list link's title element,
+      // without the tagline the link also shows.
       title: 'Senior DevOps Engineer',
       tags: ['DevOps', 'Full-time'],
       description: stored.content.description,
     })
     const other = await readOne(head)
     expect(other.stored.content.sourceRecord).toMatchObject({
+      // ASSUMPTION(oferty-pracy-amk.33/ASM-2): the title is the list link's title element,
+      // without the tagline the link also shows.
       title: 'Head of Business Development & Growth',
       tags: ['Full-time'],
     })
@@ -475,6 +482,7 @@ describe('Onde completeness', () => {
       all.map((_, i) => [`built-${i}`, recorded.ads[slugOf(devops)]!]),
     )
     const { ads, result, requests } = await sync({ list, ads: pages })
+    // ASSUMPTION(oferty-pracy-amk.33/ASM-2): the stored titles are the items' title elements.
     expect(ads.map((ad) => ad.content.title)).toEqual(kept)
     expect(requests).toHaveLength(1 + kept.length)
     expect(result).toMatchObject({

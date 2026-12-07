@@ -219,6 +219,11 @@ export async function readAdsOneByOne<T>(
  * counted as a duplicate and not handed over, also when the read of the
  * first one failed. A read that fails as the connector defines it
  * (`AdReadFailedError`) skips its ad and counts as failed.
+ *
+ * With `readsTitle`, for services whose separate read gives the title when
+ * the list gives none (CO, CN), an entry with an identifier and no title on
+ * the list is read too, and the tally decides on the read ad's title; an
+ * entry whose list title says it is no job ad is still skipped unread.
  */
 export async function readListedAdsOneByOne(
   listed: readonly AdContent[],
@@ -226,13 +231,18 @@ export async function readListedAdsOneByOne(
   tally: CompanyListTally,
   onBatch: BatchReceiver,
   signal: AbortSignal,
-  batchSize?: number,
+  options: { batchSize?: number; readsTitle?: boolean } = {},
 ): Promise<void> {
   const reading = new Set<string>()
+  const isRead = (ad: AdContent): boolean => {
+    if (!options.readsTitle) return tally.admits(ad)
+    const title = typeof ad.title === 'string' ? ad.title.trim() : ''
+    return ad.jobOfferKey.trim() !== '' && (!title || tally.admits(ad))
+  }
   await readAdsOneByOne(
     listed,
     async (ad, signal) => {
-      if (!tally.admits(ad)) return ad
+      if (!isRead(ad)) return ad
       const id = ad.jobOfferKey.trim()
       if (reading.has(id)) {
         tally.repeated()
@@ -244,6 +254,6 @@ export async function readListedAdsOneByOne(
     tally,
     onBatch,
     signal,
-    batchSize,
+    options.batchSize,
   )
 }

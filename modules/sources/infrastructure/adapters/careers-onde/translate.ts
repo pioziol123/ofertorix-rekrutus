@@ -15,7 +15,7 @@ export const ondeCareersPage = new URL('/careers', ondeOrigin)
 
 /**
  * One item `li.vacancies__item` of the careers page's list `ul.vacancies`
- * (recorded on 2026-12-06): the slug and the absolute link of its
+ * (recorded on 2026-12-07): the slug and the absolute link of its
  * `a.vacancies__link-item` (`/careers/{slug}`), and the text of the link's
  * `.vacancies__title`. A part the item does not give is null.
  */

@@ -197,6 +197,50 @@ describe('reading the listed ads one at a time', () => {
     })
   })
 
+  it('with readsTitle, also reads an entry with an identifier and no title on the list, and the tally decides on the read title', async () => {
+    const tally = createCompanyListTally({ filtered: false })
+    const read = vi.fn(async (listed: AdContent) => ({
+      ...listed,
+      title: listed.jobOfferKey === 'c' ? null : (listed.title ?? 'From page'),
+    }))
+    const stored: ConnectorAd[] = []
+    await readListedAdsOneByOne(
+      [
+        ad('a'),
+        ad('b', null),
+        ad('c', ''),
+        ad('', null),
+        ad('d', 'Open application'),
+        ad('b', null),
+      ],
+      read,
+      tally,
+      async (batch) => {
+        stored.push(...batch)
+      },
+      new AbortController().signal,
+      { readsTitle: true },
+    )
+    expect(read.mock.calls.map(([listed]) => listed.jobOfferKey)).toEqual([
+      'a',
+      'b',
+      'c',
+    ])
+    expect(stored.map((x) => [x.externalId, x.content.title])).toEqual([
+      ['a', 'Engineer a'],
+      ['b', 'From page'],
+    ])
+    expect(tally.result()).toMatchObject({
+      diagnostics: {
+        received: 6,
+        stored: 2,
+        skipped: 1,
+        rejected: 2,
+        duplicated: 1,
+      },
+    })
+  })
+
   it('skips an ad whose read fails and reports the list incomplete', async () => {
     const tally = createCompanyListTally({ filtered: false })
     const stored: ConnectorAd[] = []

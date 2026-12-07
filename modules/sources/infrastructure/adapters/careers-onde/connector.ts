@@ -6,7 +6,7 @@ import {
   AdReadFailedError,
   createCompanyListRequest,
   createCompanyListTally,
-  readAdsOneByOne,
+  readListedAdsOneByOne,
   type CompanyListTransport,
 } from '../company-list/company-list.ts'
 import {
@@ -81,26 +81,13 @@ export function createOndeCareersConnector(
       const listings = readOndeList(response.body.toString('utf8'))
       if (!listings) throw new ConnectorError(ondeLayoutChanged)
       const tally = createCompanyListTally({ filtered: false })
-      const reading = new Set<string>()
-      await readAdsOneByOne(
+      await readListedAdsOneByOne(
         listings.map((listing) =>
           translateOndeListing(listing, entry.companyName),
         ),
         async (ad, signal) => {
-          // The title is the list's, or the page's `h1` when the list gives
-          // none (design CN, stored content), so an ad with a link is read
-          // also without a title on the list, and the tally decides on the
-          // read ad's title (CL-R08). An item without a link is handed over
-          // as listed and rejected; one whose list title already says it is
-          // no job ad is skipped without a read (CL-R13).
-          const slug = ad.jobOfferKey
-          if (!slug || typeof ad.url !== 'string') return ad
-          if (ad.title && !tally.admits(ad)) return ad
-          if (reading.has(slug)) {
-            tally.repeated()
-            return null
-          }
-          reading.add(slug)
+          if (typeof ad.url !== 'string')
+            throw new AdReadFailedError('Onde ad without a link')
           // ASSUMPTION(oferty-pracy-amk.17/ASM-2): only an answer other than
           // 200 and a page without the description block are failed reads
           // that skip the ad; the HTTP helper's own errors (no answer after
@@ -118,6 +105,11 @@ export function createOndeCareersConnector(
         tally,
         onBatch,
         signal,
+        // The title is the list's, or the page's `h1` when the list gives
+        // none (design CN, stored content), so an ad with a link is read
+        // also without a title on the list, and the tally decides on the
+        // read ad's title (CL-R08).
+        { readsTitle: true },
       )
       return tally.result()
     },

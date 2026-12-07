@@ -63,7 +63,10 @@ export const itemsOf = (page: string): string[] =>
 export const slugOf = (item: string): string =>
   /href="\/careers\/([^"]+)"/.exec(item)![1]!
 
-/** The title of an item, as its title element shows it. */
+/**
+ * The title of an item, as its title element shows it: the title the
+ * connector stores (ASSUMPTION(oferty-pracy-amk.33/ASM-2)).
+ */
 export const titleOf = (item: string): string =>
   /class="vacancies__title[^"]*"\s*>([^<]*)</.exec(item)![1]!.trim()
 

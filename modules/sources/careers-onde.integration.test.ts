@@ -237,11 +237,13 @@ integration('the Onde careers page on a real database', () => {
     expect(read.every((ad) => ad.company === 'Onde')).toBe(true)
   })
 
-  it('CN-AC02: an ad stored from the recorded list and ad page reads through the read of current ads with the fields of CN-R03, and keeps its tags in the source record', async () => {
+  it('CN-AC02: an ad stored from the recorded list and ad page reads through the read of current ads with the fields of CN-R03, and keeps its tags in the source record (ASSUMPTION(oferty-pracy-amk.33/ASM-2))', async () => {
     site.answer = listing(c)
     await syncList()
     const [read] = await ads()
     expect(read).toMatchObject({
+      // ASSUMPTION(oferty-pracy-amk.33/ASM-2): the title is the list link's title element,
+      // without the tagline the link also shows.
       title: 'Senior DevOps Engineer',
       company: 'Onde',
       source: name,
@@ -263,6 +265,8 @@ integration('the Onde careers page on a real database', () => {
       [source],
     )
     expect(stored.rows[0]!.record).toMatchObject({
+      // ASSUMPTION(oferty-pracy-amk.33/ASM-2): the title is the list link's title element,
+      // without the tagline the link also shows.
       title: 'Senior DevOps Engineer',
       tags: ['DevOps', 'Full-time'],
       description: expect.stringMatching(/^<h2><strong>Description:/),
@@ -323,6 +327,7 @@ integration('the Onde careers page on a real database', () => {
       (await ads()).map((ad) => [ad.title, ad.availability]).sort(),
     ).toEqual(
       [
+        // ASSUMPTION(oferty-pracy-amk.33/ASM-2): the stored titles are the items' title elements.
         [titleOf(a), 'available'],
         [titleOf(b), 'unavailable'],
       ].sort(),
@@ -501,6 +506,7 @@ integration('the Onde careers page on a real database', () => {
     expect(history.items).toContainEqual(
       expect.objectContaining({ id: earlier.id, source }),
     )
+    // ASSUMPTION(oferty-pracy-amk.33/ASM-2): the stored title is the item's title element.
     expect((await ads()).map((ad) => ad.title)).toEqual([titleOf(a)])
   })
 
@@ -540,6 +546,7 @@ integration('the Onde careers page on a real database', () => {
        WHERE s.source = $1 ORDER BY title`,
       [source],
     )
+    // ASSUMPTION(oferty-pracy-amk.33/ASM-2): the stored titles are the items' title elements.
     expect(stored.rows.map((row) => row.title)).toEqual([...titles.kept].sort())
     expect((await ads()).map((ad) => ad.title).sort()).toEqual(
       [...titles.kept].sort(),

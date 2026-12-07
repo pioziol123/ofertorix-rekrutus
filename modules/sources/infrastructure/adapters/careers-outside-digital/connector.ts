@@ -6,7 +6,7 @@ import {
   AdReadFailedError,
   createCompanyListRequest,
   createCompanyListTally,
-  readAdsOneByOne,
+  readListedAdsOneByOne,
   type CompanyListTransport,
 } from '../company-list/company-list.ts'
 import {
@@ -108,26 +108,12 @@ export function createOutsideDigitalCareersConnector(
       const list = await readCareersPage(signal)
       let buildId = list.buildId
       const tally = createCompanyListTally({ filtered: false })
-      const reading = new Set<string>()
-      await readAdsOneByOne(
+      await readListedAdsOneByOne(
         list.jobs.map((job) =>
           translateOutsideDigitalJob(job, entry.companyName),
         ),
         async (ad, signal) => {
           const id = ad.jobOfferKey.trim()
-          // The title is the details' `name`, or the list's when that is
-          // empty (design CO, stored content), so a job is read whenever
-          // its id can stand in an address, also without a title on the
-          // list, and the tally decides on the read ad's title (CL-R08).
-          // A job without such an id is handed over as listed and rejected;
-          // one whose list title already says it is no job ad is skipped
-          // without a read (CL-R13).
-          if (!id || (ad.title && !tally.admits(ad))) return ad
-          if (reading.has(id)) {
-            tally.repeated()
-            return null
-          }
-          reading.add(id)
           const readDetails = (build: string) =>
             get(outsideDigitalAdRead(build, id), 'application/json', signal)
           // ASSUMPTION(oferty-pracy-amk.17/ASM-2): only an answer other than
@@ -163,6 +149,12 @@ export function createOutsideDigitalCareersConnector(
         tally,
         onBatch,
         signal,
+        // The title is the details' `name`, or the list's when that is
+        // empty (design CO, stored content), so a job with an id is read
+        // also without a title on the list, and the tally decides on the
+        // read ad's title (CL-R08); one whose list title already says it is
+        // no job ad is skipped without a read (CL-R13).
+        { readsTitle: true },
       )
       return tally.result()
     },
