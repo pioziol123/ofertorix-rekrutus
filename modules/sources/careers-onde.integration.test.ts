@@ -342,6 +342,8 @@ integration('the Onde careers page on a real database', () => {
         a,
         // ASSUMPTION(oferty-pracy-amk.33/ASM-1): an item built from a
         // recorded one without its title, whose page has no h1 either.
+        // ASSUMPTION(oferty-pracy-amk.33/ASM-2): without its title element the item has no title on
+        // the list; its tagline is not read as one.
         builtItem(c, { withoutTitle: true }),
         // ASSUMPTION(oferty-pracy-amk.33/ASM-1): a recorded item listed twice.
         a,

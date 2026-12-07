@@ -123,6 +123,8 @@ export function builtItem(
       /(class="vacancies__title[^"]*"\s*>)[^<]*/,
       (_, open: string) => `${open}${escape(changes.title!)}`,
     )
+  // ASSUMPTION(oferty-pracy-amk.33/ASM-2): removing the title element leaves the item without a
+  // title, since the title is that element's text; the link's tagline stays.
   if (changes.withoutTitle)
     item = item.replace(/<h3\b[^>]*class="vacancies__title[\s\S]*?<\/h3>/, '')
   if (changes.withoutLink) item = item.replace(/\s+href="[^"]*"/, '')
