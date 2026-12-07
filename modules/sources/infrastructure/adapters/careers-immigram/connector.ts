@@ -36,10 +36,11 @@ export const immigramLayoutChanged =
  * scope (CL-R04); the schedule requests it and a complete sync marks absent
  * ads unavailable (CL-R05, CL-R06). The list comes in one read of the
  * careers page: the cards of the open-positions block's promoted and
- * regular lists, an ad shown in both once (CI-R04); every list showing the
+ * regular lists, an ad shown in both once (CI-R04); both lists showing the
  * site's "no items" marker is the empty list (CL-R09). A page without the
- * open-positions block, or whose lists hold no card without showing that
- * marker, fails the sync with a message saying the layout changed, and
+ * open-positions block, without both lists, or with a list holding neither
+ * a card nor that marker fails the sync with a message saying the layout
+ * changed, so no ad changes availability (ASSUMPTION(oferty-pracy-amk.34/ASM-4)), and
  * HTTP 404 is the missing list (CL-R10, CI-R04); any other status other
  * than 200 ends the fetch with a connector error. The content of each ad
  * comes from one read of its own page; an ad whose card has no title or
