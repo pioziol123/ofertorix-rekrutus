@@ -8,6 +8,7 @@ import { createBreezyHrConnector } from '../breezyhr/connector.ts'
 import { createB9CareersConnector } from '../careers-b9/connector.ts'
 import { createBendingSpoonsCareersConnector } from '../careers-bending-spoons/connector.ts'
 import { createJetBiCareersConnector } from '../careers-jet-bi/connector.ts'
+import { createImmigramCareersConnector } from '../careers-immigram/connector.ts'
 import { createOndeCareersConnector } from '../careers-onde/connector.ts'
 import { createOutsideDigitalCareersConnector } from '../careers-outside-digital/connector.ts'
 import { createScalableSolutionsCareersConnector } from '../careers-scalable-solutions/connector.ts'
@@ -85,7 +86,7 @@ export function createCompanyListConnectors(
       case 'lucca':
         return createLuccaConnector(entry, transport)
       case 'careers':
-        // A careers page has a connector made for it alone (CS, CB, CJ, CO, C9, CC, CN).
+        // A careers page has a connector made for it alone (CS, CB, CJ, CO, C9, CC, CN, CI).
         switch (entry.company) {
           case 'skyro':
             return createSkyroCareersConnector(entry, transport)
@@ -101,6 +102,8 @@ export function createCompanyListConnectors(
             return createScalableSolutionsCareersConnector(entry, transport)
           case 'onde':
             return createOndeCareersConnector(entry, transport)
+          case 'immigram':
+            return createImmigramCareersConnector(entry, transport)
         }
     }
   })
